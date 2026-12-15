@@ -1212,6 +1212,71 @@ a.source-badge:hover {
   font-style: italic;
 }
 
+/* Gate and cascade */
+
+.card-verdict.is-review {
+  border-color: var(--priority-normal);
+  background: color-mix(in srgb, var(--priority-normal) 10%, var(--paper-raised));
+}
+
+.card-verdict.is-review strong,
+.card-verdict.is-review .verdict-glyph {
+  color: var(--priority-normal);
+}
+
+.card-verdict.is-review .verdict-accept {
+  background: var(--priority-normal);
+}
+
+.verdict-review-note {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.verdict-gate {
+  margin: 0;
+  font-size: 12px;
+  color: var(--lane-next);
+}
+
+.verdict-gate[data-gate='review'],
+.verdict-gate[data-gate='block'] {
+  color: #8a5300;
+}
+
+.verdict-abstained {
+  color: #8a5300;
+  text-transform: none !important;
+}
+
+.cascade-stages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 11px var(--mono);
+}
+
+.cascade-stages li {
+  padding: 2px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink-soft);
+}
+
+.cascade-stages li[data-outcome='accepted'] {
+  border-color: var(--lane-next);
+  color: var(--lane-next);
+}
+
+.cascade-stages li + li::before {
+  content: '→ ';
+  color: var(--ink-faint);
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;

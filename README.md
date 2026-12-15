@@ -5,7 +5,9 @@ Issue Atlas charts the open issues of any public GitHub repository and helps you
 - Drag issues between lanes. The plan is saved in the browser for each repository.
 - Filter by priority, by text, or by a cell of the label × priority map, which shows the 12 most used labels.
 - Read each issue as rendered Markdown, with an outline of its headings.
-- Ask [Verdict Kit](https://www.npmjs.com/package/@theoklitosbam7/verdict-kit) to suggest a lane and an effort for each issue, and the first work step for one issue (template `engineering.task-route@1`).
+- Ask [Verdict Kit](https://www.npmjs.com/package/@theoklitosbam7/verdict-kit) to suggest a lane and an effort for each issue, and the first work step for one issue.
+
+Verdict Kit's gate decides which lane suggestions are confident. A suggestion needs your review when its two most likely lanes are less than 30 percentage points apart, when the model returns no lane probabilities, or when the effort is large. **Accept confident suggestions** moves only the others; **Move** on a card always works. The first step comes from the `engineering.task-route.cascade@1` profile: `strands-decider:2b` answers first, an uncertain answer goes to `d3:4b`, and the drawer says "No reliable answer" when both stay uncertain.
 
 Priority comes from labels such as `priority:high`, `Priority: P1`, `prio/low`, `high-priority`, `P0` to `P4`, `critical`, `urgent` or `blocker`. When an issue has several, the highest wins. Issues without one have the priority "unset", and auto-plan puts them in Later.
 
@@ -39,7 +41,7 @@ Verdict Kit reads environment variables and local files, so it runs in a small N
 
 ```bash
 pnpm install
-cp .env.example .env    # Ollama with d3:4b by default
+cp .env.example .env    # Ollama with d3:4b and strands-decider:2b
 pnpm run api            # http://127.0.0.1:3333
 pnpm start              # http://localhost:4200
 ```
@@ -52,12 +54,12 @@ Without a token, GitHub allows 10 searches per minute. Set `GITHUB_TOKEN` in `.e
 
 ## API
 
-| Route                          | Call                                              |
-| ------------------------------ | ------------------------------------------------- |
-| `GET /api/github/issues`       | GitHub search, with `repo` and `page` (1 to 10)   |
-| `GET /api/verdict/status`      | `engine.providers()`                              |
-| `POST /api/verdict/triage`     | `engine.batch()` with `lane` and `effort` choices |
-| `POST /api/verdict/first-step` | `engine.run()` with `engineering.task-route@1`    |
+| Route                          | Call                                                                     |
+| ------------------------------ | ------------------------------------------------------------------------ |
+| `GET /api/github/issues`       | GitHub search, with `repo` and `page` (1 to 10)                          |
+| `GET /api/verdict/status`      | `engine.providers()`                                                     |
+| `POST /api/verdict/triage`     | `engine.batch()` for `lane` and `effort`, then `engine.gate()` per issue |
+| `POST /api/verdict/first-step` | `engine.cascade()` with `engineering.task-route.cascade@1`               |
 
 The API returns choice probabilities only when the provider returns them.
 

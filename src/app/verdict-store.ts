@@ -8,6 +8,7 @@ const BATCH_SIZE = 4;
 const EXCERPT_LENGTH = 1500;
 
 export type VerdictStatus = 'checking' | 'ready' | 'offline';
+export type GateAction = 'allow' | 'review' | 'block';
 
 export interface Suggestion {
   lane: PlannedLane;
@@ -15,13 +16,26 @@ export interface Suggestion {
   probabilities: Record<string, number> | null;
   effort: string | null;
   model: string;
+  // Gap between the two most likely lanes, or null without probabilities.
+  margin: number | null;
+  // Verdict Kit gate outcome. Only "allow" suggestions are accepted in bulk.
+  gate: GateAction;
+}
+
+export interface CascadeStage {
+  model: string;
+  outcome: string;
+  margin: number | null;
 }
 
 export interface FirstStep {
-  step: string;
+  // "abstained" means no model was sure enough; step is then null.
+  status: 'accepted' | 'abstained';
+  step: string | null;
   probability: number | null;
-  model: string;
-  template: string;
+  model: string | null;
+  cascade: string;
+  stages: CascadeStage[];
 }
 
 interface TriageVerdict {
@@ -31,7 +45,9 @@ interface TriageVerdict {
   model?: string | null;
   lane?: string | null;
   laneProbabilities?: Record<string, number> | null;
+  margin?: number | null;
   effort?: string | null;
+  gate?: { action: GateAction };
   code?: string;
 }
 
@@ -98,6 +114,16 @@ export class VerdictStore {
     );
   });
 
+  /** Pending suggestions that the gate allows. Only these are accepted in bulk. */
+  readonly confident = computed(() =>
+    this.pending().filter(([, suggestion]) => suggestion.gate === 'allow'),
+  );
+
+  /** Pending suggestions that the gate sends to review. */
+  readonly toReview = computed(() =>
+    this.pending().filter(([, suggestion]) => suggestion.gate !== 'allow'),
+  );
+
   readonly running = computed(() => this.progress() !== null);
 
   async checkStatus(): Promise<void> {
@@ -159,6 +185,9 @@ export class VerdictStore {
               probabilities: verdict.laneProbabilities ?? null,
               effort: verdict.effort ?? null,
               model: `${verdict.provider} · ${verdict.model ?? 'default'}`,
+              margin: verdict.margin ?? null,
+              // Without a gate outcome, a person decides.
+              gate: verdict.gate?.action ?? 'review',
             });
           }
         });
@@ -174,29 +203,34 @@ export class VerdictStore {
     }
   }
 
-  /** Asks the engineering.task-route template for the first work step of one issue. */
+  /** Asks the engineering.task-route cascade for the first work step of one issue. */
   async firstStep(issue: Issue): Promise<void> {
     const repo = this.issues.repo();
     this.stepLoading.set(issue.number);
     this.error.set(null);
     try {
       const result = await postJson<{
-        template: string;
-        provider: string;
+        cascade: string;
+        status: 'accepted' | 'abstained';
+        provider: string | null;
         model: string | null;
         step: string | null;
         probabilities: Record<string, number> | null;
+        stages: CascadeStage[];
       }>('first-step', { issue: toRequestIssue(issue) });
-      if (result.step === null) {
+      if (result.status === 'accepted' && result.step === null) {
         throw new Error('no step in the answer');
       }
       const step = result.step;
       this.store(repo, (results) =>
         results.steps.set(issue.number, {
+          status: result.status,
           step,
-          probability: result.probabilities?.[step] ?? null,
-          model: `${result.provider} · ${result.model ?? 'default'}`,
-          template: result.template,
+          probability: step === null ? null : (result.probabilities?.[step] ?? null),
+          model:
+            result.provider === null ? null : `${result.provider} · ${result.model ?? 'default'}`,
+          cascade: result.cascade,
+          stages: result.stages,
         }),
       );
     } catch (error) {
@@ -215,8 +249,9 @@ export class VerdictStore {
     }
   }
 
-  acceptAll(): void {
-    for (const [number] of this.pending()) {
+  /** Accepts every suggestion that the gate allows and leaves the rest for review. */
+  acceptConfident(): void {
+    for (const [number] of this.confident()) {
       this.accept(number);
     }
   }

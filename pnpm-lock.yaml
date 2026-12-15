@@ -207,8 +207,8 @@ importers:
         specifier: ^22.3.0
         version: 22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(@angular/platform-browser@22.3.3(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)))(rxjs@7.8.2)
       '@theoklitosbam7/verdict-kit':
-        specifier: 0.2.0
-        version: 0.2.0
+        specifier: 0.2.1
+        version: 0.2.1
       marked:
         specifier: ^18.4.1
         version: 18.4.1
@@ -1457,8 +1457,8 @@ packages:
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
-  '@theoklitosbam7/verdict-kit@0.2.0':
-    resolution: {integrity: sha512-6eNtCfPhLDLi2AGLkgVwkJd0Fe9+pjidSr8wv9YDpfuB4qWiiU+capbQHvxrUkU75kJiE+pmShP/w2sv9z4ihQ==}
+  '@theoklitosbam7/verdict-kit@0.2.1':
+    resolution: {integrity: sha512-f/Yd+4rCGt58isYq56Lpd+TnQB7wng7593uW+cmO68nxUIU5XhD0Wzyz3SZtnkji/la1xM3L7C4uCa8q/ioXBw==}
     engines: {node: '>=24'}
     hasBin: true
 
@@ -3497,7 +3497,7 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@theoklitosbam7/verdict-kit@0.2.0':
+  '@theoklitosbam7/verdict-kit@0.2.1':
     dependencies:
       '@modelcontextprotocol/server': 2.5.0
       zod: 4.6.7

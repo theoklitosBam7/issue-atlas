@@ -3,7 +3,7 @@
 import { createServer } from 'node:http';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { createDecisionEngine, DecisionError } from '@theoklitosbam7/verdict-kit';
-import type { DecisionQuestions, DecisionResponse } from '@theoklitosbam7/verdict-kit';
+import type { DecisionQuestions, DecisionResponse, JsonValue } from '@theoklitosbam7/verdict-kit';
 import { GitHubError, SEARCH_MAX_PAGE, searchOpenIssues } from './github-search.mts';
 
 type DecisionAnswer = DecisionResponse['answers'][string];
@@ -12,7 +12,20 @@ const PORT = Number(process.env['ATLAS_API_PORT'] ?? 3333);
 const MAX_BODY_BYTES = 256 * 1024;
 const MAX_ISSUES_PER_REQUEST = 20;
 const MAX_EXCERPT_LENGTH = 1500;
-const TASK_ROUTE_TEMPLATE = { id: 'engineering.task-route', version: 1 };
+// Bundled profile: strands-decider:2b answers first, uncertain answers go to d3:4b,
+// and the cascade abstains when both stay below a margin of 0.3.
+const TASK_ROUTE_CASCADE = { id: 'engineering.task-route.cascade', version: 1 };
+// A lane suggestion needs review when the gap between its two most likely lanes is
+// below this margin, the same measure that Verdict Kit cascades use.
+const MIN_LANE_MARGIN = 0.3;
+// Rules for engine.gate(), which runs locally and calls no model. A lane answer without a
+// complete probability distribution needs review too. Large work always does.
+const ACCEPT_POLICY = {
+  choice: {
+    lane: { allow: ['now', 'next', 'later'], min_margin: MIN_LANE_MARGIN },
+    effort: { allow: ['small', 'medium'], review: ['large'] },
+  },
+};
 const REPO_PATTERN = /^[\w.-]+\/[\w.-]+$/;
 // Optional. Raises the GitHub search limit and allows private repositories.
 const GITHUB_TOKEN = process.env['GITHUB_TOKEN']?.trim() || null;
@@ -109,15 +122,35 @@ function probabilitiesOf(answer: DecisionAnswer | undefined): Record<string, num
   return Object.fromEntries(entries);
 }
 
+/** The gap between the two most likely answers, or null without a full distribution. */
+function marginOf(probabilities: Record<string, number> | null): number | null {
+  const values = Object.values(probabilities ?? {}).sort((a, b) => b - a);
+  return values.length < 2 ? null : values[0] - values[1];
+}
+
 function summarize(result: DecisionResponse) {
   const lane = result.answers['lane'];
   const effort = result.answers['effort'];
+  const laneProbabilities = probabilitiesOf(lane);
+  const margin = marginOf(laneProbabilities);
+  const answers: Record<string, JsonValue> = {};
+  for (const [name, answer] of [
+    ['lane', lane],
+    ['effort', effort],
+  ] as const) {
+    if (answer !== undefined) {
+      answers[name] = answer;
+    }
+  }
+  const gate = engine.gate({ answers, policy: ACCEPT_POLICY });
   return {
     provider: result.provider,
     model: result.model ?? null,
     lane: lane?.type === 'choice' ? lane.choice : null,
-    laneProbabilities: probabilitiesOf(lane),
+    laneProbabilities,
+    margin,
     effort: effort?.type === 'choice' ? effort.choice : null,
+    gate: { action: gate.action, reasons: gate.reasons },
   };
 }
 
@@ -153,20 +186,27 @@ async function triage(body: unknown, signal: AbortSignal) {
 
 async function firstStep(body: unknown, signal: AbortSignal) {
   const [issue] = readIssues({ issues: [(body as { issue?: unknown } | null)?.issue] });
-  const { template, result } = await engine.run(
+  const { cascade, status, result, stages } = await engine.cascade(
     {
-      template: TASK_ROUTE_TEMPLATE,
+      cascade: TASK_ROUTE_CASCADE,
       state: { task: issue.title, context: issue.excerpt || `Labels: ${issue.labels.join(', ')}` },
     },
     { signal },
   );
-  const route = result.answers['route'];
+  // "abstained" means no reliable answer, not a decision.
+  const route = result?.answers['route'];
   return {
-    template: `${template.id}@${template.version}`,
-    provider: result.provider,
-    model: result.model ?? null,
+    cascade: `${cascade.id}@${cascade.version}`,
+    status,
+    provider: result?.provider ?? null,
+    model: result?.model ?? null,
     step: route?.type === 'choice' ? route.choice : null,
     probabilities: probabilitiesOf(route),
+    stages: stages.map(({ model, outcome, margin }) => ({
+      model,
+      outcome,
+      margin: margin ?? null,
+    })),
   };
 }
 

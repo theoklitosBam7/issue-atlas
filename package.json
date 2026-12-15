@@ -20,7 +20,7 @@
     "@angular/forms": "^22.3.0",
     "@angular/platform-browser": "^22.3.0",
     "@angular/router": "^22.3.0",
-    "@theoklitosbam7/verdict-kit": "0.2.0",
+    "@theoklitosbam7/verdict-kit": "0.2.1",
     "marked": "^18.4.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"

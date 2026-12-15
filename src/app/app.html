@@ -171,11 +171,18 @@
           Triage all
         </button>
       </div>
-      @if (verdict.pending().length > 0) {
-        <button type="button" class="button button-verdict" (click)="verdict.acceptAll()">
-          Accept {{ verdict.pending().length }}
-          {{ verdict.pending().length === 1 ? 'suggestion' : 'suggestions' }}
+      @if (verdict.confident().length > 0) {
+        <button type="button" class="button button-verdict" (click)="verdict.acceptConfident()">
+          Accept {{ verdict.confident().length }} confident
+          {{ verdict.confident().length === 1 ? 'suggestion' : 'suggestions' }}
         </button>
+      }
+      @if (verdict.toReview().length > 0) {
+        <p class="verdict-review-note">
+          {{ verdict.toReview().length }}
+          {{ verdict.toReview().length === 1 ? 'suggestion needs' : 'suggestions need' }} your
+          review: the lanes are close or the work is large.
+        </p>
       }
       @if (verdict.error(); as error) {
         <p class="verdict-error" role="alert">{{ error }}</p>

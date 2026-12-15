@@ -34,13 +34,20 @@ import { Suggestion } from './verdict-store';
       <span>{{ issue().comments }} {{ issue().comments === 1 ? 'comment' : 'comments' }}</span>
     </div>
     @if (suggestion(); as s) {
-      <div class="card-verdict" [attr.data-lane]="s.lane" [class.is-agreed]="agreed()">
+      <div
+        class="card-verdict"
+        [attr.data-lane]="s.lane"
+        [class.is-agreed]="agreed()"
+        [class.is-review]="!agreed() && s.gate !== 'allow'"
+      >
         <span class="verdict-glyph" aria-hidden="true">⚖</span>
         <span>
           @if (agreed()) {
             Verdict agrees
-          } @else {
+          } @else if (s.gate === 'allow') {
             Verdict: <strong>{{ s.lane }}</strong>
+          } @else {
+            Review: <strong>{{ s.lane }}</strong>?
           }
           @if (laneProbability(); as p) {
             <span class="verdict-p">{{ p | percent }}</span>

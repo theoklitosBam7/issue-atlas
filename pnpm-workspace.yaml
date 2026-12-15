@@ -6,3 +6,6 @@ allowBuilds:
   esbuild: false
   lmdb: false
   msgpackr-extract: false
+
+minimumReleaseAgeExclude:
+  - '@theoklitosbam7/verdict-kit'

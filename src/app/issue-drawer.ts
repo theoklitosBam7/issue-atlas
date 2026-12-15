@@ -1,4 +1,4 @@
-import { DatePipe, PercentPipe } from '@angular/common';
+import { DatePipe, DecimalPipe, PercentPipe } from '@angular/common';
 import { Component, ElementRef, computed, inject, viewChild } from '@angular/core';
 import { marked } from 'marked';
 import { IssueStore } from './issue-store';
@@ -7,7 +7,7 @@ import { VerdictStore } from './verdict-store';
 
 @Component({
   selector: 'app-issue-drawer',
-  imports: [DatePipe, PercentPipe],
+  imports: [DatePipe, DecimalPipe, PercentPipe],
   template: `
     @if (store.selectedIssue(); as issue) {
       <div class="scrim" (click)="store.select(null)"></div>
@@ -74,6 +74,22 @@ import { VerdictStore } from './verdict-store';
                 }
               </div>
             }
+            <p class="verdict-gate" [attr.data-gate]="s.gate">
+              @if (s.gate === 'allow') {
+                Confident: the gate allows bulk accept.
+              } @else {
+                Needs review:
+                @if (s.margin === null) {
+                  the model returned no lane probabilities.
+                } @else if (s.margin < minMargin) {
+                  the top two lanes are only {{ s.margin | percent }} apart (below
+                  {{ minMargin | percent }}).
+                }
+                @if (s.effort === 'large') {
+                  The work is large.
+                }
+              }
+            </p>
             <p class="verdict-source">{{ s.model }}</p>
           } @else {
             <p class="verdict-empty">No lane suggestion yet. Use Triage in the sidebar.</p>
@@ -82,11 +98,15 @@ import { VerdictStore } from './verdict-store';
           <div class="verdict-row">
             <span class="verdict-key">First step</span>
             @if (verdict.steps().get(issue.number); as step) {
-              <strong>{{ step.step }}</strong>
-              @if (step.probability !== null) {
-                <span class="verdict-p">{{ step.probability | percent }}</span>
+              @if (step.step; as name) {
+                <strong>{{ name }}</strong>
+                @if (step.probability !== null) {
+                  <span class="verdict-p">{{ step.probability | percent }}</span>
+                }
+              } @else {
+                <strong class="verdict-abstained">No reliable answer, decide yourself</strong>
               }
-              <span class="verdict-source">{{ step.template }} · {{ step.model }}</span>
+              <span class="verdict-source">{{ step.cascade }}</span>
             } @else {
               <button
                 type="button"
@@ -98,6 +118,18 @@ import { VerdictStore } from './verdict-store';
               </button>
             }
           </div>
+          @if (verdict.steps().get(issue.number); as step) {
+            <ol class="cascade-stages" aria-label="Cascade stages">
+              @for (stage of step.stages; track stage.model) {
+                <li [attr.data-outcome]="stage.outcome">
+                  {{ stage.model }} · {{ stage.outcome }}
+                  @if (stage.margin !== null) {
+                    <span class="verdict-p">margin {{ stage.margin | number: '1.2-2' }}</span>
+                  }
+                </li>
+              }
+            </ol>
+          }
         </section>
 
         <div class="drawer-scroll">
@@ -131,6 +163,8 @@ export class IssueDrawer {
   protected readonly verdict = inject(VerdictStore);
   protected readonly lanes = LANE_DETAILS;
   protected readonly laneOrder = PLANNED_LANES;
+  // Keep in sync with MIN_LANE_MARGIN in server/verdict-api.mts.
+  protected readonly minMargin = 0.3;
   private readonly content = viewChild<ElementRef<HTMLElement>>('content');
 
   protected readonly html = computed(() => {
