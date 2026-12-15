@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "angular-developer": {
+      "commit": "aa846543408fa3e25c84d5ec9ad31569f437093e",
+      "computedHash": "66c997bf604f471bc99a1c2fdf47b4ec180d612114d9c33bb63eedfbb772327c",
+      "skillPath": "angular-developer/SKILL.md",
+      "source": "angular/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
