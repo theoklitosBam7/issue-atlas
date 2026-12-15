@@ -3,7 +3,7 @@ import { Component, ElementRef, computed, inject, viewChild } from '@angular/cor
 import { marked } from 'marked';
 import { IssueStore } from './issue-store';
 import { LANE_DETAILS, PLANNED_LANES, outline } from './models';
-import { MIN_LANE_MARGIN, VerdictStore } from './verdict-store';
+import { MIN_LANE_MARGIN, SecondOpinion, VerdictStore } from './verdict-store';
 
 @Component({
   selector: 'app-issue-drawer',
@@ -117,6 +117,61 @@ import { MIN_LANE_MARGIN, VerdictStore } from './verdict-store';
           </div>
 
           <div class="verdict-row">
+            <span class="verdict-key">Second opinion</span>
+            @if (verdict.opinions().get(issue.number); as opinion) {
+              @switch (opinion.status) {
+                @case ('agreed') {
+                  <strong class="opinion-agreed">Both models agree</strong>
+                }
+                @case ('disagreed') {
+                  <strong class="verdict-abstained">The models disagree</strong>
+                }
+                @default {
+                  <strong class="verdict-abstained">Too few models answered</strong>
+                }
+              }
+              <span class="verdict-source">{{ opinion.consensus }}</span>
+            } @else {
+              <button
+                type="button"
+                class="button"
+                [disabled]="verdict.status() !== 'ready' || verdict.opinionLoading() !== null"
+                (click)="verdict.secondOpinion(issue)"
+              >
+                {{
+                  verdict.opinionLoading() === issue.number
+                    ? 'Asking two models…'
+                    : 'Get a second opinion'
+                }}
+              </button>
+            }
+          </div>
+          @if (verdict.opinions().get(issue.number); as opinion) {
+            <ul class="opinion-members" aria-label="Answers of each model">
+              @for (member of opinion.members; track member.model) {
+                <li>
+                  <span class="opinion-model">{{ member.model }}</span>
+                  @if (member.outcome === 'ok') {
+                    <span
+                      class="lane-chip"
+                      [class.is-different]="differs(opinion, 'lane')"
+                      [attr.data-lane]="member.lane"
+                      >{{ member.lane }}</span
+                    >
+                    <span class="opinion-effort" [class.is-different]="differs(opinion, 'effort')">
+                      {{ member.effort }}
+                    </span>
+                  } @else {
+                    <span class="verdict-abstained opinion-missing"
+                      >no answer ({{ member.outcome }})</span
+                    >
+                  }
+                </li>
+              }
+            </ul>
+          }
+
+          <div class="verdict-row">
             <span class="verdict-key">First step</span>
             @if (verdict.steps().get(issue.number); as step) {
               @if (step.step; as name) {
@@ -195,6 +250,12 @@ export class IssueDrawer {
   });
 
   protected readonly sections = computed(() => outline(this.store.selectedIssue()?.body ?? ''));
+
+  /** True when the models that answered gave different values for this question. */
+  protected differs(opinion: SecondOpinion, question: 'lane' | 'effort'): boolean {
+    const answered = opinion.members.filter((member) => member.outcome === 'ok');
+    return new Set(answered.map((member) => member[question])).size > 1;
+  }
 
   protected jumpTo(index: number): void {
     const headings = this.content()?.nativeElement.querySelectorAll('h1, h2, h3');

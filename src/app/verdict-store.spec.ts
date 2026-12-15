@@ -130,3 +130,84 @@ describe('VerdictStore saved results and drift', () => {
     expect(verdict.drift().map((entry) => entry.number)).toEqual([2]);
   });
 });
+
+describe('VerdictStore model picker and second opinion', () => {
+  const status = (models: string[]) => ({
+    default: 'ollama',
+    providers: [
+      {
+        id: 'ollama',
+        readiness: 'ready',
+        models: models.map((name, index) => ({ name, default: index === 0, status: 'ready' })),
+      },
+    ],
+  });
+
+  function setUp(models: string[]) {
+    const bodies: Record<string, unknown>[] = [];
+    vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
+      if (url.endsWith('/status')) return Response.json(status(models));
+      const body = JSON.parse(String(init?.body)) as Record<string, unknown>;
+      bodies.push(body);
+      if (url.endsWith('/second-opinion')) {
+        return Response.json({
+          consensus: 'issue-atlas.triage.consensus@1',
+          status: 'disagreed',
+          lane: null,
+          effort: null,
+          members: [
+            { model: 'd3:4b', outcome: 'ok', lane: 'now', effort: 'small' },
+            { model: 'strands-decider:2b', outcome: 'ok', lane: 'later', effort: 'small' },
+          ],
+        });
+      }
+      return Response.json({ verdicts: [{ number: 1, status: 'ok', lane: 'now' }] });
+    });
+    const issues = TestBed.inject(IssueStore);
+    const verdict = TestBed.inject(VerdictStore);
+    issues.showIssues('owner/repo', [toIssue({ number: 1, title: 'Issue 1' })!]);
+    return { issues, verdict, bodies };
+  }
+
+  beforeEach(() => localStorage.clear());
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('sends the chosen model and drops a saved model that the API no longer offers', async () => {
+    const first = setUp(['d3:4b', 'strands-decider:2b']);
+    await first.verdict.checkStatus();
+    await first.verdict.triage(first.issues.issues());
+    expect(first.bodies[0]['model']).toBeUndefined();
+
+    first.verdict.chooseModel('strands-decider:2b');
+    await first.verdict.triage(first.issues.issues());
+    expect(first.bodies[1]['model']).toBe('strands-decider:2b');
+    expect(first.verdict.model()).toBe('ollama · strands-decider:2b');
+
+    TestBed.resetTestingModule();
+    const kept = setUp(['d3:4b', 'strands-decider:2b']);
+    await kept.verdict.checkStatus();
+    expect(kept.verdict.chosenModel()).toBe('strands-decider:2b');
+
+    TestBed.resetTestingModule();
+    const gone = setUp(['d3:4b']);
+    await gone.verdict.checkStatus();
+    expect(gone.verdict.chosenModel()).toBeNull();
+    expect(gone.verdict.model()).toBe('ollama · d3:4b');
+  });
+
+  it('keeps a second opinion with the other saved results', async () => {
+    const { issues, verdict, bodies } = setUp(['d3:4b']);
+    await verdict.secondOpinion(issues.issues()[0]);
+    expect(bodies[0]['issue']).toMatchObject({ number: 1, title: 'Issue 1' });
+
+    TestBed.resetTestingModule();
+    const reloaded = setUp(['d3:4b']).verdict;
+    expect(reloaded.opinions().get(1)).toMatchObject({
+      status: 'disagreed',
+      members: [{ lane: 'now' }, { lane: 'later' }],
+    });
+
+    reloaded.forget();
+    expect(reloaded.opinions().size).toBe(0);
+  });
+});

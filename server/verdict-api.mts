@@ -43,24 +43,35 @@ class BadRequest extends Error {}
 // The triage questions live in a versioned template, templates/issue-atlas.triage.v1.json.
 // To change them, add a new version of the file and raise TRIAGE_TEMPLATE.version.
 const TRIAGE_TEMPLATE = { id: 'issue-atlas.triage', version: 1 };
+// d3:4b and strands-decider:2b answer the same triage questions at the same time.
+// See config/routing/issue-atlas.triage.consensus.v1.json.
+const TRIAGE_CONSENSUS = { id: 'issue-atlas.triage.consensus', version: 1 };
 const TRIAGE_CONCURRENCY = 2;
 const PROJECT_TEMPLATE_DIR = fileURLToPath(new URL('../templates/', import.meta.url));
+const PROJECT_ROUTING_DIR = fileURLToPath(new URL('../config/routing/', import.meta.url));
 
-// Load the project's templates unless the operator chose another directory.
+// Load the project's templates and routing profiles unless the operator chose other directories.
 const engine = createDecisionEngine({
   env: {
     ...process.env,
     DECISION_TEMPLATE_DIR: process.env['DECISION_TEMPLATE_DIR'] || PROJECT_TEMPLATE_DIR,
+    DECISION_ROUTING_DIR: process.env['DECISION_ROUTING_DIR'] || PROJECT_ROUTING_DIR,
   },
 });
-const triageTemplateLoaded = engine
-  .templates()
-  .templates.some(
-    ({ id, version }) => id === TRIAGE_TEMPLATE.id && version === TRIAGE_TEMPLATE.version,
-  );
-if (!triageTemplateLoaded) {
+
+type Identity = { id: string; version: number };
+const hasProfile = (list: Identity[], wanted: Identity) =>
+  list.some(({ id, version }) => id === wanted.id && version === wanted.version);
+
+if (!hasProfile(engine.templates().templates, TRIAGE_TEMPLATE)) {
   console.error(
     `[verdict-api] Template ${TRIAGE_TEMPLATE.id}@${TRIAGE_TEMPLATE.version} is missing. Copy templates/issue-atlas.triage.v1.json into DECISION_TEMPLATE_DIR, or unset it.`,
+  );
+  process.exit(1);
+}
+if (!hasProfile(engine.profiles().consensuses, TRIAGE_CONSENSUS)) {
+  console.error(
+    `[verdict-api] Consensus profile ${TRIAGE_CONSENSUS.id}@${TRIAGE_CONSENSUS.version} is missing. Copy config/routing/issue-atlas.triage.consensus.v1.json into DECISION_ROUTING_DIR, or unset it.`,
   );
   process.exit(1);
 }
@@ -109,6 +120,18 @@ function readIssues(body: unknown): TriageIssue[] {
     throw new BadRequest(`Send 1 to ${MAX_ISSUES_PER_REQUEST} issues.`);
   }
   return issues.map(readIssue);
+}
+
+/** The optional per-call model override. Verdict Kit checks it against the allowlist. */
+function readModel(body: unknown): string | undefined {
+  const model = (body as { model?: unknown } | null)?.model;
+  if (model === undefined) {
+    return undefined;
+  }
+  if (typeof model !== 'string' || model.length === 0 || model.length > 256) {
+    throw new BadRequest('model must be a model name.');
+  }
+  return model;
 }
 
 // Probabilities are optional: report them only when the provider returned them.
@@ -165,7 +188,7 @@ function triageState(issue: TriageIssue): JsonValue {
 }
 
 /** Validates one issue against the template, then asks the model. Errors stay per issue. */
-async function triageOne(issue: TriageIssue, signal: AbortSignal) {
+async function triageOne(issue: TriageIssue, model: string | undefined, signal: AbortSignal) {
   const state = triageState(issue);
   const template = `${TRIAGE_TEMPLATE.id}@${TRIAGE_TEMPLATE.version}`;
   const { valid } = await engine.validate({ template: TRIAGE_TEMPLATE, state });
@@ -173,7 +196,7 @@ async function triageOne(issue: TriageIssue, signal: AbortSignal) {
     return { number: issue.number, status: 'error', code: 'invalid_state', template };
   }
   try {
-    const { result } = await engine.run({ template: TRIAGE_TEMPLATE, state }, { signal });
+    const { result } = await engine.run({ template: TRIAGE_TEMPLATE, state, model }, { signal });
     return { number: issue.number, status: 'ok', template, ...summarize(result) };
   } catch (error) {
     if (signal.aborted || !(error instanceof DecisionError)) {
@@ -185,13 +208,14 @@ async function triageOne(issue: TriageIssue, signal: AbortSignal) {
 
 async function triage(body: unknown, signal: AbortSignal) {
   const issues = readIssues(body);
+  const model = readModel(body);
   // Results keep the input order, whatever order the calls finish in.
   const verdicts: Awaited<ReturnType<typeof triageOne>>[] = new Array(issues.length);
   let next = 0;
   const worker = async () => {
     while (next < issues.length) {
       const index = next++;
-      verdicts[index] = await triageOne(issues[index], signal);
+      verdicts[index] = await triageOne(issues[index], model, signal);
     }
   };
   await Promise.all(Array.from({ length: Math.min(TRIAGE_CONCURRENCY, issues.length) }, worker));
@@ -220,6 +244,34 @@ async function firstStep(body: unknown, signal: AbortSignal) {
       model,
       outcome,
       margin: margin ?? null,
+    })),
+  };
+}
+
+function choiceOf(value: string | boolean | number | undefined): string | null {
+  return typeof value === 'string' ? value : null;
+}
+
+// The members' probabilities are not calibrated against each other, so the answer compares
+// labels only: "agreed" needs the same lane and effort from every member that answered.
+async function secondOpinion(body: unknown, signal: AbortSignal) {
+  const [issue] = readIssues({ issues: [(body as { issue?: unknown } | null)?.issue] });
+  const { consensus, status, result, members } = await engine.consensus(
+    { consensus: TRIAGE_CONSENSUS, state: triageState(issue) },
+    { signal },
+  );
+  const lane = result?.answers['lane'];
+  const effort = result?.answers['effort'];
+  return {
+    consensus: `${consensus.id}@${consensus.version}`,
+    status,
+    lane: lane?.type === 'choice' ? lane.choice : null,
+    effort: effort?.type === 'choice' ? effort.choice : null,
+    members: members.map(({ model, outcome, answers }) => ({
+      model,
+      outcome,
+      lane: choiceOf(answers?.['lane']),
+      effort: choiceOf(answers?.['effort']),
     })),
   };
 }
@@ -256,6 +308,8 @@ async function handle(request: IncomingMessage, response: ServerResponse): Promi
       sendJson(response, 200, await triage(await readJson(request), controller.signal));
     } else if (route === 'POST /api/verdict/first-step') {
       sendJson(response, 200, await firstStep(await readJson(request), controller.signal));
+    } else if (route === 'POST /api/verdict/second-opinion') {
+      sendJson(response, 200, await secondOpinion(await readJson(request), controller.signal));
     } else {
       sendJson(response, 404, { error: 'not_found', message: `No route for ${route}.` });
     }

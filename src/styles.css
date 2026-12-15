@@ -1277,6 +1277,66 @@ a.source-badge:hover {
   color: var(--ink-faint);
 }
 
+.model-picker {
+  flex: 1;
+  min-width: 0;
+  padding: 2px 4px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+}
+
+.opinion-agreed {
+  color: var(--lane-next);
+  text-transform: none !important;
+}
+
+.opinion-members {
+  display: grid;
+  grid-template-columns: max-content max-content max-content;
+  align-items: center;
+  gap: 6px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+}
+
+.opinion-members li {
+  display: contents;
+}
+
+.opinion-model {
+  color: var(--ink-soft);
+  font: 11px var(--mono);
+}
+
+.opinion-members .lane-chip {
+  justify-self: start;
+}
+
+.opinion-effort {
+  color: var(--ink-soft);
+}
+
+.opinion-missing {
+  grid-column: span 2;
+}
+
+/* An answer that the other model did not give: the reason the models disagree. */
+.opinion-effort.is-different {
+  color: #8a5300;
+  font-weight: 600;
+}
+
+.lane-chip.is-different {
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 3px #c98a2b;
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;

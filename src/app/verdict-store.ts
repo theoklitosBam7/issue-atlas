@@ -7,6 +7,8 @@ const API = '/api/verdict';
 const BATCH_SIZE = 4;
 const EXCERPT_LENGTH = 1500;
 const RESULTS_KEY_PREFIX = 'issue-atlas:verdict:';
+const MODEL_KEY = 'issue-atlas:model';
+const OPINION_STATUSES: readonly SecondOpinion['status'][] = ['agreed', 'disagreed', 'no_quorum'];
 // Same value as MIN_LANE_MARGIN in server/verdict-api.mts, the gate's lane margin.
 export const MIN_LANE_MARGIN = 0.3;
 const GATE_ACTIONS: readonly GateAction[] = ['allow', 'review', 'block'];
@@ -44,6 +46,23 @@ export interface FirstStep {
   stages: CascadeStage[];
 }
 
+export interface OpinionMember {
+  model: string;
+  // "ok", "budget", or a Verdict Kit error code.
+  outcome: string;
+  lane: string | null;
+  effort: string | null;
+}
+
+export interface SecondOpinion {
+  // "agreed" means every model that answered gave the same lane and effort.
+  status: 'agreed' | 'disagreed' | 'no_quorum';
+  lane: string | null;
+  effort: string | null;
+  consensus: string;
+  members: OpinionMember[];
+}
+
 interface TriageVerdict {
   number: number;
   status: 'ok' | 'error';
@@ -65,6 +84,7 @@ function isPlannedLane(value: unknown): value is PlannedLane {
 interface Results {
   suggestions: Map<number, Suggestion>;
   steps: Map<number, FirstStep>;
+  opinions: Map<number, SecondOpinion>;
 }
 
 export interface Drift {
@@ -110,14 +130,28 @@ function readSavedResults(repo: string): Results {
         (entry['status'] === 'accepted' || entry['status'] === 'abstained') &&
         Array.isArray(entry['stages']),
     ),
+    opinions: readEntries<SecondOpinion>(
+      record['opinions'],
+      (entry) =>
+        OPINION_STATUSES.includes(entry['status'] as SecondOpinion['status']) &&
+        Array.isArray(entry['members']),
+    ),
   };
 }
 
 function saveResults(repo: string, results: Results): void {
   localStorage.setItem(
     RESULTS_KEY_PREFIX + repo,
-    JSON.stringify({ suggestions: [...results.suggestions], steps: [...results.steps] }),
+    JSON.stringify({
+      suggestions: [...results.suggestions],
+      steps: [...results.steps],
+      opinions: [...results.opinions],
+    }),
   );
+}
+
+function emptyResults(): Results {
+  return { suggestions: new Map(), steps: new Map(), opinions: new Map() };
 }
 
 function toRequestIssue(issue: Issue) {
@@ -147,18 +181,25 @@ export class VerdictStore {
   private readonly issues = inject(IssueStore);
 
   readonly status = signal<VerdictStatus>('checking');
-  readonly model = signal<string | null>(null);
+  readonly provider = signal<string | null>(null);
+  // Ready models of the default provider. The first one is the provider's default.
+  readonly models = signal<string[]>([]);
+  // The model that the user picked for triage, or null for the provider's default.
+  readonly chosenModel = signal<string | null>(localStorage.getItem(MODEL_KEY));
   readonly error = signal<string | null>(null);
   readonly progress = signal<{ done: number; total: number } | null>(null);
   readonly stepLoading = signal<number | null>(null);
+  readonly opinionLoading = signal<number | null>(null);
+
+  /** The provider and model that triage uses, such as "ollama · d3:4b". */
+  readonly model = computed(() => {
+    const model = this.chosenModel() ?? this.models()[0];
+    return model ? `${this.provider()} · ${model}` : this.provider();
+  });
 
   // Results of the last repository that changed them. They are also saved per repository,
   // so a reload or a return to another repository reads them back.
-  private readonly results = signal<Results & { repo: string }>({
-    repo: '',
-    suggestions: new Map(),
-    steps: new Map(),
-  });
+  private readonly results = signal<Results & { repo: string }>({ repo: '', ...emptyResults() });
 
   private readonly current = computed<Results>(() => {
     const repo = this.issues.repo();
@@ -168,6 +209,7 @@ export class VerdictStore {
 
   readonly suggestions = computed(() => this.current().suggestions);
   readonly steps = computed(() => this.current().steps);
+  readonly opinions = computed(() => this.current().opinions);
 
   /**
    * Planned issues whose suggestion points to another lane with a clear margin. The gate's
@@ -223,12 +265,20 @@ export class VerdictStore {
         providers: {
           id: string;
           readiness?: string;
-          models?: { name: string; default: boolean }[];
+          models?: { name: string; default: boolean; status?: string }[];
         }[];
       };
       const provider = data.providers.find((entry) => entry.id === data.default);
-      const model = provider?.models?.find((entry) => entry.default)?.name ?? null;
-      this.model.set(model ? `${provider?.id} · ${model}` : (provider?.id ?? null));
+      const ready = (provider?.models ?? [])
+        .filter((entry) => entry.status === 'ready')
+        .sort((a, b) => Number(b.default) - Number(a.default))
+        .map((entry) => entry.name);
+      this.provider.set(provider?.id ?? null);
+      this.models.set(ready);
+      // A saved choice that the API no longer offers falls back to the default.
+      if (!ready.includes(this.chosenModel() ?? '')) {
+        this.chooseModel(null);
+      }
       this.status.set(provider?.readiness === 'ready' ? 'ready' : 'offline');
       this.error.set(
         provider?.readiness === 'ready'
@@ -238,6 +288,17 @@ export class VerdictStore {
     } catch {
       this.status.set('offline');
       this.error.set('The Verdict API does not answer. Start it with pnpm run api.');
+    }
+  }
+
+  /** Picks the model for later triage requests. Null, or the default model, means the default. */
+  chooseModel(model: string | null): void {
+    const chosen = model === this.models()[0] ? null : model;
+    this.chosenModel.set(chosen);
+    if (chosen === null) {
+      localStorage.removeItem(MODEL_KEY);
+    } else {
+      localStorage.setItem(MODEL_KEY, chosen);
     }
   }
 
@@ -255,6 +316,7 @@ export class VerdictStore {
         const chunk = issues.slice(start, start + BATCH_SIZE);
         const { verdicts } = await postJson<{ verdicts: TriageVerdict[] }>('triage', {
           issues: chunk.map(toRequestIssue),
+          model: this.chosenModel() ?? undefined,
         });
         if (this.issues.repo() !== repo) {
           return;
@@ -328,6 +390,25 @@ export class VerdictStore {
     }
   }
 
+  /** Asks two local models the triage questions through the issue-atlas consensus profile. */
+  async secondOpinion(issue: Issue): Promise<void> {
+    const repo = this.issues.repo();
+    this.opinionLoading.set(issue.number);
+    this.error.set(null);
+    try {
+      const opinion = await postJson<SecondOpinion>('second-opinion', {
+        issue: toRequestIssue(issue),
+      });
+      this.store(repo, (results) => results.opinions.set(issue.number, opinion));
+    } catch (error) {
+      this.error.set(
+        `Second opinion failed: ${error instanceof Error ? error.message : 'unknown error'}.`,
+      );
+    } finally {
+      this.opinionLoading.set(null);
+    }
+  }
+
   accept(number: number): void {
     const suggestion = this.suggestions().get(number);
     if (suggestion) {
@@ -342,16 +423,21 @@ export class VerdictStore {
     }
   }
 
-  /** Deletes the saved suggestions and first steps of the current repository. */
+  /** Deletes the saved suggestions, first steps and second opinions of the current repository. */
   forget(): void {
     const repo = this.issues.repo();
     localStorage.removeItem(RESULTS_KEY_PREFIX + repo);
-    this.results.set({ repo, suggestions: new Map(), steps: new Map() });
+    this.results.set({ repo, ...emptyResults() });
   }
 
   private store(repo: string, change: (results: Results) => void): void {
     const base = this.results().repo === repo ? this.results() : readSavedResults(repo);
-    const next = { repo, suggestions: new Map(base.suggestions), steps: new Map(base.steps) };
+    const next = {
+      repo,
+      suggestions: new Map(base.suggestions),
+      steps: new Map(base.steps),
+      opinions: new Map(base.opinions),
+    };
     change(next);
     this.results.set(next);
     saveResults(repo, next);

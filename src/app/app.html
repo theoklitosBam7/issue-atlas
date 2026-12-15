@@ -134,7 +134,26 @@
             Checking the decision model…
           }
           @case ('ready') {
-            {{ verdict.model() }} ready
+            @if (verdict.models().length > 1) {
+              <select
+                class="model-picker"
+                aria-label="Triage model"
+                [title]="verdict.model() + ' ready'"
+                [disabled]="verdict.running()"
+                (change)="chooseModel($event)"
+              >
+                @for (name of verdict.models(); track name) {
+                  <option
+                    [value]="name"
+                    [selected]="name === (verdict.chosenModel() ?? verdict.models()[0])"
+                  >
+                    {{ name }}{{ $first ? ' (default)' : '' }}
+                  </option>
+                }
+              </select>
+            } @else {
+              {{ verdict.model() }} ready
+            }
           }
           @default {
             Decision model offline
@@ -228,7 +247,9 @@
       @if (verdict.error(); as error) {
         <p class="verdict-error" role="alert">{{ error }}</p>
       }
-      @if (verdict.suggestions().size > 0 || verdict.steps().size > 0) {
+      @if (
+        verdict.suggestions().size > 0 || verdict.steps().size > 0 || verdict.opinions().size > 0
+      ) {
         <button type="button" class="link-button" (click)="verdict.forget()">
           Forget suggestions
         </button>

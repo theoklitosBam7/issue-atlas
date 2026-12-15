@@ -51,6 +51,10 @@ export class App {
     void this.verdict.triage(this.store.visible());
   }
 
+  protected chooseModel(event: Event): void {
+    this.verdict.chooseModel((event.target as HTMLSelectElement).value);
+  }
+
   protected loadRepo(event: Event, repo: string): void {
     event.preventDefault();
     void this.store.load(repo);
