@@ -3,7 +3,7 @@ import { Component, ElementRef, computed, inject, viewChild } from '@angular/cor
 import { marked } from 'marked';
 import { IssueStore } from './issue-store';
 import { LANE_DETAILS, PLANNED_LANES, outline } from './models';
-import { VerdictStore } from './verdict-store';
+import { MIN_LANE_MARGIN, VerdictStore } from './verdict-store';
 
 @Component({
   selector: 'app-issue-drawer',
@@ -184,8 +184,7 @@ export class IssueDrawer {
   protected readonly verdict = inject(VerdictStore);
   protected readonly lanes = LANE_DETAILS;
   protected readonly laneOrder = PLANNED_LANES;
-  // Keep in sync with MIN_LANE_MARGIN in server/verdict-api.mts.
-  protected readonly minMargin = 0.3;
+  protected readonly minMargin = MIN_LANE_MARGIN;
   private readonly content = viewChild<ElementRef<HTMLElement>>('content');
 
   protected readonly html = computed(() => {

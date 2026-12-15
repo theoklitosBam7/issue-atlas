@@ -6,6 +6,10 @@ const API = '/api/verdict';
 // Small batches let the progress bar move while the model works.
 const BATCH_SIZE = 4;
 const EXCERPT_LENGTH = 1500;
+const RESULTS_KEY_PREFIX = 'issue-atlas:verdict:';
+// Same value as MIN_LANE_MARGIN in server/verdict-api.mts, the gate's lane margin.
+export const MIN_LANE_MARGIN = 0.3;
+const GATE_ACTIONS: readonly GateAction[] = ['allow', 'review', 'block'];
 
 export type VerdictStatus = 'checking' | 'ready' | 'offline';
 export type GateAction = 'allow' | 'review' | 'block';
@@ -58,6 +62,64 @@ function isPlannedLane(value: unknown): value is PlannedLane {
   return PLANNED_LANES.includes(value as PlannedLane);
 }
 
+interface Results {
+  suggestions: Map<number, Suggestion>;
+  steps: Map<number, FirstStep>;
+}
+
+export interface Drift {
+  number: number;
+  planned: PlannedLane;
+  suggestion: Suggestion;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null;
+}
+
+// Saved data comes from localStorage, so keep only entries with the expected shape.
+function readEntries<T>(value: unknown, valid: (entry: Record<string, unknown>) => boolean) {
+  const entries = new Map<number, T>();
+  if (!Array.isArray(value)) {
+    return entries;
+  }
+  for (const item of value) {
+    if (Array.isArray(item) && Number.isInteger(item[0]) && isRecord(item[1]) && valid(item[1])) {
+      entries.set(item[0] as number, item[1] as T);
+    }
+  }
+  return entries;
+}
+
+function readSavedResults(repo: string): Results {
+  let saved: unknown = null;
+  try {
+    saved = JSON.parse(localStorage.getItem(RESULTS_KEY_PREFIX + repo) ?? 'null');
+  } catch {
+    // Treat unreadable data as no saved results.
+  }
+  const record = isRecord(saved) ? saved : {};
+  return {
+    suggestions: readEntries<Suggestion>(
+      record['suggestions'],
+      (entry) => isPlannedLane(entry['lane']) && GATE_ACTIONS.includes(entry['gate'] as GateAction),
+    ),
+    steps: readEntries<FirstStep>(
+      record['steps'],
+      (entry) =>
+        (entry['status'] === 'accepted' || entry['status'] === 'abstained') &&
+        Array.isArray(entry['stages']),
+    ),
+  };
+}
+
+function saveResults(repo: string, results: Results): void {
+  localStorage.setItem(
+    RESULTS_KEY_PREFIX + repo,
+    JSON.stringify({ suggestions: [...results.suggestions], steps: [...results.steps] }),
+  );
+}
+
 function toRequestIssue(issue: Issue) {
   return {
     number: issue.number,
@@ -90,24 +152,44 @@ export class VerdictStore {
   readonly progress = signal<{ done: number; total: number } | null>(null);
   readonly stepLoading = signal<number | null>(null);
 
-  // Suggestions belong to one repository and are dropped when another one loads.
-  private readonly results = signal<{
-    repo: string;
-    suggestions: Map<number, Suggestion>;
-    steps: Map<number, FirstStep>;
-  }>({ repo: '', suggestions: new Map(), steps: new Map() });
+  // Results of the last repository that changed them. They are also saved per repository,
+  // so a reload or a return to another repository reads them back.
+  private readonly results = signal<Results & { repo: string }>({
+    repo: '',
+    suggestions: new Map(),
+    steps: new Map(),
+  });
 
-  readonly suggestions = computed(() =>
-    this.results().repo === this.issues.repo()
-      ? this.results().suggestions
-      : new Map<number, Suggestion>(),
-  );
+  private readonly current = computed<Results>(() => {
+    const repo = this.issues.repo();
+    const results = this.results();
+    return results.repo === repo ? results : readSavedResults(repo);
+  });
 
-  readonly steps = computed(() =>
-    this.results().repo === this.issues.repo()
-      ? this.results().steps
-      : new Map<number, FirstStep>(),
-  );
+  readonly suggestions = computed(() => this.current().suggestions);
+  readonly steps = computed(() => this.current().steps);
+
+  /**
+   * Planned issues whose suggestion points to another lane with a clear margin. The gate's
+   * effort rule does not apply here: a large issue in the wrong lane is still drift.
+   */
+  readonly drift = computed<Drift[]>(() => {
+    this.issues.plan();
+    const drift: Drift[] = [];
+    for (const [number, suggestion] of this.suggestions()) {
+      const planned = this.issues.laneOf(number);
+      if (
+        planned !== 'inbox' &&
+        planned !== suggestion.lane &&
+        suggestion.margin !== null &&
+        suggestion.margin >= MIN_LANE_MARGIN &&
+        this.issues.issues().some((issue) => issue.number === number)
+      ) {
+        drift.push({ number, planned, suggestion });
+      }
+    }
+    return drift.sort((a, b) => (b.suggestion.margin ?? 0) - (a.suggestion.margin ?? 0));
+  });
 
   /** Suggestions whose lane differs from the issue's current lane. */
   readonly pending = computed(() => {
@@ -260,24 +342,18 @@ export class VerdictStore {
     }
   }
 
-  private store(
-    repo: string,
-    change: (results: {
-      suggestions: Map<number, Suggestion>;
-      steps: Map<number, FirstStep>;
-    }) => void,
-  ): void {
-    this.results.update((current) => {
-      const next =
-        current.repo === repo
-          ? { repo, suggestions: new Map(current.suggestions), steps: new Map(current.steps) }
-          : {
-              repo,
-              suggestions: new Map<number, Suggestion>(),
-              steps: new Map<number, FirstStep>(),
-            };
-      change(next);
-      return next;
-    });
+  /** Deletes the saved suggestions and first steps of the current repository. */
+  forget(): void {
+    const repo = this.issues.repo();
+    localStorage.removeItem(RESULTS_KEY_PREFIX + repo);
+    this.results.set({ repo, suggestions: new Map(), steps: new Map() });
+  }
+
+  private store(repo: string, change: (results: Results) => void): void {
+    const base = this.results().repo === repo ? this.results() : readSavedResults(repo);
+    const next = { repo, suggestions: new Map(base.suggestions), steps: new Map(base.steps) };
+    change(next);
+    this.results.set(next);
+    saveResults(repo, next);
   }
 }

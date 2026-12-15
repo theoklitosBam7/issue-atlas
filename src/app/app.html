@@ -189,8 +189,49 @@
           review: the lanes are close or the work is large.
         </p>
       }
+      @if (verdict.drift().length > 0) {
+        <div class="drift">
+          <h3>Plan vs Verdict</h3>
+          <p class="panel-hint">Planned issues where Verdict clearly picks another lane.</p>
+          <ul>
+            @for (entry of verdict.drift(); track entry.number) {
+              <li>
+                <button type="button" class="drift-issue" (click)="store.select(entry.number)">
+                  #{{ entry.number }}
+                </button>
+                <span class="drift-lanes">
+                  <span class="lane-chip is-planned" [attr.data-lane]="entry.planned">{{
+                    entry.planned
+                  }}</span>
+                  <span class="drift-arrow" aria-label="Verdict suggests">→</span>
+                  <span class="lane-chip" [attr.data-lane]="entry.suggestion.lane">{{
+                    entry.suggestion.lane
+                  }}</span>
+                  @if (entry.suggestion.probabilities?.[entry.suggestion.lane]; as p) {
+                    <span class="drift-p">{{ p | percent }}</span>
+                  }
+                </span>
+                <button
+                  type="button"
+                  class="verdict-accept"
+                  [attr.data-lane]="entry.suggestion.lane"
+                  [attr.aria-label]="'Move #' + entry.number + ' to ' + entry.suggestion.lane"
+                  (click)="verdict.accept(entry.number)"
+                >
+                  Move
+                </button>
+              </li>
+            }
+          </ul>
+        </div>
+      }
       @if (verdict.error(); as error) {
         <p class="verdict-error" role="alert">{{ error }}</p>
+      }
+      @if (verdict.suggestions().size > 0 || verdict.steps().size > 0) {
+        <button type="button" class="link-button" (click)="verdict.forget()">
+          Forget suggestions
+        </button>
       }
       @if (verdict.status() === 'offline') {
         <button type="button" class="link-button" (click)="verdict.checkStatus()">

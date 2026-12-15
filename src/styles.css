@@ -1342,3 +1342,79 @@ a.source-badge:hover {
   padding-inline: 8px;
   white-space: nowrap;
 }
+
+/* Plan vs Verdict */
+
+.drift h3 {
+  margin: 4px 0 2px;
+  color: var(--ink-faint);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.drift .panel-hint {
+  margin: 0 0 6px;
+}
+
+.drift ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.drift li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.drift-issue {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 12px var(--mono);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.drift-lanes {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.lane-chip {
+  padding: 1px 7px;
+  border: 1px solid var(--lane);
+  border-radius: 999px;
+  background: var(--lane);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+/* The planned lane is the one Verdict disagrees with, so it gets an outline only. */
+.lane-chip.is-planned {
+  background: transparent;
+  color: var(--lane);
+  font-weight: 500;
+}
+
+.drift-arrow {
+  color: var(--ink-faint);
+}
+
+.drift-p {
+  color: var(--ink-soft);
+  font: 11px var(--mono);
+}

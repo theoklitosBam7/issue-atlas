@@ -5,7 +5,7 @@ import {
   CdkDropList,
   CdkDropListGroup,
 } from '@angular/cdk/drag-drop';
-import { DecimalPipe } from '@angular/common';
+import { DecimalPipe, PercentPipe } from '@angular/common';
 import { Component, ElementRef, inject, viewChild } from '@angular/core';
 import { IssueCard } from './issue-card';
 import { IssueDrawer } from './issue-drawer';
@@ -18,6 +18,7 @@ import { VerdictStore } from './verdict-store';
   selector: 'app-root',
   imports: [
     DecimalPipe,
+    PercentPipe,
     CdkDropListGroup,
     CdkDropList,
     CdkDrag,
