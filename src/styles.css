@@ -1337,3 +1337,8 @@ a.source-badge:hover {
     transition: none !important;
   }
 }
+
+.verdict-panel .actions-row .button {
+  padding-inline: 8px;
+  white-space: nowrap;
+}

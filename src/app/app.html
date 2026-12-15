@@ -164,11 +164,16 @@
           type="button"
           class="button"
           [disabled]="
-            verdict.status() !== 'ready' || verdict.running() || store.issues().length === 0
+            verdict.status() !== 'ready' || verdict.running() || store.visible().length === 0
           "
-          (click)="triageAll()"
+          [title]="store.hasFilters() ? 'Triage the issues that match the filters' : ''"
+          (click)="triageShown()"
         >
-          Triage all
+          @if (store.hasFilters()) {
+            Triage {{ store.visible().length }} shown
+          } @else {
+            Triage all
+          }
         </button>
       </div>
       @if (verdict.confident().length > 0) {

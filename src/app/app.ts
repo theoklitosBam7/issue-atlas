@@ -45,8 +45,9 @@ export class App {
     void this.verdict.triage(this.store.lanes().inbox);
   }
 
-  protected triageAll(): void {
-    void this.verdict.triage(this.store.issues());
+  /** Triages the issues that the board shows in every lane, so filters choose the issues. */
+  protected triageShown(): void {
+    void this.verdict.triage(this.store.visible());
   }
 
   protected loadRepo(event: Event, repo: string): void {

@@ -97,8 +97,24 @@ import { VerdictStore } from './verdict-store';
               {{ s.model }}
             </p>
           } @else {
-            <p class="verdict-empty">No lane suggestion yet. Use Triage in the sidebar.</p>
+            <p class="verdict-empty">No lane suggestion yet.</p>
           }
+          <div>
+            <button
+              type="button"
+              class="button"
+              [disabled]="verdict.status() !== 'ready' || verdict.running()"
+              (click)="verdict.triage([issue])"
+            >
+              @if (verdict.running()) {
+                Triaging…
+              } @else if (verdict.suggestions().has(issue.number)) {
+                Triage again
+              } @else {
+                Triage this issue
+              }
+            </button>
+          </div>
 
           <div class="verdict-row">
             <span class="verdict-key">First step</span>
