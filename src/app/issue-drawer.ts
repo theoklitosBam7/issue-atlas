@@ -90,7 +90,12 @@ import { VerdictStore } from './verdict-store';
                 }
               }
             </p>
-            <p class="verdict-source">{{ s.model }}</p>
+            <p class="verdict-source">
+              @if (s.template) {
+                {{ s.template }} ·
+              }
+              {{ s.model }}
+            </p>
           } @else {
             <p class="verdict-empty">No lane suggestion yet. Use Triage in the sidebar.</p>
           }

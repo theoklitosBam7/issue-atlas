@@ -1,0 +1,35 @@
+{
+  "id": "issue-atlas.triage",
+  "version": 1,
+  "description": "Suggest when to work on an open issue of a software project, and how large the work is.",
+  "state_schema": {
+    "type": "object",
+    "properties": {
+      "issue": { "type": "string", "minLength": 1, "maxLength": 320 },
+      "labels": { "type": "string", "maxLength": 2000 },
+      "description": { "type": "string", "maxLength": 1500 }
+    },
+    "required": ["issue"],
+    "additionalProperties": false
+  },
+  "questions": {
+    "lane": {
+      "type": "choice",
+      "instructions": "You plan the roadmap of a software project. Decide when the team should work on this open issue.",
+      "criteria": {
+        "now": "Blocks users, breaks a core workflow, or unlocks other planned work. Do it this cycle.",
+        "next": "Clear user value with a known design. Do it after the current cycle.",
+        "later": "Nice to have, exploratory, process-only, or depends on other work first."
+      }
+    },
+    "effort": {
+      "type": "choice",
+      "instructions": "Estimate the size of the work that the issue describes.",
+      "criteria": {
+        "small": "A focused change in one area, about a day of work.",
+        "medium": "Several files or one new component, a few days of work.",
+        "large": "A cross-cutting change, a migration, or a new subsystem."
+      }
+    }
+  }
+}

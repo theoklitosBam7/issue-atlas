@@ -1,9 +1,10 @@
 // Small HTTP API that runs the Verdict Kit SDK for the Angular app.
 // The SDK reads process.env and local files, so it must run in Node, not in the browser.
+import { fileURLToPath } from 'node:url';
 import { createServer } from 'node:http';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { createDecisionEngine, DecisionError } from '@theoklitosbam7/verdict-kit';
-import type { DecisionQuestions, DecisionResponse, JsonValue } from '@theoklitosbam7/verdict-kit';
+import type { DecisionResponse, JsonValue } from '@theoklitosbam7/verdict-kit';
 import { GitHubError, SEARCH_MAX_PAGE, searchOpenIssues } from './github-search.mts';
 
 type DecisionAnswer = DecisionResponse['answers'][string];
@@ -30,28 +31,6 @@ const REPO_PATTERN = /^[\w.-]+\/[\w.-]+$/;
 // Optional. Raises the GitHub search limit and allows private repositories.
 const GITHUB_TOKEN = process.env['GITHUB_TOKEN']?.trim() || null;
 
-const TRIAGE_QUESTIONS: DecisionQuestions = {
-  lane: {
-    type: 'choice',
-    instructions:
-      'You plan the roadmap of a software project. Decide when the team should work on this open issue.',
-    criteria: {
-      now: 'Blocks users, fixes core editing, or unlocks other planned work. Do it this cycle.',
-      next: 'Clear user value with a known design. Do it after the current cycle.',
-      later: 'Nice to have, exploratory, process-only, or depends on other work first.',
-    },
-  },
-  effort: {
-    type: 'choice',
-    instructions: 'Estimate the size of the work that the issue describes.',
-    criteria: {
-      small: 'A focused change in one area, about a day of work.',
-      medium: 'Several files or one new component, a few days of work.',
-      large: 'A cross-cutting change, a migration, or a new subsystem.',
-    },
-  },
-};
-
 interface TriageIssue {
   number: number;
   title: string;
@@ -61,7 +40,30 @@ interface TriageIssue {
 
 class BadRequest extends Error {}
 
-const engine = createDecisionEngine({ env: process.env });
+// The triage questions live in a versioned template, templates/issue-atlas.triage.v1.json.
+// To change them, add a new version of the file and raise TRIAGE_TEMPLATE.version.
+const TRIAGE_TEMPLATE = { id: 'issue-atlas.triage', version: 1 };
+const TRIAGE_CONCURRENCY = 2;
+const PROJECT_TEMPLATE_DIR = fileURLToPath(new URL('../templates/', import.meta.url));
+
+// Load the project's templates unless the operator chose another directory.
+const engine = createDecisionEngine({
+  env: {
+    ...process.env,
+    DECISION_TEMPLATE_DIR: process.env['DECISION_TEMPLATE_DIR'] || PROJECT_TEMPLATE_DIR,
+  },
+});
+const triageTemplateLoaded = engine
+  .templates()
+  .templates.some(
+    ({ id, version }) => id === TRIAGE_TEMPLATE.id && version === TRIAGE_TEMPLATE.version,
+  );
+if (!triageTemplateLoaded) {
+  console.error(
+    `[verdict-api] Template ${TRIAGE_TEMPLATE.id}@${TRIAGE_TEMPLATE.version} is missing. Copy templates/issue-atlas.triage.v1.json into DECISION_TEMPLATE_DIR, or unset it.`,
+  );
+  process.exit(1);
+}
 
 function sendJson(response: ServerResponse, status: number, body: unknown): void {
   response.writeHead(status, { 'content-type': 'application/json; charset=utf-8' });
@@ -154,34 +156,46 @@ function summarize(result: DecisionResponse) {
   };
 }
 
+function triageState(issue: TriageIssue): JsonValue {
+  return {
+    issue: `#${issue.number} ${issue.title}`,
+    labels: issue.labels.join(', ').slice(0, 2000),
+    description: issue.excerpt,
+  };
+}
+
+/** Validates one issue against the template, then asks the model. Errors stay per issue. */
+async function triageOne(issue: TriageIssue, signal: AbortSignal) {
+  const state = triageState(issue);
+  const template = `${TRIAGE_TEMPLATE.id}@${TRIAGE_TEMPLATE.version}`;
+  const { valid } = await engine.validate({ template: TRIAGE_TEMPLATE, state });
+  if (!valid) {
+    return { number: issue.number, status: 'error', code: 'invalid_state', template };
+  }
+  try {
+    const { result } = await engine.run({ template: TRIAGE_TEMPLATE, state }, { signal });
+    return { number: issue.number, status: 'ok', template, ...summarize(result) };
+  } catch (error) {
+    if (signal.aborted || !(error instanceof DecisionError)) {
+      throw error;
+    }
+    return { number: issue.number, status: 'error', code: error.code, template };
+  }
+}
+
 async function triage(body: unknown, signal: AbortSignal) {
   const issues = readIssues(body);
-  const { results } = await engine.batch(
-    {
-      states: issues.map((issue) => ({
-        issue: `#${issue.number} ${issue.title}`,
-        labels: issue.labels.join(', '),
-        description: issue.excerpt,
-      })),
-      questions: TRIAGE_QUESTIONS,
-      concurrency: 2,
-      failure_mode: 'partial',
-    },
-    { signal },
-  );
-  // Batch results keep input order, so the position maps back to the issue.
-  // A partial batch wraps each result as { index, status, result | code }.
-  return {
-    verdicts: results.map((item, position) => {
-      const number = issues[position].number;
-      if (!('status' in item)) {
-        return { number, status: 'ok', ...summarize(item) };
-      }
-      return item.status === 'ok'
-        ? { number, status: 'ok', ...summarize(item.result) }
-        : { number, status: 'error', code: item.code };
-    }),
+  // Results keep the input order, whatever order the calls finish in.
+  const verdicts: Awaited<ReturnType<typeof triageOne>>[] = new Array(issues.length);
+  let next = 0;
+  const worker = async () => {
+    while (next < issues.length) {
+      const index = next++;
+      verdicts[index] = await triageOne(issues[index], signal);
+    }
   };
+  await Promise.all(Array.from({ length: Math.min(TRIAGE_CONCURRENCY, issues.length) }, worker));
+  return { verdicts };
 }
 
 async function firstStep(body: unknown, signal: AbortSignal) {

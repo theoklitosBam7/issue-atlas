@@ -16,6 +16,8 @@ export interface Suggestion {
   probabilities: Record<string, number> | null;
   effort: string | null;
   model: string;
+  // Template ID and version, such as "issue-atlas.triage@1".
+  template: string | null;
   // Gap between the two most likely lanes, or null without probabilities.
   margin: number | null;
   // Verdict Kit gate outcome. Only "allow" suggestions are accepted in bulk.
@@ -47,6 +49,7 @@ interface TriageVerdict {
   laneProbabilities?: Record<string, number> | null;
   margin?: number | null;
   effort?: string | null;
+  template?: string;
   gate?: { action: GateAction };
   code?: string;
 }
@@ -185,6 +188,7 @@ export class VerdictStore {
               probabilities: verdict.laneProbabilities ?? null,
               effort: verdict.effort ?? null,
               model: `${verdict.provider} · ${verdict.model ?? 'default'}`,
+              template: verdict.template ?? null,
               margin: verdict.margin ?? null,
               // Without a gate outcome, a person decides.
               gate: verdict.gate?.action ?? 'review',
