@@ -1,4 +1,60 @@
-import { outline, priorityOfLabel, toIssue } from './models';
+import markdownStudioIssues from './fixtures/markdown-studio-issues.json';
+import { excerpt, outline, priorityOfLabel, toIssue } from './models';
+
+describe('excerpt', () => {
+  // The planning signal of each issue: its dependency or related-work section, with its label.
+  const signals: Record<number, string[]> = {
+    193: ['## Related Issues\n#167 (optional recent-document ranking)'],
+    194: ['## Related Issues\nCoordinate with #187', 'Reuse authorized document opening from #193'],
+    196: ['## Dependencies\n#193 (fuzzy document navigation and reusable file discovery)'],
+    197: ['## Dependencies and Decisions\nRevise ADR 0002', 'Coordinate with #193 and #196'],
+    198: ['## Dependencies\n#176 (CodeMirror decision/migration)', '#193 (Quick Open)'],
+  };
+
+  it.each(markdownStudioIssues)(
+    'keeps the planning signal of Markdown Studio #$number',
+    (issue) => {
+      expect(issue.body.length).toBeGreaterThan(1500);
+      const result = excerpt(issue.body, 1500);
+      expect(result.length).toBeLessThanOrEqual(1500);
+      expect(result.startsWith(issue.body.slice(0, 500))).toBe(true);
+      for (const signal of signals[issue.number]) {
+        expect(result).toContain(signal);
+      }
+    },
+  );
+
+  it('keeps a body that fits unchanged', () => {
+    const body = '## Dependencies\n#4\n\n' + 'x'.repeat(180);
+    expect(excerpt(body, body.length)).toBe(body);
+  });
+
+  it('ignores headings inside code fences', () => {
+    const body = 'x'.repeat(300) + '\n```md\n## Dependencies\n#9\n```\n' + 'y'.repeat(100);
+    expect(excerpt(body, 200)).toBe(body.slice(0, 200));
+  });
+
+  it('fills the reserved room with dependencies first, then related work', () => {
+    const related = '## Related work\n' + 'r'.repeat(150);
+    const dependencies = '## Dependencies\n#5 ' + 'd'.repeat(50) + '\n### Order\n#6 first';
+    const body = [
+      'Intro ' + 'i'.repeat(400),
+      related,
+      dependencies,
+      '## Notes\n' + 'n'.repeat(100),
+    ].join('\n\n');
+
+    const result = excerpt(body, 300);
+
+    expect(result.length).toBeLessThanOrEqual(300);
+    expect(result).toContain(dependencies);
+    expect(result).toContain('## Related work\nrrr');
+    expect(result).not.toContain('r'.repeat(150));
+    expect(result).not.toContain('## Notes');
+    expect(result.indexOf('## Related work')).toBeLessThan(result.indexOf('## Dependencies'));
+    expect(result.startsWith('Intro iii')).toBe(true);
+  });
+});
 
 describe('priorityOfLabel', () => {
   it.each([

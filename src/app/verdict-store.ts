@@ -1,6 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { IssueStore } from './issue-store';
-import { Issue, PLANNED_LANES, PlannedLane } from './models';
+import { Issue, PLANNED_LANES, PlannedLane, excerpt } from './models';
 
 const API = '/api/verdict';
 // Small batches let the progress bar move while the model works.
@@ -159,7 +159,7 @@ function toRequestIssue(issue: Issue) {
     number: issue.number,
     title: issue.title,
     labels: issue.labels.map((label) => label.name),
-    excerpt: issue.body.slice(0, EXCERPT_LENGTH),
+    excerpt: excerpt(issue.body, EXCERPT_LENGTH),
   };
 }
 
