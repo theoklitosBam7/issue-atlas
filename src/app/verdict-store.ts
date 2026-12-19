@@ -77,6 +77,14 @@ interface TriageVerdict {
   code?: string;
 }
 
+/**
+ * A suggestion can be accepted in bulk when the gate allows it, unless it would move an
+ * issue with a confirmed blocker into Now.
+ */
+export function isConfident(suggestion: Suggestion, blockers: number[]): boolean {
+  return suggestion.gate === 'allow' && !(suggestion.lane === 'now' && blockers.length > 0);
+}
+
 function isPlannedLane(value: unknown): value is PlannedLane {
   return PLANNED_LANES.includes(value as PlannedLane);
 }
@@ -225,6 +233,7 @@ export class VerdictStore {
         planned !== suggestion.lane &&
         suggestion.margin !== null &&
         suggestion.margin >= MIN_LANE_MARGIN &&
+        !(suggestion.lane === 'now' && this.issues.blockers(number).length > 0) &&
         this.issues.issues().some((issue) => issue.number === number)
       ) {
         drift.push({ number, planned, suggestion });
@@ -241,14 +250,18 @@ export class VerdictStore {
     );
   });
 
-  /** Pending suggestions that the gate allows. Only these are accepted in bulk. */
+  /** Pending suggestions that can be accepted in bulk. See isConfident. */
   readonly confident = computed(() =>
-    this.pending().filter(([, suggestion]) => suggestion.gate === 'allow'),
+    this.pending().filter(([number, suggestion]) =>
+      isConfident(suggestion, this.issues.blockers(number)),
+    ),
   );
 
-  /** Pending suggestions that the gate sends to review. */
+  /** Pending suggestions that need a person: the gate sends them to review, or they are blocked. */
   readonly toReview = computed(() =>
-    this.pending().filter(([, suggestion]) => suggestion.gate !== 'allow'),
+    this.pending().filter(
+      ([number, suggestion]) => !isConfident(suggestion, this.issues.blockers(number)),
+    ),
   );
 
   readonly running = computed(() => this.progress() !== null);

@@ -30,6 +30,26 @@ describe('IssueStore', () => {
     expect(store.plan()).toEqual({ now: [2, 4], next: [3], later: [1, 5] });
   });
 
+  it('keeps an issue with an open blocker out of Now and explains why', () => {
+    const blocked = toIssue({
+      number: 6,
+      title: 'Issue 6',
+      body: '## Dependencies\n#2 and #9',
+      labels: [{ name: 'priority:high' }],
+    })!;
+    store.showIssues('owner/repo', [...store.issues(), blocked]);
+
+    store.autoPlan();
+
+    expect(store.plan()).toEqual({ now: [2, 4], next: [3], later: [1, 5] });
+    expect(store.laneOf(6)).toBe('inbox');
+    expect(store.notice()).toContain('#6 (blocked by #2)');
+
+    // A manual move still works.
+    store.setLane(6, 'now');
+    expect(store.laneOf(6)).toBe('now');
+  });
+
   it('moves an issue before another issue and back to the inbox', () => {
     store.move(1, 'now', null);
     store.move(2, 'now', null);

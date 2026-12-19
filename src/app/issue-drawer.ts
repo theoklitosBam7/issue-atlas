@@ -1,13 +1,20 @@
-import { DatePipe, DecimalPipe, PercentPipe } from '@angular/common';
+import { DatePipe, DecimalPipe, NgTemplateOutlet, PercentPipe } from '@angular/common';
 import { Component, ElementRef, computed, inject, viewChild } from '@angular/core';
 import { marked } from 'marked';
 import { IssueStore } from './issue-store';
 import { LANE_DETAILS, PLANNED_LANES, outline } from './models';
-import { MIN_LANE_MARGIN, SecondOpinion, VerdictStore } from './verdict-store';
+import { ReferenceState, openBlockers } from './relations';
+import {
+  MIN_LANE_MARGIN,
+  SecondOpinion,
+  Suggestion,
+  VerdictStore,
+  isConfident,
+} from './verdict-store';
 
 @Component({
   selector: 'app-issue-drawer',
-  imports: [DatePipe, DecimalPipe, PercentPipe],
+  imports: [DatePipe, DecimalPipe, NgTemplateOutlet, PercentPipe],
   template: `
     @if (store.selectedIssue(); as issue) {
       <div class="scrim" (click)="store.select(null)"></div>
@@ -50,6 +57,65 @@ import { MIN_LANE_MARGIN, SecondOpinion, VerdictStore } from './verdict-store';
           </div>
         </header>
 
+        @if (relations(); as relations) {
+          <section class="drawer-relations" aria-label="Relations">
+            @if (blockers().length > 0) {
+              <p class="relations-blocked">
+                Blocked: auto-plan and bulk accept keep this issue out of Now. You can still move it
+                yourself.
+              </p>
+            }
+            @if (relations.dependsOn.length > 0) {
+              <div class="verdict-row">
+                <span class="verdict-key">Depends on</span>
+                @for (reference of relations.dependsOn; track reference.number) {
+                  <ng-container
+                    [ngTemplateOutlet]="referenceChip"
+                    [ngTemplateOutletContext]="{ $implicit: reference }"
+                  />
+                }
+              </div>
+            }
+            @if (relations.neededBy.length > 0) {
+              <div class="verdict-row">
+                <span class="verdict-key">Needed by</span>
+                @for (number of relations.neededBy; track number) {
+                  <button type="button" class="reference" (click)="store.select(number)">
+                    #{{ number }}
+                  </button>
+                }
+              </div>
+            }
+            @if (relations.related.length > 0) {
+              <div class="verdict-row">
+                <span class="verdict-key">Related</span>
+                @for (reference of relations.related; track reference.number) {
+                  <ng-container
+                    [ngTemplateOutlet]="referenceChip"
+                    [ngTemplateOutletContext]="{ $implicit: reference }"
+                  />
+                }
+              </div>
+            }
+          </section>
+        }
+
+        <ng-template #referenceChip let-reference>
+          @if (reference.state === 'open') {
+            <button type="button" class="reference" (click)="store.select(reference.number)">
+              #{{ reference.number }}
+            </button>
+          } @else {
+            <span
+              class="reference"
+              [attr.data-state]="reference.state"
+              [title]="stateHint(reference.state)"
+            >
+              #{{ reference.number }} {{ reference.state === 'closed' ? 'closed' : 'not loaded' }}
+            </span>
+          }
+        </ng-template>
+
         <section class="drawer-verdict" aria-label="Verdict Kit">
           <h3><span aria-hidden="true">⚖</span> Verdict Kit</h3>
           @if (verdict.suggestions().get(issue.number); as s) {
@@ -74,8 +140,8 @@ import { MIN_LANE_MARGIN, SecondOpinion, VerdictStore } from './verdict-store';
                 }
               </div>
             }
-            <p class="verdict-gate" [attr.data-gate]="s.gate">
-              @if (s.gate === 'allow') {
+            <p class="verdict-gate" [attr.data-gate]="confident(s) ? 'allow' : 'review'">
+              @if (confident(s)) {
                 Confident: the gate allows bulk accept.
               } @else {
                 Needs review:
@@ -87,6 +153,9 @@ import { MIN_LANE_MARGIN, SecondOpinion, VerdictStore } from './verdict-store';
                 }
                 @if (s.effort === 'large') {
                   The work is large.
+                }
+                @if (s.lane === 'now' && blockers().length > 0) {
+                  It is blocked by {{ blockerList() }}, so it does not go into Now in bulk.
                 }
               }
             </p>
@@ -250,6 +319,36 @@ export class IssueDrawer {
   });
 
   protected readonly sections = computed(() => outline(this.store.selectedIssue()?.body ?? ''));
+
+  protected stateHint(state: ReferenceState): string {
+    return state === 'closed'
+      ? 'Not an open issue: it is closed, or it is a pull request.'
+      : 'Not among the loaded issues. Load more issues to know its state.';
+  }
+
+  /** The selected issue's relations, or null when it has none. */
+  protected readonly relations = computed(() => {
+    const number = this.store.selectedNumber();
+    const relations = number === null ? undefined : this.store.relations().get(number);
+    if (
+      relations === undefined ||
+      relations.dependsOn.length + relations.related.length + relations.neededBy.length === 0
+    ) {
+      return null;
+    }
+    return relations;
+  });
+
+  protected readonly blockers = computed(() => openBlockers(this.relations() ?? undefined));
+  protected readonly blockerList = computed(() =>
+    this.blockers()
+      .map((number) => `#${number}`)
+      .join(', '),
+  );
+
+  protected confident(suggestion: Suggestion): boolean {
+    return isConfident(suggestion, this.blockers());
+  }
 
   /** True when the models that answered gave different values for this question. */
   protected differs(opinion: SecondOpinion, question: 'lane' | 'effort'): boolean {

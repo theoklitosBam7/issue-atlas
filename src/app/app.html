@@ -205,7 +205,7 @@
         <p class="verdict-review-note">
           {{ verdict.toReview().length }}
           {{ verdict.toReview().length === 1 ? 'suggestion needs' : 'suggestions need' }} your
-          review: the lanes are close or the work is large.
+          review: the lanes are close, the work is large, or the issue is blocked.
         </p>
       }
       @if (verdict.drift().length > 0) {
@@ -329,7 +329,9 @@
                 [selected]="store.selectedNumber() === issue.number"
                 [suggestion]="verdict.suggestions().get(issue.number) ?? null"
                 [lane]="lane.id"
+                [relations]="store.relations().get(issue.number)"
                 (open)="store.select(issue.number)"
+                (openIssue)="store.select($event)"
                 (accept)="verdict.accept(issue.number)"
               >
                 <div *cdkDragPlaceholder class="card-placeholder"></div>

@@ -1,7 +1,8 @@
 import { PercentPipe } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
 import { Issue, Lane, PRIORITY_NAMES } from './models';
-import { Suggestion } from './verdict-store';
+import { Relations, openBlockers } from './relations';
+import { Suggestion, isConfident } from './verdict-store';
 
 @Component({
   selector: 'app-issue-card',
@@ -29,6 +30,22 @@ import { Suggestion } from './verdict-store';
         }
       </div>
     }
+    @if (blockers().length > 0) {
+      <div class="card-blocked">
+        <span aria-hidden="true">⊘</span>
+        Blocked by
+        @for (number of blockers(); track number) {
+          <button
+            type="button"
+            class="reference"
+            [attr.aria-label]="'Open blocker #' + number"
+            (click)="openIssue.emit(number)"
+          >
+            #{{ number }}
+          </button>
+        }
+      </div>
+    }
     <div class="card-meta">
       <span>{{ issue().minutes }} min read</span>
       <span>{{ issue().comments }} {{ issue().comments === 1 ? 'comment' : 'comments' }}</span>
@@ -38,13 +55,13 @@ import { Suggestion } from './verdict-store';
         class="card-verdict"
         [attr.data-lane]="s.lane"
         [class.is-agreed]="agreed()"
-        [class.is-review]="!agreed() && s.gate !== 'allow'"
+        [class.is-review]="!agreed() && !confident()"
       >
         <span class="verdict-glyph" aria-hidden="true">⚖</span>
         <span>
           @if (agreed()) {
             Verdict agrees
-          } @else if (s.gate === 'allow') {
+          } @else if (confident()) {
             Verdict: <strong>{{ s.lane }}</strong>
           } @else {
             Review: <strong>{{ s.lane }}</strong>?
@@ -81,11 +98,19 @@ export class IssueCard {
   readonly selected = input(false);
   readonly suggestion = input<Suggestion | null>(null);
   readonly lane = input<Lane>('inbox');
+  readonly relations = input<Relations | undefined>(undefined);
   readonly open = output<void>();
   readonly accept = output<void>();
+  // Asks to open another issue, such as a blocker.
+  readonly openIssue = output<number>();
 
   protected readonly priorityName = computed(() => PRIORITY_NAMES[this.issue().priority]);
+  protected readonly blockers = computed(() => openBlockers(this.relations()));
   protected readonly agreed = computed(() => this.suggestion()?.lane === this.lane());
+  protected readonly confident = computed(() => {
+    const suggestion = this.suggestion();
+    return suggestion !== null && isConfident(suggestion, this.blockers());
+  });
   protected readonly laneProbability = computed(() => {
     const suggestion = this.suggestion();
     return suggestion?.probabilities?.[suggestion.lane] ?? null;

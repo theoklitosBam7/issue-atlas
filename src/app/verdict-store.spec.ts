@@ -40,6 +40,18 @@ describe('VerdictStore', () => {
     verdict.accept(2);
     expect(issues.laneOf(2)).toBe('next');
   });
+
+  it('never accepts in bulk or suggests Now for an issue with an open blocker', async () => {
+    const blocked = toIssue({ number: 1, title: 'Issue 1', body: '## Depends on\n#2' })!;
+    issues.showIssues('owner/repo', [blocked, ...issues.issues().slice(1)]);
+    await verdict.triage(issues.issues());
+
+    expect(verdict.confident()).toEqual([]);
+    expect(verdict.toReview().map(([number]) => number)).toEqual([1, 2, 3]);
+
+    issues.setLane(1, 'later');
+    expect(verdict.drift()).toEqual([]);
+  });
 });
 
 describe('VerdictStore partial triage', () => {

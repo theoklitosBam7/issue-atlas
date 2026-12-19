@@ -10,6 +10,7 @@ import {
   Priority,
   toIssue,
 } from './models';
+import { issueRelations, openBlockers } from './relations';
 
 const PLAN_KEY_PREFIX = 'issue-atlas:plan:';
 const LAST_REPO_KEY = 'issue-atlas:last-repo';
@@ -151,6 +152,11 @@ export class IssueStore {
       .sort((a, b) => PRIORITY_RANK[a.priority] - PRIORITY_RANK[b.priority] || b.number - a.number);
     return { inbox, now: pick(plan.now), next: pick(plan.next), later: pick(plan.later) };
   });
+
+  /** Dependency and related-work references of every loaded issue. */
+  readonly relations = computed(() =>
+    issueRelations(this.issues(), this.issues().length >= this.total()),
+  );
 
   readonly selectedIssue = computed(
     () => this.issues().find((issue) => issue.number === this.selectedNumber()) ?? null,
@@ -308,13 +314,21 @@ export class IssueStore {
     this.savePlan();
   }
 
+  /** Open issues that this issue lists under a dependency heading. */
+  blockers(number: number): number[] {
+    return openBlockers(this.relations().get(number));
+  }
+
   setLane(number: number, lane: Lane): void {
     if (this.laneOf(number) !== lane) {
       this.move(number, lane, null);
     }
   }
 
-  /** Places every issue in the inbox in the lane that its priority label suggests. */
+  /**
+   * Places every issue in the inbox in the lane that its priority label suggests. An issue
+   * with a confirmed blocker stays in the inbox instead of going into Now.
+   */
   autoPlan(): void {
     const plan = this.plan();
     const next: Plan = { now: [...plan.now], next: [...plan.next], later: [...plan.later] };
@@ -322,11 +336,24 @@ export class IssueStore {
     const inbox = this.issues()
       .filter((issue) => !planned.has(issue.number))
       .sort((a, b) => a.number - b.number);
+    const skipped: string[] = [];
     for (const issue of inbox) {
-      next[LANE_FOR_PRIORITY[issue.priority]].push(issue.number);
+      const lane = LANE_FOR_PRIORITY[issue.priority];
+      const blockers = this.blockers(issue.number);
+      if (lane === 'now' && blockers.length > 0) {
+        skipped.push(`#${issue.number} (blocked by ${blockers.map((n) => `#${n}`).join(', ')})`);
+        continue;
+      }
+      next[lane].push(issue.number);
     }
     this.plan.set(next);
     this.savePlan();
+    if (skipped.length > 0) {
+      const issues = skipped.length === 1 ? 'issue' : 'issues';
+      this.notice.set(
+        `Auto-plan kept ${skipped.length} blocked ${issues} out of Now: ${skipped.join(', ')}. Drag a card to plan it anyway.`,
+      );
+    }
   }
 
   resetPlan(): void {

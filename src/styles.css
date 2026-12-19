@@ -1481,3 +1481,64 @@ a.source-badge:hover {
   color: var(--ink-soft);
   font: 11px var(--mono);
 }
+
+/* Issue relations */
+
+.card-blocked {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 8px;
+  padding: 3px 8px;
+  border-left: 3px solid var(--priority-high);
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--priority-high) 8%, var(--paper-raised));
+  color: var(--priority-high);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.reference {
+  padding: 0 6px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 999px;
+  background: var(--paper-raised);
+  color: var(--ink);
+  font: 11px var(--mono);
+}
+
+button.reference {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.card-blocked .reference {
+  border-color: currentColor;
+  color: var(--priority-high);
+}
+
+.reference[data-state='closed'] {
+  color: var(--ink-faint);
+}
+
+.reference[data-state='unknown'] {
+  border-style: dashed;
+  color: var(--ink-faint);
+}
+
+.drawer-relations {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 28px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.relations-blocked {
+  margin: 0;
+  color: var(--priority-high);
+  font-size: 12px;
+  font-weight: 600;
+}
