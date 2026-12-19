@@ -1,0 +1,5234 @@
+[
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.01",
+    "tags": [
+      "markdown-studio-193",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.6895709219169706,
+      "needs_design": 0.09270429580965671,
+      "waits": 0.21772478227337266
+    },
+    "margin": 0.4718461396435979
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.02",
+    "tags": [
+      "markdown-studio-194",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.5523534518710382,
+      "needs_design": 0.07933295063403661,
+      "waits": 0.36831359749492515
+    },
+    "margin": 0.1840398543761131
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.03",
+    "tags": [
+      "markdown-studio-196",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.02756606613867238,
+      "needs_design": 0.011374495178881405,
+      "waits": 0.9610594386824461
+    },
+    "margin": 0.9334933725437737
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.04",
+    "tags": [
+      "markdown-studio-197",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.2694974047800491,
+      "needs_design": 0.6809787828328415,
+      "waits": 0.049523812387109366
+    },
+    "margin": 0.41148137805279245
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.05",
+    "tags": [
+      "markdown-studio-198",
+      "ambiguous",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.01972920468023359,
+      "needs_design": 0.3544920973563148,
+      "waits": 0.6257786979634516
+    },
+    "margin": 0.27128660060713683
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.06",
+    "tags": [
+      "markdown-studio-176",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.342703242567476,
+      "needs_design": 0.5708820912163663,
+      "waits": 0.0864146662161576
+    },
+    "margin": 0.22817884864889038
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.07",
+    "tags": [
+      "markdown-studio-162",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7332647837409616,
+      "needs_design": 0.22546363400088526,
+      "waits": 0.041271582258153146
+    },
+    "margin": 0.5078011497400763
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.08",
+    "tags": [
+      "markdown-studio-167",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9254459454088368,
+      "needs_design": 0.06376144485506771,
+      "waits": 0.010792609736095457
+    },
+    "margin": 0.8616845005537691
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.09",
+    "tags": [
+      "markdown-studio-168",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9222620395505563,
+      "needs_design": 0.07233082843404928,
+      "waits": 0.005407132015394389
+    },
+    "margin": 0.849931211116507
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.10",
+    "tags": [
+      "markdown-studio-173",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9116772633758996,
+      "needs_design": 0.08324297883572215,
+      "waits": 0.005079757788378215
+    },
+    "margin": 0.8284342845401774
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.11",
+    "tags": [
+      "markdown-studio-189",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.938819966373233,
+      "needs_design": 0.05839489568211398,
+      "waits": 0.002785137944652953
+    },
+    "margin": 0.880425070691119
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.12",
+    "tags": [
+      "markdown-studio-191",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.6935766701757847,
+      "needs_design": 0.10707023887448958,
+      "waits": 0.19935309094972564
+    },
+    "margin": 0.4942235792260591
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.13",
+    "tags": [
+      "issue-atlas-3",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7859532333755737,
+      "needs_design": 0.10571553068694413,
+      "waits": 0.10833123593748227
+    },
+    "margin": 0.6776219974380914
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.14",
+    "tags": [
+      "issue-atlas-4",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9299556573464375,
+      "needs_design": 0.0647987375189481,
+      "waits": 0.00524560513461446
+    },
+    "margin": 0.8651569198274893
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.15",
+    "tags": [
+      "issue-atlas-5",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9503516697068297,
+      "needs_design": 0.02514805674194465,
+      "waits": 0.024500273551225648
+    },
+    "margin": 0.9252036129648851
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.16",
+    "tags": [
+      "markdown-studio-123",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.022941269066588187,
+      "needs_design": 0.004576022423833348,
+      "waits": 0.9724827085095785
+    },
+    "margin": 0.9495414394429903
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.17",
+    "tags": [
+      "markdown-studio-124",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.017604465405568242,
+      "needs_design": 0.007333036206954846,
+      "waits": 0.9750624983874769
+    },
+    "margin": 0.9574580329819087
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.18",
+    "tags": [
+      "markdown-studio-125",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.01695812161321683,
+      "needs_design": 0.007191197401103008,
+      "waits": 0.9758506809856803
+    },
+    "margin": 0.9588925593724634
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.19",
+    "tags": [
+      "markdown-studio-126",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.01764408635133345,
+      "needs_design": 0.007206658550866553,
+      "waits": 0.9751492550978
+    },
+    "margin": 0.9575051687464666
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.20",
+    "tags": [
+      "markdown-studio-128",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.009271014326342582,
+      "needs_design": 0.005856039626291971,
+      "waits": 0.9848729460473654
+    },
+    "margin": 0.9756019317210228
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.21",
+    "tags": [
+      "tb-pi-package-9",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9693489506531732,
+      "needs_design": 0.010103809603574241,
+      "waits": 0.020547239743252566
+    },
+    "margin": 0.9488017109099206
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.22",
+    "tags": [
+      "tb-pi-package-78",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9715422246081961,
+      "needs_design": 0.027168951927403037,
+      "waits": 0.0012888234644009588
+    },
+    "margin": 0.9443732726807931
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.23",
+    "tags": [
+      "tb-pi-package-79",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9454317822064601,
+      "needs_design": 0.05211645850503079,
+      "waits": 0.002451759288509065
+    },
+    "margin": 0.8933153237014293
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.24",
+    "tags": [
+      "issue-atlas-1",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9175118821402033,
+      "needs_design": 0.0753232275766643,
+      "waits": 0.007164890283132371
+    },
+    "margin": 0.842188654563539
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.25",
+    "tags": [
+      "issue-atlas-2",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8118680335602068,
+      "needs_design": 0.09228337851477597,
+      "waits": 0.09584858792501731
+    },
+    "margin": 0.7160194456351895
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.01",
+    "tags": [
+      "markdown-studio-193",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.6895709219169706,
+      "needs_design": 0.09270429580965671,
+      "waits": 0.21772478227337266
+    },
+    "margin": 0.4718461396435979
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.02",
+    "tags": [
+      "markdown-studio-194",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.5523534518710382,
+      "needs_design": 0.07933295063403661,
+      "waits": 0.36831359749492515
+    },
+    "margin": 0.1840398543761131
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.03",
+    "tags": [
+      "markdown-studio-196",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.02756606613867238,
+      "needs_design": 0.011374495178881405,
+      "waits": 0.9610594386824461
+    },
+    "margin": 0.9334933725437737
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.04",
+    "tags": [
+      "markdown-studio-197",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.2694974047800491,
+      "needs_design": 0.6809787828328415,
+      "waits": 0.049523812387109366
+    },
+    "margin": 0.41148137805279245
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.05",
+    "tags": [
+      "markdown-studio-198",
+      "ambiguous",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.01972920468023359,
+      "needs_design": 0.3544920973563148,
+      "waits": 0.6257786979634516
+    },
+    "margin": 0.27128660060713683
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.06",
+    "tags": [
+      "markdown-studio-176",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.342703242567476,
+      "needs_design": 0.5708820912163663,
+      "waits": 0.0864146662161576
+    },
+    "margin": 0.22817884864889038
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.07",
+    "tags": [
+      "markdown-studio-162",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7332647837409616,
+      "needs_design": 0.22546363400088526,
+      "waits": 0.041271582258153146
+    },
+    "margin": 0.5078011497400763
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.08",
+    "tags": [
+      "markdown-studio-167",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9254459454088368,
+      "needs_design": 0.06376144485506771,
+      "waits": 0.010792609736095457
+    },
+    "margin": 0.8616845005537691
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.09",
+    "tags": [
+      "markdown-studio-168",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9222620395505563,
+      "needs_design": 0.07233082843404928,
+      "waits": 0.005407132015394389
+    },
+    "margin": 0.849931211116507
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.10",
+    "tags": [
+      "markdown-studio-173",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9116772633758996,
+      "needs_design": 0.08324297883572215,
+      "waits": 0.005079757788378215
+    },
+    "margin": 0.8284342845401774
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.11",
+    "tags": [
+      "markdown-studio-189",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.938819966373233,
+      "needs_design": 0.05839489568211398,
+      "waits": 0.002785137944652953
+    },
+    "margin": 0.880425070691119
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.12",
+    "tags": [
+      "markdown-studio-191",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.6935766701757847,
+      "needs_design": 0.10707023887448958,
+      "waits": 0.19935309094972564
+    },
+    "margin": 0.4942235792260591
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.13",
+    "tags": [
+      "issue-atlas-3",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7859532333755737,
+      "needs_design": 0.10571553068694413,
+      "waits": 0.10833123593748227
+    },
+    "margin": 0.6776219974380914
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.14",
+    "tags": [
+      "issue-atlas-4",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9299556573464375,
+      "needs_design": 0.0647987375189481,
+      "waits": 0.00524560513461446
+    },
+    "margin": 0.8651569198274893
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.15",
+    "tags": [
+      "issue-atlas-5",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9503516697068297,
+      "needs_design": 0.02514805674194465,
+      "waits": 0.024500273551225648
+    },
+    "margin": 0.9252036129648851
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.16",
+    "tags": [
+      "markdown-studio-123",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.022941269066588187,
+      "needs_design": 0.004576022423833348,
+      "waits": 0.9724827085095785
+    },
+    "margin": 0.9495414394429903
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.17",
+    "tags": [
+      "markdown-studio-124",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.017604465405568242,
+      "needs_design": 0.007333036206954846,
+      "waits": 0.9750624983874769
+    },
+    "margin": 0.9574580329819087
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.18",
+    "tags": [
+      "markdown-studio-125",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.01695812161321683,
+      "needs_design": 0.007191197401103008,
+      "waits": 0.9758506809856803
+    },
+    "margin": 0.9588925593724634
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.19",
+    "tags": [
+      "markdown-studio-126",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.01764408635133345,
+      "needs_design": 0.007206658550866553,
+      "waits": 0.9751492550978
+    },
+    "margin": 0.9575051687464666
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.20",
+    "tags": [
+      "markdown-studio-128",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.009271014326342582,
+      "needs_design": 0.005856039626291971,
+      "waits": 0.9848729460473654
+    },
+    "margin": 0.9756019317210228
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.21",
+    "tags": [
+      "tb-pi-package-9",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9693489506531732,
+      "needs_design": 0.010103809603574241,
+      "waits": 0.020547239743252566
+    },
+    "margin": 0.9488017109099206
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.22",
+    "tags": [
+      "tb-pi-package-78",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9715422246081961,
+      "needs_design": 0.027168951927403037,
+      "waits": 0.0012888234644009588
+    },
+    "margin": 0.9443732726807931
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.23",
+    "tags": [
+      "tb-pi-package-79",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9454317822064601,
+      "needs_design": 0.05211645850503079,
+      "waits": 0.002451759288509065
+    },
+    "margin": 0.8933153237014293
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.24",
+    "tags": [
+      "issue-atlas-1",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9175118821402033,
+      "needs_design": 0.0753232275766643,
+      "waits": 0.007164890283132371
+    },
+    "margin": 0.842188654563539
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.25",
+    "tags": [
+      "issue-atlas-2",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8118680335602068,
+      "needs_design": 0.09228337851477597,
+      "waits": 0.09584858792501731
+    },
+    "margin": 0.7160194456351895
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.01",
+    "tags": [
+      "markdown-studio-193",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.6895709219169706,
+      "needs_design": 0.09270429580965671,
+      "waits": 0.21772478227337266
+    },
+    "margin": 0.4718461396435979
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.02",
+    "tags": [
+      "markdown-studio-194",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.5523534518710382,
+      "needs_design": 0.07933295063403661,
+      "waits": 0.36831359749492515
+    },
+    "margin": 0.1840398543761131
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.03",
+    "tags": [
+      "markdown-studio-196",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.02756606613867238,
+      "needs_design": 0.011374495178881405,
+      "waits": 0.9610594386824461
+    },
+    "margin": 0.9334933725437737
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.04",
+    "tags": [
+      "markdown-studio-197",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.2694974047800491,
+      "needs_design": 0.6809787828328415,
+      "waits": 0.049523812387109366
+    },
+    "margin": 0.41148137805279245
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.05",
+    "tags": [
+      "markdown-studio-198",
+      "ambiguous",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.01972920468023359,
+      "needs_design": 0.3544920973563148,
+      "waits": 0.6257786979634516
+    },
+    "margin": 0.27128660060713683
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.06",
+    "tags": [
+      "markdown-studio-176",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.342703242567476,
+      "needs_design": 0.5708820912163663,
+      "waits": 0.0864146662161576
+    },
+    "margin": 0.22817884864889038
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.07",
+    "tags": [
+      "markdown-studio-162",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7332647837409616,
+      "needs_design": 0.22546363400088526,
+      "waits": 0.041271582258153146
+    },
+    "margin": 0.5078011497400763
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.08",
+    "tags": [
+      "markdown-studio-167",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9254459454088368,
+      "needs_design": 0.06376144485506771,
+      "waits": 0.010792609736095457
+    },
+    "margin": 0.8616845005537691
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.09",
+    "tags": [
+      "markdown-studio-168",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9222620395505563,
+      "needs_design": 0.07233082843404928,
+      "waits": 0.005407132015394389
+    },
+    "margin": 0.849931211116507
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.10",
+    "tags": [
+      "markdown-studio-173",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9116772633758996,
+      "needs_design": 0.08324297883572215,
+      "waits": 0.005079757788378215
+    },
+    "margin": 0.8284342845401774
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.11",
+    "tags": [
+      "markdown-studio-189",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.938819966373233,
+      "needs_design": 0.05839489568211398,
+      "waits": 0.002785137944652953
+    },
+    "margin": 0.880425070691119
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.12",
+    "tags": [
+      "markdown-studio-191",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.6935766701757847,
+      "needs_design": 0.10707023887448958,
+      "waits": 0.19935309094972564
+    },
+    "margin": 0.4942235792260591
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.13",
+    "tags": [
+      "issue-atlas-3",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7859532333755737,
+      "needs_design": 0.10571553068694413,
+      "waits": 0.10833123593748227
+    },
+    "margin": 0.6776219974380914
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.14",
+    "tags": [
+      "issue-atlas-4",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9299556573464375,
+      "needs_design": 0.0647987375189481,
+      "waits": 0.00524560513461446
+    },
+    "margin": 0.8651569198274893
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.15",
+    "tags": [
+      "issue-atlas-5",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9503516697068297,
+      "needs_design": 0.02514805674194465,
+      "waits": 0.024500273551225648
+    },
+    "margin": 0.9252036129648851
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.16",
+    "tags": [
+      "markdown-studio-123",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.022941269066588187,
+      "needs_design": 0.004576022423833348,
+      "waits": 0.9724827085095785
+    },
+    "margin": 0.9495414394429903
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.17",
+    "tags": [
+      "markdown-studio-124",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.017604465405568242,
+      "needs_design": 0.007333036206954846,
+      "waits": 0.9750624983874769
+    },
+    "margin": 0.9574580329819087
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.18",
+    "tags": [
+      "markdown-studio-125",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.01695812161321683,
+      "needs_design": 0.007191197401103008,
+      "waits": 0.9758506809856803
+    },
+    "margin": 0.9588925593724634
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.19",
+    "tags": [
+      "markdown-studio-126",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.01764408635133345,
+      "needs_design": 0.007206658550866553,
+      "waits": 0.9751492550978
+    },
+    "margin": 0.9575051687464666
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.20",
+    "tags": [
+      "markdown-studio-128",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.009271014326342582,
+      "needs_design": 0.005856039626291971,
+      "waits": 0.9848729460473654
+    },
+    "margin": 0.9756019317210228
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.21",
+    "tags": [
+      "tb-pi-package-9",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9693489506531732,
+      "needs_design": 0.010103809603574241,
+      "waits": 0.020547239743252566
+    },
+    "margin": 0.9488017109099206
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.22",
+    "tags": [
+      "tb-pi-package-78",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9715422246081961,
+      "needs_design": 0.027168951927403037,
+      "waits": 0.0012888234644009588
+    },
+    "margin": 0.9443732726807931
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.23",
+    "tags": [
+      "tb-pi-package-79",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9454317822064601,
+      "needs_design": 0.05211645850503079,
+      "waits": 0.002451759288509065
+    },
+    "margin": 0.8933153237014293
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.24",
+    "tags": [
+      "issue-atlas-1",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9175118821402033,
+      "needs_design": 0.0753232275766643,
+      "waits": 0.007164890283132371
+    },
+    "margin": 0.842188654563539
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.25",
+    "tags": [
+      "issue-atlas-2",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8118680335602068,
+      "needs_design": 0.09228337851477597,
+      "waits": 0.09584858792501731
+    },
+    "margin": 0.7160194456351895
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.01",
+    "tags": [
+      "markdown-studio-193",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8141842267254046,
+      "needs_design": 0.06571214340711447,
+      "waits": 0.12010362986748095
+    },
+    "margin": 0.6940805968579237
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.02",
+    "tags": [
+      "markdown-studio-194",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.42594743056915174,
+      "needs_design": 0.10184456591360347,
+      "waits": 0.4722080035172448
+    },
+    "margin": 0.04626057294809305
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.03",
+    "tags": [
+      "markdown-studio-196",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.001248404652604096,
+      "needs_design": 0.004226433177418348,
+      "waits": 0.9945251621699774
+    },
+    "margin": 0.9902987289925591
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.04",
+    "tags": [
+      "markdown-studio-197",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.005401991277170567,
+      "needs_design": 0.9856140352725381,
+      "waits": 0.00898397345029134
+    },
+    "margin": 0.9766300618222468
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.05",
+    "tags": [
+      "markdown-studio-198",
+      "ambiguous",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.0001630926592358951,
+      "needs_design": 0.4600380665079903,
+      "waits": 0.5397988408327737
+    },
+    "margin": 0.07976077432478346
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.06",
+    "tags": [
+      "markdown-studio-176",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.03306584558037301,
+      "needs_design": 0.9067320193165614,
+      "waits": 0.06020213510306558
+    },
+    "margin": 0.8465298842134958
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.07",
+    "tags": [
+      "markdown-studio-162",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9446730934957446,
+      "needs_design": 0.024278836206582124,
+      "waits": 0.031048070297673206
+    },
+    "margin": 0.9136250231980714
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.08",
+    "tags": [
+      "markdown-studio-167",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8923955995551047,
+      "needs_design": 0.0578746518086378,
+      "waits": 0.04972974863625749
+    },
+    "margin": 0.8345209477464669
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.09",
+    "tags": [
+      "markdown-studio-168",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.852055704012325,
+      "needs_design": 0.12319027250268508,
+      "waits": 0.02475402348498992
+    },
+    "margin": 0.7288654315096399
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.10",
+    "tags": [
+      "markdown-studio-173",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9242725551188175,
+      "needs_design": 0.04593202540849264,
+      "waits": 0.02979541947268979
+    },
+    "margin": 0.8783405297103248
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.11",
+    "tags": [
+      "markdown-studio-189",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9227993185173053,
+      "needs_design": 0.047868056050040624,
+      "waits": 0.029332625432653976
+    },
+    "margin": 0.8749312624672647
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.12",
+    "tags": [
+      "markdown-studio-191",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.823124448235928,
+      "needs_design": 0.08590832523203379,
+      "waits": 0.0909672265320382
+    },
+    "margin": 0.7321572217038899
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.13",
+    "tags": [
+      "issue-atlas-3",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8474222091372623,
+      "needs_design": 0.0718384527894813,
+      "waits": 0.08073933807325645
+    },
+    "margin": 0.7666828710640059
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.14",
+    "tags": [
+      "issue-atlas-4",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9179463556152863,
+      "needs_design": 0.05410269466936992,
+      "waits": 0.027950949715343888
+    },
+    "margin": 0.8638436609459164
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.15",
+    "tags": [
+      "issue-atlas-5",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9345152114925057,
+      "needs_design": 0.024617649614373367,
+      "waits": 0.040867138893121026
+    },
+    "margin": 0.8936480725993847
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.16",
+    "tags": [
+      "markdown-studio-123",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.0001532436614392328,
+      "needs_design": 0.0011959951498345643,
+      "waits": 0.9986507611887263
+    },
+    "margin": 0.9974547660388917
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.17",
+    "tags": [
+      "markdown-studio-124",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.0001404478914531138,
+      "needs_design": 0.0007878837457595398,
+      "waits": 0.9990716683627873
+    },
+    "margin": 0.9982837846170277
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.18",
+    "tags": [
+      "markdown-studio-125",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.00021793319593963134,
+      "needs_design": 0.0013276159554103989,
+      "waits": 0.9984544508486499
+    },
+    "margin": 0.9971268348932395
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.19",
+    "tags": [
+      "markdown-studio-126",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.00038179109318809627,
+      "needs_design": 0.002107092892742895,
+      "waits": 0.9975111160140689
+    },
+    "margin": 0.995404023121326
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.20",
+    "tags": [
+      "markdown-studio-128",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.00022281571513030576,
+      "needs_design": 0.0013582141463488965,
+      "waits": 0.9984189701385208
+    },
+    "margin": 0.9970607559921719
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.21",
+    "tags": [
+      "tb-pi-package-9",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9727788310530516,
+      "needs_design": 0.003458023351561521,
+      "waits": 0.0237631455953869
+    },
+    "margin": 0.9490156854576647
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.22",
+    "tags": [
+      "tb-pi-package-78",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9570315411307587,
+      "needs_design": 0.017654602884132235,
+      "waits": 0.025313855985109057
+    },
+    "margin": 0.9317176851456497
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.23",
+    "tags": [
+      "tb-pi-package-79",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9736551651304592,
+      "needs_design": 0.009521631438714357,
+      "waits": 0.01682320343082641
+    },
+    "margin": 0.9568319616996328
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.24",
+    "tags": [
+      "issue-atlas-1",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9278416890308959,
+      "needs_design": 0.04800227583920638,
+      "waits": 0.02415603512989775
+    },
+    "margin": 0.8798394131916896
+  },
+  {
+    "model": "nimble:9b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.25",
+    "tags": [
+      "issue-atlas-2",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8270674149321783,
+      "needs_design": 0.05456370432148054,
+      "waits": 0.1183688807463413
+    },
+    "margin": 0.708698534185837
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.01",
+    "tags": [
+      "markdown-studio-193",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8141842267254046,
+      "needs_design": 0.06571214340711447,
+      "waits": 0.12010362986748095
+    },
+    "margin": 0.6940805968579237
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.02",
+    "tags": [
+      "markdown-studio-194",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.42594743056915174,
+      "needs_design": 0.10184456591360347,
+      "waits": 0.4722080035172448
+    },
+    "margin": 0.04626057294809305
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.03",
+    "tags": [
+      "markdown-studio-196",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.001248404652604096,
+      "needs_design": 0.004226433177418348,
+      "waits": 0.9945251621699774
+    },
+    "margin": 0.9902987289925591
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.04",
+    "tags": [
+      "markdown-studio-197",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.005401991277170567,
+      "needs_design": 0.9856140352725381,
+      "waits": 0.00898397345029134
+    },
+    "margin": 0.9766300618222468
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.05",
+    "tags": [
+      "markdown-studio-198",
+      "ambiguous",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.0001630926592358951,
+      "needs_design": 0.4600380665079903,
+      "waits": 0.5397988408327737
+    },
+    "margin": 0.07976077432478346
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.06",
+    "tags": [
+      "markdown-studio-176",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.03306584558037301,
+      "needs_design": 0.9067320193165614,
+      "waits": 0.06020213510306558
+    },
+    "margin": 0.8465298842134958
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.07",
+    "tags": [
+      "markdown-studio-162",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9446730934957446,
+      "needs_design": 0.024278836206582124,
+      "waits": 0.031048070297673206
+    },
+    "margin": 0.9136250231980714
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.08",
+    "tags": [
+      "markdown-studio-167",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8923955995551047,
+      "needs_design": 0.0578746518086378,
+      "waits": 0.04972974863625749
+    },
+    "margin": 0.8345209477464669
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.09",
+    "tags": [
+      "markdown-studio-168",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.852055704012325,
+      "needs_design": 0.12319027250268508,
+      "waits": 0.02475402348498992
+    },
+    "margin": 0.7288654315096399
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.10",
+    "tags": [
+      "markdown-studio-173",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9242725551188175,
+      "needs_design": 0.04593202540849264,
+      "waits": 0.02979541947268979
+    },
+    "margin": 0.8783405297103248
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.11",
+    "tags": [
+      "markdown-studio-189",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9227993185173053,
+      "needs_design": 0.047868056050040624,
+      "waits": 0.029332625432653976
+    },
+    "margin": 0.8749312624672647
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.12",
+    "tags": [
+      "markdown-studio-191",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8187790430382057,
+      "needs_design": 0.08693588582264578,
+      "waits": 0.09428507113914847
+    },
+    "margin": 0.7244939718990573
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.13",
+    "tags": [
+      "issue-atlas-3",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8474222091372623,
+      "needs_design": 0.0718384527894813,
+      "waits": 0.08073933807325645
+    },
+    "margin": 0.7666828710640059
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.14",
+    "tags": [
+      "issue-atlas-4",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9179463556152863,
+      "needs_design": 0.05410269466936992,
+      "waits": 0.027950949715343888
+    },
+    "margin": 0.8638436609459164
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.15",
+    "tags": [
+      "issue-atlas-5",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9345152114925057,
+      "needs_design": 0.024617649614373367,
+      "waits": 0.040867138893121026
+    },
+    "margin": 0.8936480725993847
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.16",
+    "tags": [
+      "markdown-studio-123",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.0001532436614392328,
+      "needs_design": 0.0011959951498345643,
+      "waits": 0.9986507611887263
+    },
+    "margin": 0.9974547660388917
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.17",
+    "tags": [
+      "markdown-studio-124",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.0001404478914531138,
+      "needs_design": 0.0007878837457595398,
+      "waits": 0.9990716683627873
+    },
+    "margin": 0.9982837846170277
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.18",
+    "tags": [
+      "markdown-studio-125",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.00021793319593963134,
+      "needs_design": 0.0013276159554103989,
+      "waits": 0.9984544508486499
+    },
+    "margin": 0.9971268348932395
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.19",
+    "tags": [
+      "markdown-studio-126",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.00038179109318809627,
+      "needs_design": 0.002107092892742895,
+      "waits": 0.9975111160140689
+    },
+    "margin": 0.995404023121326
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.20",
+    "tags": [
+      "markdown-studio-128",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.00022281571513030576,
+      "needs_design": 0.0013582141463488965,
+      "waits": 0.9984189701385208
+    },
+    "margin": 0.9970607559921719
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.21",
+    "tags": [
+      "tb-pi-package-9",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9727788310530516,
+      "needs_design": 0.003458023351561521,
+      "waits": 0.0237631455953869
+    },
+    "margin": 0.9490156854576647
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.22",
+    "tags": [
+      "tb-pi-package-78",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9570315411307587,
+      "needs_design": 0.017654602884132235,
+      "waits": 0.025313855985109057
+    },
+    "margin": 0.9317176851456497
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.23",
+    "tags": [
+      "tb-pi-package-79",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9736551651304592,
+      "needs_design": 0.009521631438714357,
+      "waits": 0.01682320343082641
+    },
+    "margin": 0.9568319616996328
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.24",
+    "tags": [
+      "issue-atlas-1",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9278416890308959,
+      "needs_design": 0.04800227583920638,
+      "waits": 0.02415603512989775
+    },
+    "margin": 0.8798394131916896
+  },
+  {
+    "model": "nimble:9b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.25",
+    "tags": [
+      "issue-atlas-2",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8270674149321783,
+      "needs_design": 0.05456370432148054,
+      "waits": 0.1183688807463413
+    },
+    "margin": 0.708698534185837
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.01",
+    "tags": [
+      "markdown-studio-193",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8141842267254046,
+      "needs_design": 0.06571214340711447,
+      "waits": 0.12010362986748095
+    },
+    "margin": 0.6940805968579237
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.02",
+    "tags": [
+      "markdown-studio-194",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.42594743056915174,
+      "needs_design": 0.10184456591360347,
+      "waits": 0.4722080035172448
+    },
+    "margin": 0.04626057294809305
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.03",
+    "tags": [
+      "markdown-studio-196",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.001248404652604096,
+      "needs_design": 0.004226433177418348,
+      "waits": 0.9945251621699774
+    },
+    "margin": 0.9902987289925591
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.04",
+    "tags": [
+      "markdown-studio-197",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.005401991277170567,
+      "needs_design": 0.9856140352725381,
+      "waits": 0.00898397345029134
+    },
+    "margin": 0.9766300618222468
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.05",
+    "tags": [
+      "markdown-studio-198",
+      "ambiguous",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.0001630926592358951,
+      "needs_design": 0.4600380665079903,
+      "waits": 0.5397988408327737
+    },
+    "margin": 0.07976077432478346
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.06",
+    "tags": [
+      "markdown-studio-176",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.03306584558037301,
+      "needs_design": 0.9067320193165614,
+      "waits": 0.06020213510306558
+    },
+    "margin": 0.8465298842134958
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.07",
+    "tags": [
+      "markdown-studio-162",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9446730934957446,
+      "needs_design": 0.024278836206582124,
+      "waits": 0.031048070297673206
+    },
+    "margin": 0.9136250231980714
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.08",
+    "tags": [
+      "markdown-studio-167",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8923955995551047,
+      "needs_design": 0.0578746518086378,
+      "waits": 0.04972974863625749
+    },
+    "margin": 0.8345209477464669
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.09",
+    "tags": [
+      "markdown-studio-168",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8515481993453591,
+      "needs_design": 0.12351910690942693,
+      "waits": 0.024932693745213872
+    },
+    "margin": 0.7280290924359322
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.10",
+    "tags": [
+      "markdown-studio-173",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9242725551188175,
+      "needs_design": 0.04593202540849264,
+      "waits": 0.02979541947268979
+    },
+    "margin": 0.8783405297103248
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.11",
+    "tags": [
+      "markdown-studio-189",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9227993185173053,
+      "needs_design": 0.047868056050040624,
+      "waits": 0.029332625432653976
+    },
+    "margin": 0.8749312624672647
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.12",
+    "tags": [
+      "markdown-studio-191",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8187790430382057,
+      "needs_design": 0.08693588582264578,
+      "waits": 0.09428507113914847
+    },
+    "margin": 0.7244939718990573
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.13",
+    "tags": [
+      "issue-atlas-3",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8474222091372623,
+      "needs_design": 0.0718384527894813,
+      "waits": 0.08073933807325645
+    },
+    "margin": 0.7666828710640059
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.14",
+    "tags": [
+      "issue-atlas-4",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9179463556152863,
+      "needs_design": 0.05410269466936992,
+      "waits": 0.027950949715343888
+    },
+    "margin": 0.8638436609459164
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.15",
+    "tags": [
+      "issue-atlas-5",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9345152114925057,
+      "needs_design": 0.024617649614373367,
+      "waits": 0.040867138893121026
+    },
+    "margin": 0.8936480725993847
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.16",
+    "tags": [
+      "markdown-studio-123",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.0001532436614392328,
+      "needs_design": 0.0011959951498345643,
+      "waits": 0.9986507611887263
+    },
+    "margin": 0.9974547660388917
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.17",
+    "tags": [
+      "markdown-studio-124",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.0001404478914531138,
+      "needs_design": 0.0007878837457595398,
+      "waits": 0.9990716683627873
+    },
+    "margin": 0.9982837846170277
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.18",
+    "tags": [
+      "markdown-studio-125",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.00021793319593963134,
+      "needs_design": 0.0013276159554103989,
+      "waits": 0.9984544508486499
+    },
+    "margin": 0.9971268348932395
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.19",
+    "tags": [
+      "markdown-studio-126",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.00038179109318809627,
+      "needs_design": 0.002107092892742895,
+      "waits": 0.9975111160140689
+    },
+    "margin": 0.995404023121326
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.20",
+    "tags": [
+      "markdown-studio-128",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.00022281571513030576,
+      "needs_design": 0.0013582141463488965,
+      "waits": 0.9984189701385208
+    },
+    "margin": 0.9970607559921719
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.21",
+    "tags": [
+      "tb-pi-package-9",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9727788310530516,
+      "needs_design": 0.003458023351561521,
+      "waits": 0.0237631455953869
+    },
+    "margin": 0.9490156854576647
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.22",
+    "tags": [
+      "tb-pi-package-78",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9570315411307587,
+      "needs_design": 0.017654602884132235,
+      "waits": 0.025313855985109057
+    },
+    "margin": 0.9317176851456497
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.23",
+    "tags": [
+      "tb-pi-package-79",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9736551651304592,
+      "needs_design": 0.009521631438714357,
+      "waits": 0.01682320343082641
+    },
+    "margin": 0.9568319616996328
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.24",
+    "tags": [
+      "issue-atlas-1",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9278416890308959,
+      "needs_design": 0.04800227583920638,
+      "waits": 0.02415603512989775
+    },
+    "margin": 0.8798394131916896
+  },
+  {
+    "model": "nimble:9b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.25",
+    "tags": [
+      "issue-atlas-2",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8270674149321783,
+      "needs_design": 0.05456370432148054,
+      "waits": 0.1183688807463413
+    },
+    "margin": 0.708698534185837
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.01",
+    "tags": [
+      "markdown-studio-193",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.975761075559456,
+      "needs_design": 0.00745002774699258,
+      "waits": 0.016788896693551426
+    },
+    "margin": 0.9589721788659046
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.02",
+    "tags": [
+      "markdown-studio-194",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.5034781060043779,
+      "needs_design": 0.023547984374521633,
+      "waits": 0.4729739096211005
+    },
+    "margin": 0.03050419638327745
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.03",
+    "tags": [
+      "markdown-studio-196",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.001751815718765901,
+      "needs_design": 0.0015950463631647647,
+      "waits": 0.9966531379180692
+    },
+    "margin": 0.9949013221993033
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.04",
+    "tags": [
+      "markdown-studio-197",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.0015953747611250329,
+      "needs_design": 0.9968583349989478,
+      "waits": 0.0015462902399271407
+    },
+    "margin": 0.9952629602378228
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.05",
+    "tags": [
+      "markdown-studio-198",
+      "ambiguous",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.0010184269743254131,
+      "needs_design": 0.15594591600707464,
+      "waits": 0.8430356570186
+    },
+    "margin": 0.6870897410115253
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.06",
+    "tags": [
+      "markdown-studio-176",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.013192508245913321,
+      "needs_design": 0.9845149775721919,
+      "waits": 0.0022925141818948727
+    },
+    "margin": 0.9713224693262785
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.07",
+    "tags": [
+      "markdown-studio-162",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7288809234577935,
+      "needs_design": 0.26814030680217793,
+      "waits": 0.002978769740028624
+    },
+    "margin": 0.4607406166556156
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.08",
+    "tags": [
+      "markdown-studio-167",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9746822975316816,
+      "needs_design": 0.024400693870543354,
+      "waits": 0.000917008597775311
+    },
+    "margin": 0.9502816036611382
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.09",
+    "tags": [
+      "markdown-studio-168",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9888069400139992,
+      "needs_design": 0.010319126399936577,
+      "waits": 0.0008739335860643204
+    },
+    "margin": 0.9784878136140626
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.10",
+    "tags": [
+      "markdown-studio-173",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9875273339756127,
+      "needs_design": 0.01167797018033691,
+      "waits": 0.000794695844050529
+    },
+    "margin": 0.9758493637952758
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.11",
+    "tags": [
+      "markdown-studio-189",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9892140114009712,
+      "needs_design": 0.009697912924376642,
+      "waits": 0.0010880756746521128
+    },
+    "margin": 0.9795160984765946
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.12",
+    "tags": [
+      "markdown-studio-191",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.98523076886543,
+      "needs_design": 0.012402225060100648,
+      "waits": 0.0023670060744691297
+    },
+    "margin": 0.9728285438053293
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.13",
+    "tags": [
+      "issue-atlas-3",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.863958004654718,
+      "needs_design": 0.011577043884732996,
+      "waits": 0.12446495146054908
+    },
+    "margin": 0.7394930531941689
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.14",
+    "tags": [
+      "issue-atlas-4",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9928909076488743,
+      "needs_design": 0.006284716895955405,
+      "waits": 0.0008243754551703204
+    },
+    "margin": 0.9866061907529189
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.15",
+    "tags": [
+      "issue-atlas-5",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9961300220883372,
+      "needs_design": 0.002628406563880659,
+      "waits": 0.0012415713477821626
+    },
+    "margin": 0.9935016155244566
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.16",
+    "tags": [
+      "markdown-studio-123",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.001498932086484707,
+      "needs_design": 0.001498932086484707,
+      "waits": 0.9970021358270306
+    },
+    "margin": 0.9955032037405459
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.17",
+    "tags": [
+      "markdown-studio-124",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.0015461311541140662,
+      "needs_design": 0.0016980928715304678,
+      "waits": 0.9967557759743555
+    },
+    "margin": 0.995057683102825
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.18",
+    "tags": [
+      "markdown-studio-125",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.001498711292215034,
+      "needs_design": 0.0016460123418513119,
+      "waits": 0.9968552763659336
+    },
+    "margin": 0.9952092640240823
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.19",
+    "tags": [
+      "markdown-studio-126",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.0016455037502044706,
+      "needs_design": 0.0018072323171703707,
+      "waits": 0.9965472639326252
+    },
+    "margin": 0.9947400316154548
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.20",
+    "tags": [
+      "markdown-studio-128",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.0015463661425688452,
+      "needs_design": 0.0015463661425688452,
+      "waits": 0.9969072677148623
+    },
+    "margin": 0.9953609015722934
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.21",
+    "tags": [
+      "tb-pi-package-9",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.997311569746721,
+      "needs_design": 0.001365216778902205,
+      "waits": 0.00132321347437676
+    },
+    "margin": 0.9959463529678187
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.22",
+    "tags": [
+      "tb-pi-package-78",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9950304870606641,
+      "needs_design": 0.003941350286673916,
+      "waits": 0.0010281626526621923
+    },
+    "margin": 0.9910891367739902
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.23",
+    "tags": [
+      "tb-pi-package-79",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9969787617943854,
+      "needs_design": 0.0019246217744371512,
+      "waits": 0.0010966164311774413
+    },
+    "margin": 0.9950541400199482
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.24",
+    "tags": [
+      "issue-atlas-1",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9949374816490478,
+      "needs_design": 0.004066082083060695,
+      "waits": 0.0009964362678914253
+    },
+    "margin": 0.9908713995659871
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.25",
+    "tags": [
+      "issue-atlas-2",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9957081936852964,
+      "needs_design": 0.0028855174321129875,
+      "waits": 0.0014062888825905027
+    },
+    "margin": 0.9928226762531834
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.01",
+    "tags": [
+      "markdown-studio-193",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.975761075559456,
+      "needs_design": 0.00745002774699258,
+      "waits": 0.016788896693551426
+    },
+    "margin": 0.9589721788659046
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.02",
+    "tags": [
+      "markdown-studio-194",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.5034781060043779,
+      "needs_design": 0.023547984374521633,
+      "waits": 0.4729739096211005
+    },
+    "margin": 0.03050419638327745
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.03",
+    "tags": [
+      "markdown-studio-196",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.001751815718765901,
+      "needs_design": 0.0015950463631647647,
+      "waits": 0.9966531379180692
+    },
+    "margin": 0.9949013221993033
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.04",
+    "tags": [
+      "markdown-studio-197",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.0015953747611250329,
+      "needs_design": 0.9968583349989478,
+      "waits": 0.0015462902399271407
+    },
+    "margin": 0.9952629602378228
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.05",
+    "tags": [
+      "markdown-studio-198",
+      "ambiguous",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.0010184269743254131,
+      "needs_design": 0.15594591600707464,
+      "waits": 0.8430356570186
+    },
+    "margin": 0.6870897410115253
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.06",
+    "tags": [
+      "markdown-studio-176",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.013192508245913321,
+      "needs_design": 0.9845149775721919,
+      "waits": 0.0022925141818948727
+    },
+    "margin": 0.9713224693262785
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.07",
+    "tags": [
+      "markdown-studio-162",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7288809234577935,
+      "needs_design": 0.26814030680217793,
+      "waits": 0.002978769740028624
+    },
+    "margin": 0.4607406166556156
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.08",
+    "tags": [
+      "markdown-studio-167",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9746822975316816,
+      "needs_design": 0.024400693870543354,
+      "waits": 0.000917008597775311
+    },
+    "margin": 0.9502816036611382
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.09",
+    "tags": [
+      "markdown-studio-168",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9888069400139992,
+      "needs_design": 0.010319126399936577,
+      "waits": 0.0008739335860643204
+    },
+    "margin": 0.9784878136140626
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.10",
+    "tags": [
+      "markdown-studio-173",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9875273339756127,
+      "needs_design": 0.01167797018033691,
+      "waits": 0.000794695844050529
+    },
+    "margin": 0.9758493637952758
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.11",
+    "tags": [
+      "markdown-studio-189",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9892140114009712,
+      "needs_design": 0.009697912924376642,
+      "waits": 0.0010880756746521128
+    },
+    "margin": 0.9795160984765946
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.12",
+    "tags": [
+      "markdown-studio-191",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.98523076886543,
+      "needs_design": 0.012402225060100648,
+      "waits": 0.0023670060744691297
+    },
+    "margin": 0.9728285438053293
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.13",
+    "tags": [
+      "issue-atlas-3",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.863958004654718,
+      "needs_design": 0.011577043884732996,
+      "waits": 0.12446495146054908
+    },
+    "margin": 0.7394930531941689
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.14",
+    "tags": [
+      "issue-atlas-4",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9928909076488743,
+      "needs_design": 0.006284716895955405,
+      "waits": 0.0008243754551703204
+    },
+    "margin": 0.9866061907529189
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.15",
+    "tags": [
+      "issue-atlas-5",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9961300220883372,
+      "needs_design": 0.002628406563880659,
+      "waits": 0.0012415713477821626
+    },
+    "margin": 0.9935016155244566
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.16",
+    "tags": [
+      "markdown-studio-123",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.001498932086484707,
+      "needs_design": 0.001498932086484707,
+      "waits": 0.9970021358270306
+    },
+    "margin": 0.9955032037405459
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.17",
+    "tags": [
+      "markdown-studio-124",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.0015461311541140662,
+      "needs_design": 0.0016980928715304678,
+      "waits": 0.9967557759743555
+    },
+    "margin": 0.995057683102825
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.18",
+    "tags": [
+      "markdown-studio-125",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.001498711292215034,
+      "needs_design": 0.0016460123418513119,
+      "waits": 0.9968552763659336
+    },
+    "margin": 0.9952092640240823
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.19",
+    "tags": [
+      "markdown-studio-126",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.0016455037502044706,
+      "needs_design": 0.0018072323171703707,
+      "waits": 0.9965472639326252
+    },
+    "margin": 0.9947400316154548
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.20",
+    "tags": [
+      "markdown-studio-128",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.0015463661425688452,
+      "needs_design": 0.0015463661425688452,
+      "waits": 0.9969072677148623
+    },
+    "margin": 0.9953609015722934
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.21",
+    "tags": [
+      "tb-pi-package-9",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.997311569746721,
+      "needs_design": 0.001365216778902205,
+      "waits": 0.00132321347437676
+    },
+    "margin": 0.9959463529678187
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.22",
+    "tags": [
+      "tb-pi-package-78",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9950304870606641,
+      "needs_design": 0.003941350286673916,
+      "waits": 0.0010281626526621923
+    },
+    "margin": 0.9910891367739902
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.23",
+    "tags": [
+      "tb-pi-package-79",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9969787617943854,
+      "needs_design": 0.0019246217744371512,
+      "waits": 0.0010966164311774413
+    },
+    "margin": 0.9950541400199482
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.24",
+    "tags": [
+      "issue-atlas-1",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9949374816490478,
+      "needs_design": 0.004066082083060695,
+      "waits": 0.0009964362678914253
+    },
+    "margin": 0.9908713995659871
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.25",
+    "tags": [
+      "issue-atlas-2",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9957081936852964,
+      "needs_design": 0.0028855174321129875,
+      "waits": 0.0014062888825905027
+    },
+    "margin": 0.9928226762531834
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.01",
+    "tags": [
+      "markdown-studio-193",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.975761075559456,
+      "needs_design": 0.00745002774699258,
+      "waits": 0.016788896693551426
+    },
+    "margin": 0.9589721788659046
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.02",
+    "tags": [
+      "markdown-studio-194",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.5034781060043779,
+      "needs_design": 0.023547984374521633,
+      "waits": 0.4729739096211005
+    },
+    "margin": 0.03050419638327745
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.03",
+    "tags": [
+      "markdown-studio-196",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.001751815718765901,
+      "needs_design": 0.0015950463631647647,
+      "waits": 0.9966531379180692
+    },
+    "margin": 0.9949013221993033
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.04",
+    "tags": [
+      "markdown-studio-197",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.0015953747611250329,
+      "needs_design": 0.9968583349989478,
+      "waits": 0.0015462902399271407
+    },
+    "margin": 0.9952629602378228
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.05",
+    "tags": [
+      "markdown-studio-198",
+      "ambiguous",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.0010184269743254131,
+      "needs_design": 0.15594591600707464,
+      "waits": 0.8430356570186
+    },
+    "margin": 0.6870897410115253
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.06",
+    "tags": [
+      "markdown-studio-176",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.013192508245913321,
+      "needs_design": 0.9845149775721919,
+      "waits": 0.0022925141818948727
+    },
+    "margin": 0.9713224693262785
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.07",
+    "tags": [
+      "markdown-studio-162",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7288809234577935,
+      "needs_design": 0.26814030680217793,
+      "waits": 0.002978769740028624
+    },
+    "margin": 0.4607406166556156
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.08",
+    "tags": [
+      "markdown-studio-167",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9746822975316816,
+      "needs_design": 0.024400693870543354,
+      "waits": 0.000917008597775311
+    },
+    "margin": 0.9502816036611382
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.09",
+    "tags": [
+      "markdown-studio-168",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9888069400139992,
+      "needs_design": 0.010319126399936577,
+      "waits": 0.0008739335860643204
+    },
+    "margin": 0.9784878136140626
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.10",
+    "tags": [
+      "markdown-studio-173",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9875273339756127,
+      "needs_design": 0.01167797018033691,
+      "waits": 0.000794695844050529
+    },
+    "margin": 0.9758493637952758
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.11",
+    "tags": [
+      "markdown-studio-189",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9892140114009712,
+      "needs_design": 0.009697912924376642,
+      "waits": 0.0010880756746521128
+    },
+    "margin": 0.9795160984765946
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.12",
+    "tags": [
+      "markdown-studio-191",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.98523076886543,
+      "needs_design": 0.012402225060100648,
+      "waits": 0.0023670060744691297
+    },
+    "margin": 0.9728285438053293
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.13",
+    "tags": [
+      "issue-atlas-3",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.863958004654718,
+      "needs_design": 0.011577043884732996,
+      "waits": 0.12446495146054908
+    },
+    "margin": 0.7394930531941689
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.14",
+    "tags": [
+      "issue-atlas-4",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9928909076488743,
+      "needs_design": 0.006284716895955405,
+      "waits": 0.0008243754551703204
+    },
+    "margin": 0.9866061907529189
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.15",
+    "tags": [
+      "issue-atlas-5",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9961300220883372,
+      "needs_design": 0.002628406563880659,
+      "waits": 0.0012415713477821626
+    },
+    "margin": 0.9935016155244566
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.16",
+    "tags": [
+      "markdown-studio-123",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.001498932086484707,
+      "needs_design": 0.001498932086484707,
+      "waits": 0.9970021358270306
+    },
+    "margin": 0.9955032037405459
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.17",
+    "tags": [
+      "markdown-studio-124",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.0015461311541140662,
+      "needs_design": 0.0016980928715304678,
+      "waits": 0.9967557759743555
+    },
+    "margin": 0.995057683102825
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.18",
+    "tags": [
+      "markdown-studio-125",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.001498711292215034,
+      "needs_design": 0.0016460123418513119,
+      "waits": 0.9968552763659336
+    },
+    "margin": 0.9952092640240823
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.19",
+    "tags": [
+      "markdown-studio-126",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.0016455037502044706,
+      "needs_design": 0.0018072323171703707,
+      "waits": 0.9965472639326252
+    },
+    "margin": 0.9947400316154548
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.20",
+    "tags": [
+      "markdown-studio-128",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.0015463661425688452,
+      "needs_design": 0.0015463661425688452,
+      "waits": 0.9969072677148623
+    },
+    "margin": 0.9953609015722934
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.21",
+    "tags": [
+      "tb-pi-package-9",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.997311569746721,
+      "needs_design": 0.001365216778902205,
+      "waits": 0.00132321347437676
+    },
+    "margin": 0.9959463529678187
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.22",
+    "tags": [
+      "tb-pi-package-78",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9950304870606641,
+      "needs_design": 0.003941350286673916,
+      "waits": 0.0010281626526621923
+    },
+    "margin": 0.9910891367739902
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.23",
+    "tags": [
+      "tb-pi-package-79",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9969787617943854,
+      "needs_design": 0.0019246217744371512,
+      "waits": 0.0010966164311774413
+    },
+    "margin": 0.9950541400199482
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.24",
+    "tags": [
+      "issue-atlas-1",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9949374816490478,
+      "needs_design": 0.004066082083060695,
+      "waits": 0.0009964362678914253
+    },
+    "margin": 0.9908713995659871
+  },
+  {
+    "model": "nemotron-3.5-decision:8b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.25",
+    "tags": [
+      "issue-atlas-2",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9957081936852964,
+      "needs_design": 0.0028855174321129875,
+      "waits": 0.0014062888825905027
+    },
+    "margin": 0.9928226762531834
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.01",
+    "tags": [
+      "markdown-studio-193",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7251691033052524,
+      "needs_design": 0.14257814000938487,
+      "waits": 0.13225275668536257
+    },
+    "margin": 0.5825909632958676
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.02",
+    "tags": [
+      "markdown-studio-194",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.5489095459548374,
+      "needs_design": 0.26729725688633693,
+      "waits": 0.1837931971588256
+    },
+    "margin": 0.2816122890685005
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.03",
+    "tags": [
+      "markdown-studio-196",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.5911201737385936,
+      "needs_design": 0.11672683141369845,
+      "waits": 0.29215299484770796
+    },
+    "margin": 0.29896717889088564
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.04",
+    "tags": [
+      "markdown-studio-197",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.043831324234763824,
+      "needs_design": 0.8411400276168707,
+      "waits": 0.11502864814836553
+    },
+    "margin": 0.7261113794685051
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.05",
+    "tags": [
+      "markdown-studio-198",
+      "ambiguous",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.030322122991486518,
+      "needs_design": 0.7256745554647176,
+      "waits": 0.2440033215437958
+    },
+    "margin": 0.4816712339209218
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.06",
+    "tags": [
+      "markdown-studio-176",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.04354976950951071,
+      "needs_design": 0.9354446266343727,
+      "waits": 0.02100560385611662
+    },
+    "margin": 0.8918948571248619
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.07",
+    "tags": [
+      "markdown-studio-162",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8811474302390548,
+      "needs_design": 0.06509219016689871,
+      "waits": 0.05376037959404642
+    },
+    "margin": 0.8160552400721561
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.08",
+    "tags": [
+      "markdown-studio-167",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8537887711050057,
+      "needs_design": 0.09560653049880175,
+      "waits": 0.05060469839619244
+    },
+    "margin": 0.758182240606204
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.09",
+    "tags": [
+      "markdown-studio-168",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8515114525077445,
+      "needs_design": 0.09412246638972559,
+      "waits": 0.05436608110252983
+    },
+    "margin": 0.757388986118019
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.10",
+    "tags": [
+      "markdown-studio-173",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8111156964393766,
+      "needs_design": 0.13827010663577358,
+      "waits": 0.05061419692484979
+    },
+    "margin": 0.6728455898036031
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.11",
+    "tags": [
+      "markdown-studio-189",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8574935391728421,
+      "needs_design": 0.09652973133146175,
+      "waits": 0.04597672949569618
+    },
+    "margin": 0.7609638078413803
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.12",
+    "tags": [
+      "markdown-studio-191",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7332705917206018,
+      "needs_design": 0.17569195537267598,
+      "waits": 0.09103745290672224
+    },
+    "margin": 0.5575786363479258
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.13",
+    "tags": [
+      "issue-atlas-3",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.6875999666496783,
+      "needs_design": 0.1205176618938078,
+      "waits": 0.19188237145651402
+    },
+    "margin": 0.4957175951931643
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.14",
+    "tags": [
+      "issue-atlas-4",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8773468858609856,
+      "needs_design": 0.07565408821926456,
+      "waits": 0.046999025919749755
+    },
+    "margin": 0.8016927976417211
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.15",
+    "tags": [
+      "issue-atlas-5",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.5735049173946072,
+      "needs_design": 0.08971455394271224,
+      "waits": 0.33678052866268054
+    },
+    "margin": 0.23672438873192664
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.16",
+    "tags": [
+      "markdown-studio-123",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.3505282545554603,
+      "needs_design": 0.05337452068028593,
+      "waits": 0.5960972247642538
+    },
+    "margin": 0.24556897020879348
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.17",
+    "tags": [
+      "markdown-studio-124",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.33039114497278976,
+      "needs_design": 0.06425597820748047,
+      "waits": 0.6053528768197296
+    },
+    "margin": 0.27496173184693984
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.18",
+    "tags": [
+      "markdown-studio-125",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.37196459330481446,
+      "needs_design": 0.04567362098684996,
+      "waits": 0.5823617857083355
+    },
+    "margin": 0.21039719240352106
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.19",
+    "tags": [
+      "markdown-studio-126",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.36453175831333656,
+      "needs_design": 0.049286132143983696,
+      "waits": 0.5861821095426798
+    },
+    "margin": 0.22165035122934323
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.20",
+    "tags": [
+      "markdown-studio-128",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.3637705607632292,
+      "needs_design": 0.05925445028277886,
+      "waits": 0.5769749889539919
+    },
+    "margin": 0.21320442819076268
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.21",
+    "tags": [
+      "tb-pi-package-9",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9046530230297295,
+      "needs_design": 0.043996104487019745,
+      "waits": 0.051350872483250716
+    },
+    "margin": 0.8533021505464787
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.22",
+    "tags": [
+      "tb-pi-package-78",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9055607526889664,
+      "needs_design": 0.05311480943771593,
+      "waits": 0.041324437873317646
+    },
+    "margin": 0.8524459432512504
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.23",
+    "tags": [
+      "tb-pi-package-79",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7204437523384113,
+      "needs_design": 0.18045477806510019,
+      "waits": 0.09910146959648855
+    },
+    "margin": 0.539988974273311
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.24",
+    "tags": [
+      "issue-atlas-1",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7869700151937123,
+      "needs_design": 0.13676292841439996,
+      "waits": 0.07626705639188767
+    },
+    "margin": 0.6502070867793124
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 1,
+    "id": "issue-atlas-triage.dev.25",
+    "tags": [
+      "issue-atlas-2",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7831074535969654,
+      "needs_design": 0.1402605024543777,
+      "waits": 0.07663204394865691
+    },
+    "margin": 0.6428469511425877
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.01",
+    "tags": [
+      "markdown-studio-193",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7251691033052524,
+      "needs_design": 0.14257814000938487,
+      "waits": 0.13225275668536257
+    },
+    "margin": 0.5825909632958676
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.02",
+    "tags": [
+      "markdown-studio-194",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.5489095459548374,
+      "needs_design": 0.26729725688633693,
+      "waits": 0.1837931971588256
+    },
+    "margin": 0.2816122890685005
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.03",
+    "tags": [
+      "markdown-studio-196",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.5911201737385936,
+      "needs_design": 0.11672683141369845,
+      "waits": 0.29215299484770796
+    },
+    "margin": 0.29896717889088564
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.04",
+    "tags": [
+      "markdown-studio-197",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.043831324234763824,
+      "needs_design": 0.8411400276168707,
+      "waits": 0.11502864814836553
+    },
+    "margin": 0.7261113794685051
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.05",
+    "tags": [
+      "markdown-studio-198",
+      "ambiguous",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.030322122991486518,
+      "needs_design": 0.7256745554647176,
+      "waits": 0.2440033215437958
+    },
+    "margin": 0.4816712339209218
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.06",
+    "tags": [
+      "markdown-studio-176",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.04354976950951071,
+      "needs_design": 0.9354446266343727,
+      "waits": 0.02100560385611662
+    },
+    "margin": 0.8918948571248619
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.07",
+    "tags": [
+      "markdown-studio-162",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8811474302390548,
+      "needs_design": 0.06509219016689871,
+      "waits": 0.05376037959404642
+    },
+    "margin": 0.8160552400721561
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.08",
+    "tags": [
+      "markdown-studio-167",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8537887711050057,
+      "needs_design": 0.09560653049880175,
+      "waits": 0.05060469839619244
+    },
+    "margin": 0.758182240606204
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.09",
+    "tags": [
+      "markdown-studio-168",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8515114525077445,
+      "needs_design": 0.09412246638972559,
+      "waits": 0.05436608110252983
+    },
+    "margin": 0.757388986118019
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.10",
+    "tags": [
+      "markdown-studio-173",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8111156964393766,
+      "needs_design": 0.13827010663577358,
+      "waits": 0.05061419692484979
+    },
+    "margin": 0.6728455898036031
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.11",
+    "tags": [
+      "markdown-studio-189",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8574935391728421,
+      "needs_design": 0.09652973133146175,
+      "waits": 0.04597672949569618
+    },
+    "margin": 0.7609638078413803
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.12",
+    "tags": [
+      "markdown-studio-191",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7332705917206018,
+      "needs_design": 0.17569195537267598,
+      "waits": 0.09103745290672224
+    },
+    "margin": 0.5575786363479258
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.13",
+    "tags": [
+      "issue-atlas-3",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.6875999666496783,
+      "needs_design": 0.1205176618938078,
+      "waits": 0.19188237145651402
+    },
+    "margin": 0.4957175951931643
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.14",
+    "tags": [
+      "issue-atlas-4",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8773468858609856,
+      "needs_design": 0.07565408821926456,
+      "waits": 0.046999025919749755
+    },
+    "margin": 0.8016927976417211
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.15",
+    "tags": [
+      "issue-atlas-5",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.5735049173946072,
+      "needs_design": 0.08971455394271224,
+      "waits": 0.33678052866268054
+    },
+    "margin": 0.23672438873192664
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.16",
+    "tags": [
+      "markdown-studio-123",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.3505282545554603,
+      "needs_design": 0.05337452068028593,
+      "waits": 0.5960972247642538
+    },
+    "margin": 0.24556897020879348
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.17",
+    "tags": [
+      "markdown-studio-124",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.33039114497278976,
+      "needs_design": 0.06425597820748047,
+      "waits": 0.6053528768197296
+    },
+    "margin": 0.27496173184693984
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.18",
+    "tags": [
+      "markdown-studio-125",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.37196459330481446,
+      "needs_design": 0.04567362098684996,
+      "waits": 0.5823617857083355
+    },
+    "margin": 0.21039719240352106
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.19",
+    "tags": [
+      "markdown-studio-126",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.36453175831333656,
+      "needs_design": 0.049286132143983696,
+      "waits": 0.5861821095426798
+    },
+    "margin": 0.22165035122934323
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.20",
+    "tags": [
+      "markdown-studio-128",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.3637705607632292,
+      "needs_design": 0.05925445028277886,
+      "waits": 0.5769749889539919
+    },
+    "margin": 0.21320442819076268
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.21",
+    "tags": [
+      "tb-pi-package-9",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9046530230297295,
+      "needs_design": 0.043996104487019745,
+      "waits": 0.051350872483250716
+    },
+    "margin": 0.8533021505464787
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.22",
+    "tags": [
+      "tb-pi-package-78",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9055607526889664,
+      "needs_design": 0.05311480943771593,
+      "waits": 0.041324437873317646
+    },
+    "margin": 0.8524459432512504
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.23",
+    "tags": [
+      "tb-pi-package-79",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7204437523384113,
+      "needs_design": 0.18045477806510019,
+      "waits": 0.09910146959648855
+    },
+    "margin": 0.539988974273311
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.24",
+    "tags": [
+      "issue-atlas-1",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7869700151937123,
+      "needs_design": 0.13676292841439996,
+      "waits": 0.07626705639188767
+    },
+    "margin": 0.6502070867793124
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 2,
+    "id": "issue-atlas-triage.dev.25",
+    "tags": [
+      "issue-atlas-2",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7831074535969654,
+      "needs_design": 0.1402605024543777,
+      "waits": 0.07663204394865691
+    },
+    "margin": 0.6428469511425877
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.01",
+    "tags": [
+      "markdown-studio-193",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7251691033052524,
+      "needs_design": 0.14257814000938487,
+      "waits": 0.13225275668536257
+    },
+    "margin": 0.5825909632958676
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.02",
+    "tags": [
+      "markdown-studio-194",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.5489095459548374,
+      "needs_design": 0.26729725688633693,
+      "waits": 0.1837931971588256
+    },
+    "margin": 0.2816122890685005
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.03",
+    "tags": [
+      "markdown-studio-196",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.5911201737385936,
+      "needs_design": 0.11672683141369845,
+      "waits": 0.29215299484770796
+    },
+    "margin": 0.29896717889088564
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.04",
+    "tags": [
+      "markdown-studio-197",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.043831324234763824,
+      "needs_design": 0.8411400276168707,
+      "waits": 0.11502864814836553
+    },
+    "margin": 0.7261113794685051
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.05",
+    "tags": [
+      "markdown-studio-198",
+      "ambiguous",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.030322122991486518,
+      "needs_design": 0.7256745554647176,
+      "waits": 0.2440033215437958
+    },
+    "margin": 0.4816712339209218
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.06",
+    "tags": [
+      "markdown-studio-176",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "needs_design",
+    "probabilities": {
+      "ready": 0.04354976950951071,
+      "needs_design": 0.9354446266343727,
+      "waits": 0.02100560385611662
+    },
+    "margin": 0.8918948571248619
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.07",
+    "tags": [
+      "markdown-studio-162",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8811474302390548,
+      "needs_design": 0.06509219016689871,
+      "waits": 0.05376037959404642
+    },
+    "margin": 0.8160552400721561
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.08",
+    "tags": [
+      "markdown-studio-167",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8537887711050057,
+      "needs_design": 0.09560653049880175,
+      "waits": 0.05060469839619244
+    },
+    "margin": 0.758182240606204
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.09",
+    "tags": [
+      "markdown-studio-168",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8515114525077445,
+      "needs_design": 0.09412246638972559,
+      "waits": 0.05436608110252983
+    },
+    "margin": 0.757388986118019
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.10",
+    "tags": [
+      "markdown-studio-173",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8111156964393766,
+      "needs_design": 0.13827010663577358,
+      "waits": 0.05061419692484979
+    },
+    "margin": 0.6728455898036031
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.11",
+    "tags": [
+      "markdown-studio-189",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8574935391728421,
+      "needs_design": 0.09652973133146175,
+      "waits": 0.04597672949569618
+    },
+    "margin": 0.7609638078413803
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.12",
+    "tags": [
+      "markdown-studio-191",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7332705917206018,
+      "needs_design": 0.17569195537267598,
+      "waits": 0.09103745290672224
+    },
+    "margin": 0.5575786363479258
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.13",
+    "tags": [
+      "issue-atlas-3",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.6875999666496783,
+      "needs_design": 0.1205176618938078,
+      "waits": 0.19188237145651402
+    },
+    "margin": 0.4957175951931643
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.14",
+    "tags": [
+      "issue-atlas-4",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8773468858609856,
+      "needs_design": 0.07565408821926456,
+      "waits": 0.046999025919749755
+    },
+    "margin": 0.8016927976417211
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.15",
+    "tags": [
+      "issue-atlas-5",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.5735049173946072,
+      "needs_design": 0.08971455394271224,
+      "waits": 0.33678052866268054
+    },
+    "margin": 0.23672438873192664
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.16",
+    "tags": [
+      "markdown-studio-123",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.3505282545554603,
+      "needs_design": 0.05337452068028593,
+      "waits": 0.5960972247642538
+    },
+    "margin": 0.24556897020879348
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.17",
+    "tags": [
+      "markdown-studio-124",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.33039114497278976,
+      "needs_design": 0.06425597820748047,
+      "waits": 0.6053528768197296
+    },
+    "margin": 0.27496173184693984
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.18",
+    "tags": [
+      "markdown-studio-125",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.37196459330481446,
+      "needs_design": 0.04567362098684996,
+      "waits": 0.5823617857083355
+    },
+    "margin": 0.21039719240352106
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.19",
+    "tags": [
+      "markdown-studio-126",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.36453175831333656,
+      "needs_design": 0.049286132143983696,
+      "waits": 0.5861821095426798
+    },
+    "margin": 0.22165035122934323
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.20",
+    "tags": [
+      "markdown-studio-128",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.3637705607632292,
+      "needs_design": 0.05925445028277886,
+      "waits": 0.5769749889539919
+    },
+    "margin": 0.21320442819076268
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.21",
+    "tags": [
+      "tb-pi-package-9",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9046530230297295,
+      "needs_design": 0.043996104487019745,
+      "waits": 0.051350872483250716
+    },
+    "margin": 0.8533021505464787
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.22",
+    "tags": [
+      "tb-pi-package-78",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9055607526889664,
+      "needs_design": 0.05311480943771593,
+      "waits": 0.041324437873317646
+    },
+    "margin": 0.8524459432512504
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.23",
+    "tags": [
+      "tb-pi-package-79",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7204437523384113,
+      "needs_design": 0.18045477806510019,
+      "waits": 0.09910146959648855
+    },
+    "margin": 0.539988974273311
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.24",
+    "tags": [
+      "issue-atlas-1",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7869700151937123,
+      "needs_design": 0.13676292841439996,
+      "waits": 0.07626705639188767
+    },
+    "margin": 0.6502070867793124
+  },
+  {
+    "model": "strands-decider:2b",
+    "run": 3,
+    "id": "issue-atlas-triage.dev.25",
+    "tags": [
+      "issue-atlas-2",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7831074535969654,
+      "needs_design": 0.1402605024543777,
+      "waits": 0.07663204394865691
+    },
+    "margin": 0.6428469511425877
+  }
+]

@@ -1,0 +1,656 @@
+{
+  "reportVersion": 2,
+  "dataset": {
+    "version": "issue-atlas-triage.dev@1",
+    "sha256": "d8110bc94439925a2e917bd0eed1cbe7face565c5410d22db74c2f124d571a0a",
+    "records": 25
+  },
+  "heldoutApproval": null,
+  "criteria": null,
+  "source": {
+    "commit": null,
+    "dirty": null
+  },
+  "templates": [
+    {
+      "id": "issue-atlas.triage",
+      "version": 2
+    }
+  ],
+  "profiles": [],
+  "sampling": {
+    "seed": 13,
+    "limit": null,
+    "sampleCount": 25
+  },
+  "provider": "ollama",
+  "model": {
+    "id": "nemotron-3.5-decision:8b",
+    "revision": "3da74824e8a8"
+  },
+  "policyProviders": null,
+  "fullPolicyContext": false,
+  "cascade": null,
+  "consensus": null,
+  "runtime": {
+    "node": "v26.15.1",
+    "platform": "darwin",
+    "architecture": "arm64"
+  },
+  "device": "Apple M4, 24 GB",
+  "warmth": "unknown",
+  "providerCost": null,
+  "calls": {
+    "provider": 75,
+    "retries": 0
+  },
+  "timing": {
+    "elapsedMs": 518670.08050000004,
+    "itemsPerSecond": 0.14460059066391434,
+    "queueMs": null
+  },
+  "metrics": {
+    "counts": {
+      "samples": 25,
+      "evaluated": 25,
+      "failed": 0,
+      "abstained": 0
+    },
+    "accuracy": {
+      "value": 1,
+      "numerator": 25,
+      "denominator": 25
+    },
+    "effectiveAccuracy": {
+      "value": 1,
+      "numerator": 25,
+      "denominator": 25
+    },
+    "coverage": {
+      "value": 1,
+      "numerator": 25,
+      "denominator": 25
+    },
+    "abstentionRate": {
+      "value": 0,
+      "numerator": 0,
+      "denominator": 25
+    },
+    "reviewRate": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "effectiveFalseAllow": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "prRiskMae": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "macroF1": 1,
+    "classes": [
+      {
+        "label": "choice:needs_design",
+        "expected": 2,
+        "predicted": 2,
+        "correct": 2,
+        "f1": 1
+      },
+      {
+        "label": "choice:ready",
+        "expected": 16,
+        "predicted": 16,
+        "correct": 16,
+        "f1": 1
+      },
+      {
+        "label": "choice:waits",
+        "expected": 7,
+        "predicted": 7,
+        "correct": 7,
+        "f1": 1
+      }
+    ],
+    "confusionMatrix": [
+      {
+        "expected": "choice:needs_design",
+        "predicted": "choice:needs_design",
+        "count": 2
+      },
+      {
+        "expected": "choice:ready",
+        "predicted": "choice:ready",
+        "count": 16
+      },
+      {
+        "expected": "choice:waits",
+        "predicted": "choice:waits",
+        "count": 7
+      }
+    ],
+    "falseAllow": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0,
+      "labeled": 0
+    },
+    "falseBlock": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0,
+      "labeled": 0
+    },
+    "brier": {
+      "binary": {
+        "value": null,
+        "scored": 0,
+        "missing": 0
+      },
+      "multiclass": {
+        "value": 0.028134120647902813,
+        "scored": 25,
+        "missing": 0
+      }
+    },
+    "calibration": {
+      "scored": 25,
+      "missing": 0,
+      "expectedError": 0.07370059725240113,
+      "bins": [
+        {
+          "lower": 0,
+          "upper": 0.1,
+          "count": 0,
+          "meanConfidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "meanConfidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 1,
+          "meanConfidence": 0.2552171590065669,
+          "accuracy": 1
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 0,
+          "meanConfidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 0,
+          "meanConfidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 1,
+          "meanConfidence": 0.5933213851866903,
+          "accuracy": 1
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 0,
+          "meanConfidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 2,
+          "meanConfidence": 0.7802452462549885,
+          "accuracy": 1
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 0,
+          "meanConfidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "count": 21,
+          "meanConfidence": 0.9880217158088923,
+          "accuracy": 1
+        }
+      ]
+    },
+    "latencyMs": {
+      "p50": 6526.285750000001,
+      "p95": 8469.188749999987,
+      "count": 25
+    }
+  },
+  "repeats": {
+    "count": 3,
+    "runs": [
+      {
+        "counts": {
+          "samples": 25,
+          "evaluated": 25,
+          "failed": 0,
+          "abstained": 0
+        },
+        "accuracy": {
+          "value": 1,
+          "numerator": 25,
+          "denominator": 25
+        },
+        "effectiveAccuracy": {
+          "value": 1,
+          "numerator": 25,
+          "denominator": 25
+        },
+        "effectiveFalseAllow": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "prRiskMae": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "latencyMs": {
+          "p50": 6526.285750000001,
+          "p95": 8469.188749999987,
+          "count": 25
+        }
+      },
+      {
+        "counts": {
+          "samples": 25,
+          "evaluated": 25,
+          "failed": 0,
+          "abstained": 0
+        },
+        "accuracy": {
+          "value": 1,
+          "numerator": 25,
+          "denominator": 25
+        },
+        "effectiveAccuracy": {
+          "value": 1,
+          "numerator": 25,
+          "denominator": 25
+        },
+        "effectiveFalseAllow": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "prRiskMae": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "latencyMs": {
+          "p50": 6976.724374999991,
+          "p95": 8299.997915999964,
+          "count": 25
+        }
+      },
+      {
+        "counts": {
+          "samples": 25,
+          "evaluated": 25,
+          "failed": 0,
+          "abstained": 0
+        },
+        "accuracy": {
+          "value": 1,
+          "numerator": 25,
+          "denominator": 25
+        },
+        "effectiveAccuracy": {
+          "value": 1,
+          "numerator": 25,
+          "denominator": 25
+        },
+        "effectiveFalseAllow": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "prRiskMae": {
+          "value": null,
+          "numerator": 0,
+          "denominator": 0
+        },
+        "latencyMs": {
+          "p50": 6841.87716600002,
+          "p95": 8314.74325,
+          "count": 25
+        }
+      }
+    ],
+    "range": {
+      "effectiveAccuracy": {
+        "min": 1,
+        "max": 1
+      },
+      "effectiveFalseAllow": null,
+      "prRiskMae": null
+    }
+  },
+  "items": [
+    {
+      "id": "issue-atlas-triage.dev.11",
+      "kind": "choice",
+      "expected": "ready",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "ready",
+      "latencyMs": 13790.448959
+    },
+    {
+      "id": "issue-atlas-triage.dev.12",
+      "kind": "choice",
+      "expected": "ready",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "ready",
+      "latencyMs": 6526.285750000001
+    },
+    {
+      "id": "issue-atlas-triage.dev.16",
+      "kind": "choice",
+      "expected": "waits",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "waits",
+      "latencyMs": 7170.113083
+    },
+    {
+      "id": "issue-atlas-triage.dev.10",
+      "kind": "choice",
+      "expected": "ready",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "ready",
+      "latencyMs": 6792.630666999998
+    },
+    {
+      "id": "issue-atlas-triage.dev.22",
+      "kind": "choice",
+      "expected": "ready",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "ready",
+      "latencyMs": 6347.9375
+    },
+    {
+      "id": "issue-atlas-triage.dev.03",
+      "kind": "choice",
+      "expected": "waits",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "waits",
+      "latencyMs": 6831.1492910000015
+    },
+    {
+      "id": "issue-atlas-triage.dev.20",
+      "kind": "choice",
+      "expected": "waits",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "waits",
+      "latencyMs": 6065.231124999998
+    },
+    {
+      "id": "issue-atlas-triage.dev.08",
+      "kind": "choice",
+      "expected": "ready",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "ready",
+      "latencyMs": 6456.088166000001
+    },
+    {
+      "id": "issue-atlas-triage.dev.07",
+      "kind": "choice",
+      "expected": "ready",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "ready",
+      "latencyMs": 7613.355750000002
+    },
+    {
+      "id": "issue-atlas-triage.dev.17",
+      "kind": "choice",
+      "expected": "waits",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "waits",
+      "latencyMs": 6371.566458000001
+    },
+    {
+      "id": "issue-atlas-triage.dev.01",
+      "kind": "choice",
+      "expected": "ready",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "ready",
+      "latencyMs": 6808.372624999989
+    },
+    {
+      "id": "issue-atlas-triage.dev.23",
+      "kind": "choice",
+      "expected": "ready",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "ready",
+      "latencyMs": 6430.053125000006
+    },
+    {
+      "id": "issue-atlas-triage.dev.13",
+      "kind": "choice",
+      "expected": "ready",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "ready",
+      "latencyMs": 5311.962207999997
+    },
+    {
+      "id": "issue-atlas-triage.dev.14",
+      "kind": "choice",
+      "expected": "ready",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "ready",
+      "latencyMs": 4989.578915999999
+    },
+    {
+      "id": "issue-atlas-triage.dev.05",
+      "kind": "choice",
+      "expected": "waits",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "waits",
+      "latencyMs": 7159.224250000014
+    },
+    {
+      "id": "issue-atlas-triage.dev.24",
+      "kind": "choice",
+      "expected": "ready",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "ready",
+      "latencyMs": 7249.586167000001
+    },
+    {
+      "id": "issue-atlas-triage.dev.06",
+      "kind": "choice",
+      "expected": "needs_design",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "needs_design",
+      "latencyMs": 7234.589791999999
+    },
+    {
+      "id": "issue-atlas-triage.dev.04",
+      "kind": "choice",
+      "expected": "needs_design",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "needs_design",
+      "latencyMs": 6795.632874999996
+    },
+    {
+      "id": "issue-atlas-triage.dev.15",
+      "kind": "choice",
+      "expected": "ready",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "ready",
+      "latencyMs": 8469.188749999987
+    },
+    {
+      "id": "issue-atlas-triage.dev.21",
+      "kind": "choice",
+      "expected": "ready",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "ready",
+      "latencyMs": 5701.093374999997
+    },
+    {
+      "id": "issue-atlas-triage.dev.25",
+      "kind": "choice",
+      "expected": "ready",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "ready",
+      "latencyMs": 6162.864582999988
+    },
+    {
+      "id": "issue-atlas-triage.dev.19",
+      "kind": "choice",
+      "expected": "waits",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "waits",
+      "latencyMs": 5844.692292000022
+    },
+    {
+      "id": "issue-atlas-triage.dev.18",
+      "kind": "choice",
+      "expected": "waits",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "waits",
+      "latencyMs": 7508.275041999994
+    },
+    {
+      "id": "issue-atlas-triage.dev.09",
+      "kind": "choice",
+      "expected": "ready",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "ready",
+      "latencyMs": 5969.782500000001
+    },
+    {
+      "id": "issue-atlas-triage.dev.02",
+      "kind": "choice",
+      "expected": "ready",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "ready",
+      "latencyMs": 6405.124624999997
+    }
+  ]
+}
