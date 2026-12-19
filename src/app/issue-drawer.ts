@@ -2,10 +2,14 @@ import { DatePipe, DecimalPipe, NgTemplateOutlet, PercentPipe } from '@angular/c
 import { Component, ElementRef, computed, inject, viewChild } from '@angular/core';
 import { marked } from 'marked';
 import { IssueStore } from './issue-store';
-import { LANE_DETAILS, PLANNED_LANES, outline } from './models';
+import { LANE_DETAILS, LANE_FOR_PRIORITY, PLANNED_LANES, PRIORITY_NAMES, outline } from './models';
 import { ReferenceState, openBlockers } from './relations';
 import {
-  MIN_LANE_MARGIN,
+  MIN_MARGIN,
+  OpinionMember,
+  READINESS,
+  READINESS_NAMES,
+  Readiness,
   SecondOpinion,
   Suggestion,
   VerdictStore,
@@ -122,21 +126,40 @@ import {
             <div class="verdict-row">
               <span class="verdict-key">Suggested lane</span>
               <strong>{{ s.lane }}</strong>
+              @if (s.readiness) {
+                <span class="verdict-key">Readiness</span>
+                <strong>{{ readinessNames[s.readiness] }}</strong>
+              }
               @if (s.effort) {
                 <span class="verdict-key">Effort</span>
                 <strong>{{ s.effort }}</strong>
               }
             </div>
+            @if (s.readiness) {
+              <p class="verdict-reason">{{ laneReason(s.readiness) }}</p>
+            }
             @if (s.probabilities; as probabilities) {
-              <div class="verdict-bars">
-                @for (entry of laneOrder; track entry) {
-                  <div class="verdict-bar" [attr.data-lane]="entry">
-                    <span>{{ entry }}</span>
-                    <span class="verdict-track">
-                      <span [style.width.%]="(probabilities[entry] ?? 0) * 100"></span>
-                    </span>
-                    <span class="verdict-p">{{ probabilities[entry] ?? 0 | percent }}</span>
-                  </div>
+              <div class="verdict-bars" [class.is-readiness]="s.readiness !== null">
+                @if (s.readiness) {
+                  @for (entry of readinessOrder; track entry) {
+                    <div class="verdict-bar" [attr.data-readiness]="entry">
+                      <span>{{ readinessNames[entry] }}</span>
+                      <span class="verdict-track">
+                        <span [style.width.%]="(probabilities[entry] ?? 0) * 100"></span>
+                      </span>
+                      <span class="verdict-p">{{ probabilities[entry] ?? 0 | percent }}</span>
+                    </div>
+                  }
+                } @else {
+                  @for (entry of laneOrder; track entry) {
+                    <div class="verdict-bar" [attr.data-lane]="entry">
+                      <span>{{ entry }}</span>
+                      <span class="verdict-track">
+                        <span [style.width.%]="(probabilities[entry] ?? 0) * 100"></span>
+                      </span>
+                      <span class="verdict-p">{{ probabilities[entry] ?? 0 | percent }}</span>
+                    </div>
+                  }
                 }
               </div>
             }
@@ -146,9 +169,9 @@ import {
               } @else {
                 Needs review:
                 @if (s.margin === null) {
-                  the model returned no lane probabilities.
+                  the model returned no probabilities.
                 } @else if (s.margin < minMargin) {
-                  the top two lanes are only {{ s.margin | percent }} apart (below
+                  the top two answers are only {{ s.margin | percent }} apart (below
                   {{ minMargin | percent }}).
                 }
                 @if (s.effort === 'large') {
@@ -223,11 +246,12 @@ import {
                   @if (member.outcome === 'ok') {
                     <span
                       class="lane-chip"
-                      [class.is-different]="differs(opinion, 'lane')"
+                      [class.is-different]="differs(opinion, answerOf)"
                       [attr.data-lane]="member.lane"
-                      >{{ member.lane }}</span
+                      [attr.data-readiness]="member.readiness"
+                      >{{ answerOf(member) }}</span
                     >
-                    <span class="opinion-effort" [class.is-different]="differs(opinion, 'effort')">
+                    <span class="opinion-effort" [class.is-different]="differs(opinion, effortOf)">
                       {{ member.effort }}
                     </span>
                   } @else {
@@ -308,7 +332,9 @@ export class IssueDrawer {
   protected readonly verdict = inject(VerdictStore);
   protected readonly lanes = LANE_DETAILS;
   protected readonly laneOrder = PLANNED_LANES;
-  protected readonly minMargin = MIN_LANE_MARGIN;
+  protected readonly readinessOrder = READINESS;
+  protected readonly readinessNames = READINESS_NAMES;
+  protected readonly minMargin = MIN_MARGIN;
   private readonly content = viewChild<ElementRef<HTMLElement>>('content');
 
   protected readonly html = computed(() => {
@@ -350,10 +376,37 @@ export class IssueDrawer {
     return isConfident(suggestion, this.blockers());
   }
 
+  /** Why the lane rule picked the suggested lane for this readiness answer. */
+  protected laneReason(readiness: Readiness): string {
+    const issue = this.store.selectedIssue();
+    if (issue === null) {
+      return '';
+    }
+    if (this.blockers().length > 0) {
+      return `Later, because ${this.blockerList()} must finish first.`;
+    }
+    if (readiness === 'waits') {
+      return 'Later, because the model says it waits on other work.';
+    }
+    const priority = PRIORITY_NAMES[issue.priority];
+    if (readiness === 'needs_design' && LANE_FOR_PRIORITY[issue.priority] === 'now') {
+      return `Next: ${priority} priority, but it needs a design or decision first.`;
+    }
+    return `${LANE_FOR_PRIORITY[issue.priority]} from its ${priority} priority.`;
+  }
+
+  // A member's answer: readiness, or the lane in a second opinion saved with template v1.
+  protected readonly answerOf = (member: OpinionMember) =>
+    member.readiness ? READINESS_NAMES[member.readiness as Readiness] : (member.lane ?? null);
+  protected readonly effortOf = (member: OpinionMember) => member.effort;
+
   /** True when the models that answered gave different values for this question. */
-  protected differs(opinion: SecondOpinion, question: 'lane' | 'effort'): boolean {
+  protected differs(
+    opinion: SecondOpinion,
+    value: (member: OpinionMember) => string | null,
+  ): boolean {
     const answered = opinion.members.filter((member) => member.outcome === 'ok');
-    return new Set(answered.map((member) => member[question])).size > 1;
+    return new Set(answered.map(value)).size > 1;
   }
 
   protected jumpTo(index: number): void {

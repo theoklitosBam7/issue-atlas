@@ -1,6 +1,7 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { IssueStore } from './issue-store';
-import { Issue, PLANNED_LANES, PlannedLane, excerpt } from './models';
+import { Issue, LANE_FOR_PRIORITY, PLANNED_LANES, PlannedLane, Priority, excerpt } from './models';
+import { Relations } from './relations';
 
 const API = '/api/verdict';
 // Small batches let the progress bar move while the model works.
@@ -9,25 +10,44 @@ const EXCERPT_LENGTH = 1500;
 const RESULTS_KEY_PREFIX = 'issue-atlas:verdict:';
 const MODEL_KEY = 'issue-atlas:model';
 const OPINION_STATUSES: readonly SecondOpinion['status'][] = ['agreed', 'disagreed', 'no_quorum'];
-// Same value as MIN_LANE_MARGIN in server/verdict-api.mts, the gate's lane margin.
-export const MIN_LANE_MARGIN = 0.3;
+// Same value as MIN_MARGIN in server/verdict-api.mts, the gate's margin.
+export const MIN_MARGIN = 0.3;
 const GATE_ACTIONS: readonly GateAction[] = ['allow', 'review', 'block'];
 
 export type VerdictStatus = 'checking' | 'ready' | 'offline';
 export type GateAction = 'allow' | 'review' | 'block';
+export type Readiness = 'ready' | 'needs_design' | 'waits';
 
-export interface Suggestion {
-  lane: PlannedLane;
-  // Present only when the provider returned probabilities.
+export const READINESS: readonly Readiness[] = ['ready', 'needs_design', 'waits'];
+export const READINESS_NAMES: Record<Readiness, string> = {
+  ready: 'ready',
+  needs_design: 'needs design',
+  waits: 'waits',
+};
+
+/** A triage result as the browser saves it. */
+interface SavedSuggestion {
+  // The model's readiness answer. Results of template v1 have none.
+  readiness?: Readiness | null;
+  // Only results of template v1 have a lane, which the model chose.
+  lane?: PlannedLane | null;
+  // Probabilities of the model's answer, present only when the provider returned them.
   probabilities: Record<string, number> | null;
   effort: string | null;
   model: string;
-  // Template ID and version, such as "issue-atlas.triage@1".
+  // Template ID and version, such as "issue-atlas.triage@2".
   template: string | null;
-  // Gap between the two most likely lanes, or null without probabilities.
+  // Gap between the two most likely answers, or null without probabilities.
   margin: number | null;
   // Verdict Kit gate outcome. Only "allow" suggestions are accepted in bulk.
   gate: GateAction;
+}
+
+export interface Suggestion extends SavedSuggestion {
+  readiness: Readiness | null;
+  // The suggested lane. For a readiness answer, laneFor computes it each time the issue is
+  // read, so a lane follows later changes to the priority and the blockers.
+  lane: PlannedLane;
 }
 
 export interface CascadeStage {
@@ -50,14 +70,15 @@ export interface OpinionMember {
   model: string;
   // "ok", "budget", or a Verdict Kit error code.
   outcome: string;
-  lane: string | null;
+  readiness?: string | null;
+  // Only saved second opinions of template v1 have a lane.
+  lane?: string | null;
   effort: string | null;
 }
 
 export interface SecondOpinion {
-  // "agreed" means every model that answered gave the same lane and effort.
+  // "agreed" means every model that answered gave the same readiness and effort.
   status: 'agreed' | 'disagreed' | 'no_quorum';
-  lane: string | null;
   effort: string | null;
   consensus: string;
   members: OpinionMember[];
@@ -68,8 +89,8 @@ interface TriageVerdict {
   status: 'ok' | 'error';
   provider?: string;
   model?: string | null;
-  lane?: string | null;
-  laneProbabilities?: Record<string, number> | null;
+  readiness?: string | null;
+  probabilities?: Record<string, number> | null;
   margin?: number | null;
   effort?: string | null;
   template?: string;
@@ -85,12 +106,29 @@ export function isConfident(suggestion: Suggestion, blockers: number[]): boolean
   return suggestion.gate === 'allow' && !(suggestion.lane === 'now' && blockers.length > 0);
 }
 
+/**
+ * The lane rule. Priority sets the starting lane, and a confirmed open blocker or a "waits"
+ * answer moves the issue to Later. "needs_design" moves an issue from Now to Next. The
+ * readiness answer never moves an issue into an earlier lane.
+ */
+export function laneFor(priority: Priority, blockers: number[], readiness: Readiness): PlannedLane {
+  if (blockers.length > 0 || readiness === 'waits') {
+    return 'later';
+  }
+  const lane = LANE_FOR_PRIORITY[priority];
+  return readiness === 'needs_design' && lane === 'now' ? 'next' : lane;
+}
+
 function isPlannedLane(value: unknown): value is PlannedLane {
   return PLANNED_LANES.includes(value as PlannedLane);
 }
 
+function isReadiness(value: unknown): value is Readiness {
+  return READINESS.includes(value as Readiness);
+}
+
 interface Results {
-  suggestions: Map<number, Suggestion>;
+  suggestions: Map<number, SavedSuggestion>;
   steps: Map<number, FirstStep>;
   opinions: Map<number, SecondOpinion>;
 }
@@ -128,9 +166,11 @@ function readSavedResults(repo: string): Results {
   }
   const record = isRecord(saved) ? saved : {};
   return {
-    suggestions: readEntries<Suggestion>(
+    suggestions: readEntries<SavedSuggestion>(
       record['suggestions'],
-      (entry) => isPlannedLane(entry['lane']) && GATE_ACTIONS.includes(entry['gate'] as GateAction),
+      (entry) =>
+        (isReadiness(entry['readiness']) || isPlannedLane(entry['lane'])) &&
+        GATE_ACTIONS.includes(entry['gate'] as GateAction),
     ),
     steps: readEntries<FirstStep>(
       record['steps'],
@@ -162,12 +202,17 @@ function emptyResults(): Results {
   return { suggestions: new Map(), steps: new Map(), opinions: new Map() };
 }
 
-function toRequestIssue(issue: Issue) {
+/**
+ * The issue as triage and the second opinion see it. Priority labels stay out, because the
+ * lane rule applies the priority.
+ */
+function toTriageIssue(issue: Issue, relations: Relations | undefined) {
   return {
     number: issue.number,
     title: issue.title,
-    labels: issue.labels.map((label) => label.name),
+    labels: issue.tags.map((label) => label.name),
     excerpt: excerpt(issue.body, EXCERPT_LENGTH),
+    relations: relations ?? { dependsOn: [], neededBy: [], related: [] },
   };
 }
 
@@ -215,7 +260,23 @@ export class VerdictStore {
     return results.repo === repo ? results : readSavedResults(repo);
   });
 
-  readonly suggestions = computed(() => this.current().suggestions);
+  /** Suggestions of the loaded issues, with the lane that laneFor gives a readiness answer. */
+  readonly suggestions = computed(() => {
+    const issues = new Map(this.issues.issues().map((issue) => [issue.number, issue]));
+    const suggestions = new Map<number, Suggestion>();
+    for (const [number, saved] of this.current().suggestions) {
+      const issue = issues.get(number);
+      const readiness = saved.readiness ?? null;
+      const lane =
+        readiness === null
+          ? saved.lane
+          : issue && laneFor(issue.priority, this.issues.blockers(number), readiness);
+      if (lane) {
+        suggestions.set(number, { ...saved, readiness, lane });
+      }
+    }
+    return suggestions;
+  });
   readonly steps = computed(() => this.current().steps);
   readonly opinions = computed(() => this.current().opinions);
 
@@ -232,7 +293,7 @@ export class VerdictStore {
         planned !== 'inbox' &&
         planned !== suggestion.lane &&
         suggestion.margin !== null &&
-        suggestion.margin >= MIN_LANE_MARGIN &&
+        suggestion.margin >= MIN_MARGIN &&
         !(suggestion.lane === 'now' && this.issues.blockers(number).length > 0) &&
         this.issues.issues().some((issue) => issue.number === number)
       ) {
@@ -328,7 +389,7 @@ export class VerdictStore {
       for (let start = 0; start < issues.length; start += BATCH_SIZE) {
         const chunk = issues.slice(start, start + BATCH_SIZE);
         const { verdicts } = await postJson<{ verdicts: TriageVerdict[] }>('triage', {
-          issues: chunk.map(toRequestIssue),
+          issues: chunk.map((issue) => this.triageIssue(issue)),
           model: this.chosenModel() ?? undefined,
         });
         if (this.issues.repo() !== repo) {
@@ -336,13 +397,13 @@ export class VerdictStore {
         }
         this.store(repo, (results) => {
           for (const verdict of verdicts) {
-            if (verdict.status !== 'ok' || !isPlannedLane(verdict.lane)) {
+            if (verdict.status !== 'ok' || !isReadiness(verdict.readiness)) {
               failed += 1;
               continue;
             }
             results.suggestions.set(verdict.number, {
-              lane: verdict.lane,
-              probabilities: verdict.laneProbabilities ?? null,
+              readiness: verdict.readiness,
+              probabilities: verdict.probabilities ?? null,
               effort: verdict.effort ?? null,
               model: `${verdict.provider} · ${verdict.model ?? 'default'}`,
               template: verdict.template ?? null,
@@ -378,7 +439,16 @@ export class VerdictStore {
         step: string | null;
         probabilities: Record<string, number> | null;
         stages: CascadeStage[];
-      }>('first-step', { issue: toRequestIssue(issue) });
+      }>('first-step', {
+        // The task-route cascade was calibrated on this input, so it keeps every label and
+        // gets no relations.
+        issue: {
+          number: issue.number,
+          title: issue.title,
+          labels: issue.labels.map((label) => label.name),
+          excerpt: excerpt(issue.body, EXCERPT_LENGTH),
+        },
+      });
       if (result.status === 'accepted' && result.step === null) {
         throw new Error('no step in the answer');
       }
@@ -410,7 +480,7 @@ export class VerdictStore {
     this.error.set(null);
     try {
       const opinion = await postJson<SecondOpinion>('second-opinion', {
-        issue: toRequestIssue(issue),
+        issue: this.triageIssue(issue),
       });
       this.store(repo, (results) => results.opinions.set(issue.number, opinion));
     } catch (error) {
@@ -441,6 +511,10 @@ export class VerdictStore {
     const repo = this.issues.repo();
     localStorage.removeItem(RESULTS_KEY_PREFIX + repo);
     this.results.set({ repo, ...emptyResults() });
+  }
+
+  private triageIssue(issue: Issue) {
+    return toTriageIssue(issue, this.issues.relations().get(issue.number));
   }
 
   private store(repo: string, change: (results: Results) => void): void {

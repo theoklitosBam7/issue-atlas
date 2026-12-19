@@ -1,7 +1,17 @@
 import { TestBed } from '@angular/core/testing';
 import { IssueStore } from './issue-store';
+import markdownStudioIssues from './fixtures/markdown-studio-issues.json';
 import { toIssue } from './models';
 import { VerdictStore } from './verdict-store';
+
+function issueWith(number: number, priority: string, body = '') {
+  return toIssue({
+    number,
+    title: `Issue ${number}`,
+    body,
+    labels: [{ name: `priority:${priority}` }],
+  })!;
+}
 
 describe('VerdictStore', () => {
   let issues: IssueStore;
@@ -11,17 +21,18 @@ describe('VerdictStore', () => {
     localStorage.clear();
     issues = TestBed.inject(IssueStore);
     verdict = TestBed.inject(VerdictStore);
-    issues.showIssues(
-      'owner/repo',
-      [1, 2, 3].map((number) => toIssue({ number, title: `Issue ${number}`, labels: [] })!),
-    );
+    issues.showIssues('owner/repo', [
+      issueWith(1, 'high'),
+      issueWith(2, 'normal'),
+      issueWith(3, 'low'),
+    ]);
     vi.stubGlobal('fetch', async () =>
       Response.json({
         verdicts: [
-          { number: 1, status: 'ok', lane: 'now', margin: 0.6, gate: { action: 'allow' } },
-          { number: 2, status: 'ok', lane: 'next', margin: 0.1, gate: { action: 'review' } },
+          { number: 1, status: 'ok', readiness: 'ready', margin: 0.6, gate: { action: 'allow' } },
+          { number: 2, status: 'ok', readiness: 'ready', margin: 0.1, gate: { action: 'review' } },
           // An answer without a gate outcome must not count as confident.
-          { number: 3, status: 'ok', lane: 'later', margin: 0.8 },
+          { number: 3, status: 'ok', readiness: 'ready', margin: 0.8 },
         ],
       }),
     );
@@ -41,16 +52,26 @@ describe('VerdictStore', () => {
     expect(issues.laneOf(2)).toBe('next');
   });
 
-  it('never accepts in bulk or suggests Now for an issue with an open blocker', async () => {
-    const blocked = toIssue({ number: 1, title: 'Issue 1', body: '## Depends on\n#2' })!;
+  it('suggests Later while an issue has an open blocker, and its lane follows the blocker', async () => {
+    const blocked = issueWith(1, 'high', '## Depends on\n#2');
     issues.showIssues('owner/repo', [blocked, ...issues.issues().slice(1)]);
     await verdict.triage(issues.issues());
+    expect(verdict.suggestions().get(1)?.lane).toBe('later');
 
-    expect(verdict.confident()).toEqual([]);
-    expect(verdict.toReview().map(([number]) => number)).toEqual([1, 2, 3]);
+    // #2 is no longer an open issue, so #1 is ready for the lane of its priority.
+    issues.showIssues('owner/repo', [blocked, issues.issues()[2]]);
+    expect(verdict.suggestions().get(1)?.lane).toBe('now');
+  });
 
-    issues.setLane(1, 'later');
-    expect(verdict.drift()).toEqual([]);
+  it('reads a saved template v1 result with the lane its model chose', () => {
+    localStorage.setItem(
+      'issue-atlas:verdict:owner/repo',
+      JSON.stringify({ suggestions: [[3, { lane: 'next', gate: 'allow', margin: 0.5 }]] }),
+    );
+    TestBed.resetTestingModule();
+    const reloaded = TestBed.inject(VerdictStore);
+    TestBed.inject(IssueStore).showIssues('owner/repo', [issueWith(3, 'low')]);
+    expect(reloaded.suggestions().get(3)).toMatchObject({ lane: 'next', readiness: null });
   });
 });
 
@@ -59,14 +80,14 @@ describe('VerdictStore partial triage', () => {
     localStorage.clear();
     const issues = TestBed.inject(IssueStore);
     const verdict = TestBed.inject(VerdictStore);
-    const [one, two] = [1, 2].map((number) => toIssue({ number, title: `Issue ${number}` })!);
+    const [one, two] = [1, 2].map((number) => issueWith(number, 'high'));
     issues.showIssues('owner/repo', [one, two]);
     const answers = [
       [
-        { number: 1, status: 'ok', lane: 'now', gate: { action: 'allow' } },
-        { number: 2, status: 'ok', lane: 'now', gate: { action: 'allow' } },
+        { number: 1, status: 'ok', readiness: 'ready', gate: { action: 'allow' } },
+        { number: 2, status: 'ok', readiness: 'ready', gate: { action: 'allow' } },
       ],
-      [{ number: 2, status: 'ok', lane: 'later', gate: { action: 'review' } }],
+      [{ number: 2, status: 'ok', readiness: 'waits', gate: { action: 'review' } }],
     ];
     vi.stubGlobal('fetch', async () => Response.json({ verdicts: answers.shift() }));
 
@@ -81,11 +102,11 @@ describe('VerdictStore partial triage', () => {
 
 describe('VerdictStore saved results and drift', () => {
   const verdicts = [
-    { number: 1, status: 'ok', lane: 'now', margin: 0.6, gate: { action: 'allow' } },
+    { number: 1, status: 'ok', readiness: 'ready', margin: 0.6, gate: { action: 'allow' } },
     // Clear margin but large work: the gate reviews it, yet it still counts as drift.
-    { number: 2, status: 'ok', lane: 'now', margin: 0.5, gate: { action: 'review' } },
+    { number: 2, status: 'ok', readiness: 'ready', margin: 0.5, gate: { action: 'review' } },
     // Close margin: not drift.
-    { number: 3, status: 'ok', lane: 'now', margin: 0.1, gate: { action: 'review' } },
+    { number: 3, status: 'ok', readiness: 'ready', margin: 0.1, gate: { action: 'review' } },
   ];
 
   function setUp() {
@@ -93,7 +114,7 @@ describe('VerdictStore saved results and drift', () => {
     const verdict = TestBed.inject(VerdictStore);
     issues.showIssues(
       'owner/repo',
-      [1, 2, 3, 4].map((number) => toIssue({ number, title: `Issue ${number}` })!),
+      [1, 2, 3, 4].map((number) => issueWith(number, 'high')),
     );
     return { issues, verdict };
   }
@@ -165,15 +186,15 @@ describe('VerdictStore model picker and second opinion', () => {
         return Response.json({
           consensus: 'issue-atlas.triage.consensus@1',
           status: 'disagreed',
-          lane: null,
+          readiness: null,
           effort: null,
           members: [
-            { model: 'd3:4b', outcome: 'ok', lane: 'now', effort: 'small' },
-            { model: 'strands-decider:2b', outcome: 'ok', lane: 'later', effort: 'small' },
+            { model: 'd3:4b', outcome: 'ok', readiness: 'ready', effort: 'small' },
+            { model: 'strands-decider:2b', outcome: 'ok', readiness: 'waits', effort: 'small' },
           ],
         });
       }
-      return Response.json({ verdicts: [{ number: 1, status: 'ok', lane: 'now' }] });
+      return Response.json({ verdicts: [{ number: 1, status: 'ok', readiness: 'ready' }] });
     });
     const issues = TestBed.inject(IssueStore);
     const verdict = TestBed.inject(VerdictStore);
@@ -216,10 +237,65 @@ describe('VerdictStore model picker and second opinion', () => {
     const reloaded = setUp(['d3:4b']).verdict;
     expect(reloaded.opinions().get(1)).toMatchObject({
       status: 'disagreed',
-      members: [{ lane: 'now' }, { lane: 'later' }],
+      members: [{ readiness: 'ready' }, { readiness: 'waits' }],
     });
 
     reloaded.forget();
     expect(reloaded.opinions().size).toBe(0);
+  });
+});
+
+describe('VerdictStore lane rule', () => {
+  beforeEach(() => localStorage.clear());
+  afterEach(() => vi.unstubAllGlobals());
+
+  it('combines priority, blockers and readiness for the Markdown Studio issues', async () => {
+    const issues = TestBed.inject(IssueStore);
+    const verdict = TestBed.inject(VerdictStore);
+    // All five issues have priority:high. #176 stands in for the open CodeMirror migration.
+    const studio = markdownStudioIssues.map((raw) => toIssue(raw)!);
+    issues.showIssues('owner/repo', [...studio, issueWith(176, 'high')]);
+    const readiness: Record<number, string> = {
+      193: 'ready',
+      194: 'ready',
+      196: 'ready',
+      197: 'needs_design',
+      198: 'ready',
+      176: 'waits',
+    };
+    const bodies: { issues: { number: number; labels: string[]; relations: unknown }[] }[] = [];
+    vi.stubGlobal('fetch', async (_url: string, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body));
+      bodies.push(body);
+      return Response.json({
+        verdicts: body.issues.map(({ number }: { number: number }) => ({
+          number,
+          status: 'ok',
+          readiness: readiness[number],
+          gate: { action: 'allow' },
+        })),
+      });
+    });
+
+    await verdict.triage(issues.issues());
+
+    const lanes = Object.fromEntries(
+      [...verdict.suggestions()].map(([number, suggestion]) => [number, suggestion.lane]),
+    );
+    expect(lanes).toEqual({
+      193: 'now',
+      194: 'now',
+      // Blocked by open #193, although the model says ready.
+      196: 'later',
+      // High priority, but it needs a design first.
+      197: 'next',
+      // Blocked by open #176.
+      198: 'later',
+      176: 'later',
+    });
+
+    const sent = bodies.flatMap((body) => body.issues).find((issue) => issue.number === 196)!;
+    expect(sent.labels).not.toContain('priority:high');
+    expect(sent.relations).toMatchObject({ dependsOn: [{ number: 193, state: 'open' }] });
   });
 });

@@ -205,7 +205,7 @@
         <p class="verdict-review-note">
           {{ verdict.toReview().length }}
           {{ verdict.toReview().length === 1 ? 'suggestion needs' : 'suggestions need' }} your
-          review: the lanes are close, the work is large, or the issue is blocked.
+          review: the answers are close, the work is large, or the issue is blocked.
         </p>
       }
       @if (verdict.drift().length > 0) {
@@ -226,7 +226,12 @@
                   <span class="lane-chip" [attr.data-lane]="entry.suggestion.lane">{{
                     entry.suggestion.lane
                   }}</span>
-                  @if (entry.suggestion.probabilities?.[entry.suggestion.lane]; as p) {
+                  @if (
+                    entry.suggestion.probabilities?.[
+                      entry.suggestion.readiness ?? entry.suggestion.lane
+                    ];
+                    as p
+                  ) {
                     <span class="drift-p">{{ p | percent }}</span>
                   }
                 </span>

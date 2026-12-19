@@ -2,7 +2,7 @@ import { PercentPipe } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
 import { Issue, Lane, PRIORITY_NAMES } from './models';
 import { Relations, openBlockers } from './relations';
-import { Suggestion, isConfident } from './verdict-store';
+import { READINESS_NAMES, Suggestion, isConfident } from './verdict-store';
 
 @Component({
   selector: 'app-issue-card',
@@ -66,7 +66,10 @@ import { Suggestion, isConfident } from './verdict-store';
           } @else {
             Review: <strong>{{ s.lane }}</strong>?
           }
-          @if (laneProbability(); as p) {
+          @if (s.readiness) {
+            · {{ readinessNames[s.readiness] }}
+          }
+          @if (answerProbability(); as p) {
             <span class="verdict-p">{{ p | percent }}</span>
           }
           @if (s.effort) {
@@ -111,8 +114,10 @@ export class IssueCard {
     const suggestion = this.suggestion();
     return suggestion !== null && isConfident(suggestion, this.blockers());
   });
-  protected readonly laneProbability = computed(() => {
+  protected readonly readinessNames = READINESS_NAMES;
+  // Probability of the model's answer: the readiness, or the lane for template v1 results.
+  protected readonly answerProbability = computed(() => {
     const suggestion = this.suggestion();
-    return suggestion?.probabilities?.[suggestion.lane] ?? null;
+    return suggestion?.probabilities?.[suggestion.readiness ?? suggestion.lane] ?? null;
   });
 }

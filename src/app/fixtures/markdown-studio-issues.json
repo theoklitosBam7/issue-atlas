@@ -3,30 +3,133 @@
     "number": 193,
     "title": "feat(editor): add fuzzy document navigation",
     "url": "https://github.com/theoklitosBam7/markdown-studio/issues/193",
+    "labels": [
+      {
+        "name": "type:feature"
+      },
+      {
+        "name": "area:editor-workspace"
+      },
+      {
+        "name": "area:file-operations"
+      },
+      {
+        "name": "area:command-palette"
+      },
+      {
+        "name": "runtime:desktop"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
     "body": "## Feature Description\nAdd Quick Open for Markdown and supported HTML Documents in authorized Document Folders.\n\n## Problem It Solves\nBrowsing folder trees to locate files becomes slow in larger documentation repositories.\n\n## Proposed Solution\n- Add a dedicated Quick Open command and a nonconflicting Shortcut (evaluate Mod+P).\n- Search document names and relative paths with fuzzy matching. Rank exact matches first and incorporate recent documents when available.\n- Display file names, relative paths and folder identity to disambiguate duplicate names.\n- Use bounded, cancellable desktop file discovery within user-authorized Document Folders; do not grant new file access.\n- Open the selected result through the existing document lifecycle and unsaved-change protection. Respect read-only HTML Preview behavior.\n- Reuse keyboard and accessibility patterns from the Command Palette. Explain unavailable folder search on runtimes without folder browsing.\n\n## Acceptance Criteria\n- [ ] Users can find documents by partial name or relative path, including documents in nested folders.\n- [ ] Duplicate names are distinguishable; ranking is deterministic.\n- [ ] Keyboard selection, Escape and focus restoration work.\n- [ ] Opening results respects dirty state and existing document-kind behavior.\n- [ ] Discovery cannot escape authorized folders through traversal or symbolic links and skips inaccessible entries safely.\n- [ ] Search remains responsive and cancellable for large folders.\n- [ ] Tests cover ranking, discovery limits, access boundaries, cancellation and document opening.\n\n## Out of Scope\nFull-text content search, file mutations and multi-document tabs.\n\n## Related Issues\n#167 (optional recent-document ranking). This issue establishes reusable file discovery for future Document Folder content search.\n\n## Additional Context\nReview `useDocumentFolders.ts`, `useCommandPalette.ts`, desktop folder IPC and ADR 0002. Do not introduce Chromium-only folder browsing."
   },
   {
     "number": 194,
     "title": "feat(preview): support internal document navigation",
     "url": "https://github.com/theoklitosBam7/markdown-studio/issues/194",
+    "labels": [
+      {
+        "name": "type:feature"
+      },
+      {
+        "name": "area:live-preview"
+      },
+      {
+        "name": "area:markdown-rendering"
+      },
+      {
+        "name": "area:source-navigation"
+      },
+      {
+        "name": "area:file-operations"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
     "body": "## Feature Description\nSupport relative document links and heading anchors in Markdown Documents.\n\n## Problem It Solves\nTechnical documentation often spans multiple files. Users need to follow links to related documents and headings without leaving the Editor Workspace.\n\n## Proposed Solution\n- Generate deterministic heading identifiers, with collision handling for duplicate headings and source-map identifiers. Document the slug rules.\n- Support same-document fragment links and, on desktop, relative links to Markdown Documents and their heading fragments (for example, ./api.md#authentication).\n- Resolve paths relative to the source document, through the desktop file-access boundary. Only open files that the user has authorized; do not broaden existing access grants.\n- Route document opening through the existing document lifecycle and unsaved-change protection. Missing files or headings must produce useful feedback without losing current work.\n- Preserve external link behavior and distinguish link navigation from Source Navigation.\n- Preserve appropriate heading anchors in exported HTML. On web, support same-document navigation and clearly communicate unavailable local cross-document navigation.\n\n## Acceptance Criteria\n- [ ] Same-document links navigate to the correct heading, including duplicate and non-ASCII headings under the documented slug rules.\n- [ ] Authorized relative document links and fragments open the correct document and heading on desktop.\n- [ ] Missing targets, traversal attempts, symbolic link escapes and unauthorized paths are handled safely.\n- [ ] Canceling an unsaved-change prompt preserves the active document.\n- [ ] External URLs and existing Source Navigation retain their expected behavior.\n- [ ] HTML Export contains stable, usable heading anchors.\n- [ ] Unit, desktop IPC and Live Preview Cypress tests cover parsing, navigation, security and error handling.\n\n## Out of Scope\nWiki links, backlinks, link graph visualization and automatic link updates on file rename.\n\n## Related Issues\nCoordinate with #187 (Source Navigation redesign). Reuse authorized document opening from #193 where appropriate.\n\n## Additional Context\nReview `renderMarkdownWithSourceMap.ts`, `extractHeadings.ts`, `PreviewPane.vue`, `useDocumentSession.ts`, desktop folder IPC and ADR 0002."
   },
   {
     "number": 196,
     "title": "feat(editor): add document folder content search",
     "url": "https://github.com/theoklitosBam7/markdown-studio/issues/196",
+    "labels": [
+      {
+        "name": "type:feature"
+      },
+      {
+        "name": "area:editor-workspace"
+      },
+      {
+        "name": "area:source-navigation"
+      },
+      {
+        "name": "area:file-operations"
+      },
+      {
+        "name": "area:performance"
+      },
+      {
+        "name": "runtime:desktop"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
     "body": "## Feature Description\nSearch the text of Markdown Documents across authorized Document Folders.\n\n## Problem It Solves\nFind and Replace operates on the active document. Users maintaining documentation repositories need to locate text in multiple documents.\n\n## Proposed Solution\n- Add a Document Folder search surface with a text query and case-sensitivity option.\n- Reuse the bounded file discovery capability from Quick Open. Search supported Markdown files within authorized folders only.\n- Group results by document and display relative paths, matching line numbers and contextual snippets.\n- Navigate to a selected match through the existing document lifecycle. Include the active unsaved document content when applicable, without duplicating its saved results.\n- Run searches asynchronously, support cancellation, ignore stale results and limit file sizes, result counts and concurrent reads.\n- Explain that folder search is desktop-only under ADR 0002.\n\n## Acceptance Criteria\n- [ ] Searches return accurate results from nested authorized folders, grouped by document.\n- [ ] Case-sensitive search and matching line numbers work with multiline documents and common line endings.\n- [ ] Selecting a result opens the correct document and source position, with unsaved-change protection.\n- [ ] Active unsaved content is searched consistently with the documented behavior.\n- [ ] Canceling or changing a query prevents obsolete results from replacing current results.\n- [ ] Traversal, symbolic link escapes and unauthorized reads are rejected; inaccessible files do not abort the entire search.\n- [ ] Tests cover discovery reuse, result limits, cancellation, navigation, access boundaries and keyboard operation.\n\n## Out of Scope\nFolder-wide replacement, regex search, persistent full-text indexing and searching arbitrary binary files.\n\n## Dependencies\n#193 (fuzzy document navigation and reusable file discovery).\n\n## Additional Context\nReview `useDocumentFolders.ts`, `useFindReplace.ts`, `useDocumentSession.ts`, desktop folder IPC and ADR 0002."
   },
   {
     "number": 197,
     "title": "feat(desktop): add document folder file operations",
     "url": "https://github.com/theoklitosBam7/markdown-studio/issues/197",
+    "labels": [
+      {
+        "name": "type:feature"
+      },
+      {
+        "name": "area:editor-workspace"
+      },
+      {
+        "name": "area:file-operations"
+      },
+      {
+        "name": "area:ui"
+      },
+      {
+        "name": "runtime:desktop"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
     "body": "## Feature Description\nAllow users to manage files and directories within authorized Document Folders from the desktop Editor Workspace.\n\n## Problem It Solves\nThe Document Folder sidebar currently supports browsing and opening only. Users must switch to an external file manager to organize documentation.\n\n## Proposed Solution\nTreat this issue as a staged architectural initiative:\n1. Review and revise ADR 0002, which explicitly excludes destructive file operations. Record the permission model, lifecycle semantics and security requirements before adding mutation IPC.\n2. Add accessible context-menu commands for creating Markdown Documents and directories, renaming entries, and revealing entries in the native file manager.\n3. Add moving files and directories within authorized roots after collision and dirty-state behavior are defined.\n4. Evaluate Move to Trash as a separate implementation slice. Require an explicit confirmation, platform-supported recoverable deletion and a documented recovery policy; do not fall back silently to permanent deletion.\n\nUse folder IDs and relative paths in the desktop contract. Revalidate authorization and containment for source and destination paths in the main process. Define behavior for symlinks, path races, filename collisions, case-only renames and external modifications.\n\n## Acceptance Criteria\n- [ ] An updated ADR is reviewed before mutation capabilities are implemented.\n- [ ] Creation, rename and reveal operations work for authorized entries and report failures without overwriting existing files.\n- [ ] Supported moves enforce source and destination containment, prevent collisions and preserve the document lifecycle.\n- [ ] Operations affecting the active document update its identity and recovery state safely, or refuse the operation with a clear explanation.\n- [ ] Folder listings refresh without losing unrelated expansion or selection state.\n- [ ] Unauthorized paths, traversal, symbolic link escapes and invalid names are rejected at the IPC boundary.\n- [ ] Any implemented deletion uses recoverable native trash behavior with explicit confirmation; permanent deletion is out of scope.\n- [ ] Tests cover access boundaries, collisions, dirty state, failures and accessible UI commands.\n\n## Out of Scope\nPermanent deletion, bulk destructive operations, arbitrary filesystem access, web folder mutations and automatic Markdown link rewriting.\n\n## Dependencies and Decisions\nRevise ADR 0002 before implementation. Split the work into independently reviewable PRs or follow-up issues. Coordinate with #193 and #196 if the resulting file-discovery or search state needs invalidation.\n\n## Additional Context\nReview `docs/adr/0002-document-folder-browsing.md`, `useDocumentFolders.ts`, `FolderSidebar.vue`, the desktop contract, folder IPC and path-containment utilities."
   },
   {
     "number": 198,
     "title": "feat(editor): support multi-document sessions and tabs",
     "url": "https://github.com/theoklitosBam7/markdown-studio/issues/198",
+    "labels": [
+      {
+        "name": "type:feature"
+      },
+      {
+        "name": "area:editor-workspace"
+      },
+      {
+        "name": "area:source-navigation"
+      },
+      {
+        "name": "area:workspace-drafts"
+      },
+      {
+        "name": "area:file-operations"
+      },
+      {
+        "name": "priority:high"
+      }
+    ],
     "body": "## Feature Description\nSupport multiple open Markdown Documents in one Editor Workspace, with independent document sessions and a tab interface.\n\n## Problem It Solves\nThe current Editor Workspace has one active document session. Opening another document replaces it, which makes it difficult to work across related technical documents.\n\n## Proposed Solution\nTreat this issue as an architectural initiative, not a single UI change.\n\n### Design phase\n- Settle the editor-engine decision in #176 before committing to a session architecture.\n- Review ADR 0002 and GLOSSARY.md. Record the revised model: multiple open document sessions, exactly one active session when documents are open, and separate workspace-level preferences.\n- Define session identity, duplicate-file handling, memory limits, close behavior, document-kind support, persistence, crash recovery and migration of legacy single-document drafts.\n\n### Implementation phases\n- Extract independent document sessions with content, saved baseline, dirty state, cursor/selection, scroll position and undo/redo history.\n- Add a session manager and tab bar with keyboard navigation, new/open/close commands and unsaved-change indicators.\n- Preserve the state of inactive documents and prevent stale rendering or persistence from affecting another session.\n- Restore open sessions, active tab and recoverable unsaved work using runtime-appropriate local storage.\n- Preserve existing HTML Preview security and asset-grant lifetime rules; explicitly define whether HTML Documents can occupy tabs before implementation.\n\n## Acceptance Criteria\n- [ ] The architectural decision and persistence migration plan are documented and reviewed.\n- [ ] Multiple Markdown Documents can remain open and switch without losing content, history, selection or scroll state.\n- [ ] Dirty indicators and save/close commands apply to the correct session; canceling a close keeps unsaved work intact.\n- [ ] Reopening an already open file follows the documented identity policy.\n- [ ] Restart and crash recovery restore supported sessions and unsaved work without corrupting existing drafts.\n- [ ] External file changes are handled per document; asynchronous work from one session cannot modify another.\n- [ ] Source Navigation, formatting, Shortcuts, Find and Replace, Live Preview and Export operate on the active session.\n- [ ] HTML Preview grants remain scoped and scripts cannot become enabled unintentionally when switching documents.\n- [ ] Tests cover session isolation, persistence migration, recovery, tab accessibility, document lifecycle and runtime differences.\n\n## Out of Scope\nCloud synchronization, collaboration, multiple editor groups, detached windows and cross-document editing transactions.\n\n## Dependencies\n#176 (CodeMirror decision/migration) and an ADR revision. Coordinate with #167 (welcome screen), #173 (Focus Mode), #191 (cursor statistics) and #193 (Quick Open).\n\n## Additional Context\nReview `useDocumentSession.ts`, `useEditorWorkspaceController.ts`, `useDesktopDraftPersistence.ts`, `useWebDraftPersistence.ts`, the desktop contract, GLOSSARY.md and ADR 0002. Split the initiative into independently reviewable implementation issues after the architecture is agreed."
   }
 ]

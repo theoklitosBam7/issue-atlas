@@ -12,40 +12,61 @@ type DecisionAnswer = DecisionResponse['answers'][string];
 const PORT = Number(process.env['ATLAS_API_PORT'] ?? 3333);
 const MAX_BODY_BYTES = 256 * 1024;
 const MAX_ISSUES_PER_REQUEST = 20;
+// Limits of the triage state, in UTF-16 code units. Together with the issue line, they keep
+// the state under about 2,900 characters. Measured on Markdown Studio issues, that is about
+// 1,200 tokens at 2.5 characters per token, well inside the 4,096-token window of
+// strands-decider:2b, the smallest model. Ollama does not report an overflow.
 const MAX_EXCERPT_LENGTH = 1500;
+const MAX_LABELS_LENGTH = 500;
+const MAX_RELATIONS_LENGTH = 600;
+const MAX_REFERENCES = 20;
 // Bundled profile: strands-decider:2b answers first, uncertain answers go to d3:4b,
 // and the cascade abstains when both stay below a margin of 0.3.
 const TASK_ROUTE_CASCADE = { id: 'engineering.task-route.cascade', version: 1 };
-// A lane suggestion needs review when the gap between its two most likely lanes is
+// A readiness answer needs review when the gap between its two most likely answers is
 // below this margin, the same measure that Verdict Kit cascades use.
-const MIN_LANE_MARGIN = 0.3;
-// Rules for engine.gate(), which runs locally and calls no model. A lane answer without a
+const MIN_MARGIN = 0.3;
+// Rules for engine.gate(), which runs locally and calls no model. An answer without a
 // complete probability distribution needs review too. Large work always does.
 const ACCEPT_POLICY = {
   choice: {
-    lane: { allow: ['now', 'next', 'later'], min_margin: MIN_LANE_MARGIN },
+    readiness: { allow: ['ready', 'needs_design', 'waits'], min_margin: MIN_MARGIN },
     effort: { allow: ['small', 'medium'], review: ['large'] },
   },
 };
+const REFERENCE_STATES = ['open', 'closed', 'unknown'];
 const REPO_PATTERN = /^[\w.-]+\/[\w.-]+$/;
 // Optional. Raises the GitHub search limit and allows private repositories.
 const GITHUB_TOKEN = process.env['GITHUB_TOKEN']?.trim() || null;
+
+interface Reference {
+  number: number;
+  state: string;
+}
+
+// The app finds the relations in the issue bodies. See src/app/relations.ts.
+interface Relations {
+  dependsOn: Reference[];
+  neededBy: number[];
+  related: Reference[];
+}
 
 interface TriageIssue {
   number: number;
   title: string;
   labels: string[];
   excerpt: string;
+  relations: Relations;
 }
 
 class BadRequest extends Error {}
 
-// The triage questions live in a versioned template, templates/issue-atlas.triage.v1.json.
+// The triage questions live in a versioned template, templates/issue-atlas.triage.v2.json.
 // To change them, add a new version of the file and raise TRIAGE_TEMPLATE.version.
-const TRIAGE_TEMPLATE = { id: 'issue-atlas.triage', version: 1 };
+const TRIAGE_TEMPLATE = { id: 'issue-atlas.triage', version: 2 };
 // d3:4b and strands-decider:2b answer the same triage questions at the same time.
-// See config/routing/issue-atlas.triage.consensus.v1.json.
-const TRIAGE_CONSENSUS = { id: 'issue-atlas.triage.consensus', version: 1 };
+// See config/routing/issue-atlas.triage.consensus.v2.json.
+const TRIAGE_CONSENSUS = { id: 'issue-atlas.triage.consensus', version: 2 };
 const TRIAGE_CONCURRENCY = 2;
 const PROJECT_TEMPLATE_DIR = fileURLToPath(new URL('../templates/', import.meta.url));
 const PROJECT_ROUTING_DIR = fileURLToPath(new URL('../config/routing/', import.meta.url));
@@ -98,11 +119,41 @@ async function readJson(request: IncomingMessage): Promise<unknown> {
   }
 }
 
+function readNumbers(value: unknown): number[] {
+  return Array.isArray(value)
+    ? value.filter((n): n is number => Number.isInteger(n)).slice(0, MAX_REFERENCES)
+    : [];
+}
+
+function readReferences(value: unknown): Reference[] {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+  return value
+    .filter(
+      (item): item is Reference =>
+        Number.isInteger(item?.number) && REFERENCE_STATES.includes(item?.state),
+    )
+    .slice(0, MAX_REFERENCES)
+    .map(({ number, state }) => ({ number, state }));
+}
+
+/** Reads the optional relations. Missing or malformed parts count as no relations. */
+function readRelations(value: unknown): Relations {
+  const record =
+    typeof value === 'object' && value !== null ? (value as Record<string, unknown>) : {};
+  return {
+    dependsOn: readReferences(record['dependsOn']),
+    neededBy: readNumbers(record['neededBy']),
+    related: readReferences(record['related']),
+  };
+}
+
 function readIssue(value: unknown): TriageIssue {
   if (typeof value !== 'object' || value === null) {
     throw new BadRequest('Each issue must be an object.');
   }
-  const { number, title, labels, excerpt } = value as Record<string, unknown>;
+  const { number, title, labels, excerpt, relations } = value as Record<string, unknown>;
   if (!Number.isInteger(number) || typeof title !== 'string' || title.trim() === '') {
     throw new BadRequest('Each issue needs an integer number and a title.');
   }
@@ -111,6 +162,7 @@ function readIssue(value: unknown): TriageIssue {
     title: title.slice(0, 300),
     labels: Array.isArray(labels) ? labels.filter((l): l is string => typeof l === 'string') : [],
     excerpt: typeof excerpt === 'string' ? excerpt.slice(0, MAX_EXCERPT_LENGTH) : '',
+    relations: readRelations(relations),
   };
 }
 
@@ -154,13 +206,13 @@ function marginOf(probabilities: Record<string, number> | null): number | null {
 }
 
 function summarize(result: DecisionResponse) {
-  const lane = result.answers['lane'];
+  const readiness = result.answers['readiness'];
   const effort = result.answers['effort'];
-  const laneProbabilities = probabilitiesOf(lane);
-  const margin = marginOf(laneProbabilities);
+  const probabilities = probabilitiesOf(readiness);
+  const margin = marginOf(probabilities);
   const answers: Record<string, JsonValue> = {};
   for (const [name, answer] of [
-    ['lane', lane],
+    ['readiness', readiness],
     ['effort', effort],
   ] as const) {
     if (answer !== undefined) {
@@ -171,18 +223,36 @@ function summarize(result: DecisionResponse) {
   return {
     provider: result.provider,
     model: result.model ?? null,
-    lane: lane?.type === 'choice' ? lane.choice : null,
-    laneProbabilities,
+    readiness: readiness?.type === 'choice' ? readiness.choice : null,
+    probabilities,
     margin,
     effort: effort?.type === 'choice' ? effort.choice : null,
     gate: { action: gate.action, reasons: gate.reasons },
   };
 }
 
+function describeReferences(references: Reference[]): string {
+  return references.map(({ number, state }) => `#${number} (${state})`).join(', ') || 'none';
+}
+
+/**
+ * The relations as one sentence per kind, the form measured on Markdown Studio issues, such as
+ * "Depends on: #193 (open). Needed by: none. Related: #187 (closed)."
+ */
+function describeRelations(relations: Relations): string {
+  const neededBy = relations.neededBy.map((number) => ({ number, state: 'open' }));
+  return [
+    `Depends on: ${describeReferences(relations.dependsOn)}.`,
+    `Needed by: ${describeReferences(neededBy)}.`,
+    `Related: ${describeReferences(relations.related)}.`,
+  ].join(' ');
+}
+
 function triageState(issue: TriageIssue): JsonValue {
   return {
     issue: `#${issue.number} ${issue.title}`,
-    labels: issue.labels.join(', ').slice(0, 2000),
+    labels: issue.labels.join(', ').slice(0, MAX_LABELS_LENGTH),
+    relations: describeRelations(issue.relations).slice(0, MAX_RELATIONS_LENGTH),
     description: issue.excerpt,
   };
 }
@@ -253,24 +323,24 @@ function choiceOf(value: string | boolean | number | undefined): string | null {
 }
 
 // The members' probabilities are not calibrated against each other, so the answer compares
-// labels only: "agreed" needs the same lane and effort from every member that answered.
+// labels only: "agreed" needs the same readiness and effort from every member that answered.
 async function secondOpinion(body: unknown, signal: AbortSignal) {
   const [issue] = readIssues({ issues: [(body as { issue?: unknown } | null)?.issue] });
   const { consensus, status, result, members } = await engine.consensus(
     { consensus: TRIAGE_CONSENSUS, state: triageState(issue) },
     { signal },
   );
-  const lane = result?.answers['lane'];
+  const readiness = result?.answers['readiness'];
   const effort = result?.answers['effort'];
   return {
     consensus: `${consensus.id}@${consensus.version}`,
     status,
-    lane: lane?.type === 'choice' ? lane.choice : null,
+    readiness: readiness?.type === 'choice' ? readiness.choice : null,
     effort: effort?.type === 'choice' ? effort.choice : null,
     members: members.map(({ model, outcome, answers }) => ({
       model,
       outcome,
-      lane: choiceOf(answers?.['lane']),
+      readiness: choiceOf(answers?.['readiness']),
       effort: choiceOf(answers?.['effort']),
     })),
   };

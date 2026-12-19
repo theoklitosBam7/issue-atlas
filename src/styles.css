@@ -1542,3 +1542,31 @@ button.reference {
   font-size: 12px;
   font-weight: 600;
 }
+
+/* Readiness answers */
+
+[data-readiness='ready'] {
+  --lane: var(--lane-next);
+}
+
+[data-readiness='needs_design'] {
+  --lane: var(--priority-normal);
+}
+
+[data-readiness='waits'] {
+  --lane: var(--lane-later);
+}
+
+.verdict-bars.is-readiness .verdict-bar {
+  grid-template-columns: 96px 1fr 44px;
+}
+
+.verdict-reason {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+.verdict-reason::first-letter {
+  text-transform: uppercase;
+}
