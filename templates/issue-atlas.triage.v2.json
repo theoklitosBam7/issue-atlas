@@ -1,0 +1,36 @@
+{
+  "id": "issue-atlas.triage",
+  "version": 2,
+  "description": "Decide whether an open issue of a software project is ready to start, and how large the work is.",
+  "state_schema": {
+    "type": "object",
+    "properties": {
+      "issue": { "type": "string", "minLength": 1, "maxLength": 320 },
+      "labels": { "type": "string", "maxLength": 500 },
+      "relations": { "type": "string", "maxLength": 600 },
+      "description": { "type": "string", "maxLength": 1500 }
+    },
+    "required": ["issue"],
+    "additionalProperties": false
+  },
+  "questions": {
+    "readiness": {
+      "type": "choice",
+      "instructions": "Decide whether the team can start implementing this open issue now. Use the description and the relations to other issues.",
+      "criteria": {
+        "ready": "The scope and design are clear, and no other open work must finish first.",
+        "needs_design": "A design, decision, ADR revision, or investigation must come before implementation.",
+        "waits": "Another open issue or other work must finish before this one can start."
+      }
+    },
+    "effort": {
+      "type": "choice",
+      "instructions": "Estimate the size of the work that the issue describes.",
+      "criteria": {
+        "small": "A focused change in one area, about a day of work.",
+        "medium": "Several files or one new component, a few days of work.",
+        "large": "A cross-cutting change, a migration, or a new subsystem."
+      }
+    }
+  }
+}
