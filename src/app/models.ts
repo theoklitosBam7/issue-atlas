@@ -6,6 +6,14 @@ export type Plan = Record<PlannedLane, number[]>;
 export const PRIORITIES: readonly Priority[] = ['high', 'normal', 'low', 'none'];
 export const PLANNED_LANES: readonly PlannedLane[] = ['now', 'next', 'later'];
 
+// The lane that auto-plan and the triage lane rule start from.
+export const LANE_FOR_PRIORITY: Record<Priority, PlannedLane> = {
+  high: 'now',
+  normal: 'next',
+  low: 'later',
+  none: 'later',
+};
+
 export const PRIORITY_NAMES: Record<Priority, string> = {
   high: 'high',
   normal: 'normal',

@@ -2,11 +2,11 @@ import { Injectable, computed, signal } from '@angular/core';
 import {
   Issue,
   IssueLabel,
+  LANE_FOR_PRIORITY,
   Lane,
   PLANNED_LANES,
   PRIORITIES,
   Plan,
-  PlannedLane,
   Priority,
   toIssue,
 } from './models';
@@ -35,12 +35,6 @@ interface SearchPage {
 }
 
 const PRIORITY_RANK: Record<Priority, number> = { high: 0, normal: 1, low: 2, none: 3 };
-const LANE_FOR_PRIORITY: Record<Priority, PlannedLane> = {
-  high: 'now',
-  normal: 'next',
-  low: 'later',
-  none: 'later',
-};
 
 function emptyPlan(): Plan {
   return { now: [], next: [], later: [] };
