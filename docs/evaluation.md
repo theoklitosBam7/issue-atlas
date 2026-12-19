@@ -35,6 +35,11 @@ The margin is the gap between the two most likely answers, as the gate computes 
 - **Markdown Studio #194 is the hardest record.** Every model gives it a low margin, because it links to open #193 under related work. `nimble:9b` calls it waits.
 - **`strands-decider:2b` gives low margins on correct answers.** 8 of its 25 answers are below 0.3, and both of its errors are above 0.29.
 
+## Choices from the dev split
+
+- **The second opinion pairs `d3:4b` with `nemotron-3.5-decision:8b`**, in consensus profile `issue-atlas.triage.consensus@3`. It answered every dev record correctly and had the widest margins. It is the slowest model, at about 6.5 s per call, and both models together need about 13 GB. Both models were correct on every dev record, so this split cannot show the second opinion catching a `d3:4b` error. `strands-decider:2b` stays in the first-step cascade, where Verdict Kit calibrated it.
+- **The gate's readiness margin is 0.2.** With `d3:4b`, only Markdown Studio #194 (0.184) needs review. At 0.3, the correct answers for #198 (0.271) and #176 (0.228) needed review too. The error of `nimble:9b` (0.046) and the near-tie of `nemotron-3.5-decision:8b` on #194 (0.031) also need review. The errors of `strands-decider:2b` (0.299 and 0.482) pass at 0.2.
+
 To record the margins again, run:
 
 ```sh

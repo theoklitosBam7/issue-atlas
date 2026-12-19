@@ -32,26 +32,26 @@ The app then sets the lane with a rule, so the model never decides the priority:
 
 The readiness answer never moves an issue into an earlier lane. The app applies the rule each time it shows a result, so the lane changes when a blocker closes or the priority changes. Results of the older template, which asked the model for a lane, keep that lane.
 
-Verdict Kit's gate decides which suggestions are confident. A suggestion needs your review when its two most likely readiness answers are less than 30 percentage points apart, when the model returns no probabilities, or when the effort is large. A suggestion to move a blocked issue into Now also needs your review. Cards that need review say **Review**. **Accept N confident suggestions** moves only the confident ones, and **Move** on a card always works.
+Verdict Kit's gate decides which suggestions are confident. A suggestion needs your review when its two most likely readiness answers are less than 20 percentage points apart, when the model returns no probabilities, or when the effort is large. The 20-point margin and the second opinion's models come from the [triage evaluation](docs/evaluation.md). A suggestion to move a blocked issue into Now also needs your review. Cards that need review say **Review**. **Accept N confident suggestions** moves only the confident ones, and **Move** on a card always works.
 
-Results are saved in the browser for each repository, so a reload keeps them. **Forget suggestions** deletes them. The **Plan vs Verdict** list shows planned issues where the suggested lane differs from the plan and the readiness answer has a margin of at least 30 points, so you can look at them again or move them. It never suggests Now for a blocked issue.
+Results are saved in the browser for each repository, so a reload keeps them. **Forget suggestions** deletes them. The **Plan vs Verdict** list shows planned issues where the suggested lane differs from the plan and the readiness answer has a margin of at least 20 points, so you can look at them again or move them. It never suggests Now for a blocked issue.
 
 The drawer has two more Verdict Kit tools:
 
-- **Get a second opinion** asks `d3:4b` and `strands-decider:2b` the triage questions at the same time, through the consensus profile [`config/routing/issue-atlas.triage.consensus.v2.json`](config/routing/issue-atlas.triage.consensus.v2.json). The models agree only when they give the same readiness and the same effort. Otherwise the drawer shows each model's answer and marks the difference. The second opinion does not change the gate.
+- **Get a second opinion** asks `d3:4b` and `nemotron-3.5-decision:8b` the triage questions at the same time, through the consensus profile [`config/routing/issue-atlas.triage.consensus.v3.json`](config/routing/issue-atlas.triage.consensus.v3.json). The models agree only when they give the same readiness and the same effort. Otherwise the drawer shows each model's answer and marks the difference. The second opinion does not change the gate.
 - **Ask for the first step** uses the bundled `engineering.task-route.cascade@1` profile. `strands-decider:2b` answers first, an uncertain answer goes to `d3:4b`, and the drawer says "No reliable answer" when both stay uncertain. Verdict Kit calibrated this cascade on its own input, so it gets every label and the excerpt, but no relations.
 
 ## Screenshots
 
-After **Triage all**, each card shows the suggested lane, the readiness answer and its probability, and the effort. Seven suggestions pass the gate, and 11 need review, most of them because the work is large. #198 says **Blocked by #176**, because #176 is still open, so its suggested lane is Later.
+After **Triage all**, each card shows the suggested lane, the readiness answer and its probability, and the effort. Eight suggestions pass the gate, and 10 need review, most of them because the work is large. #198 says **Blocked by #176**, because #176 is still open, so its suggested lane is Later.
 
 ![Board with Verdict Kit suggestions and review badges](docs/screenshots/triage.png)
 
-The drawer shows the issue as Markdown, the issues it depends on, the readiness probabilities, why the rule picked the lane, the gate's reason for review, the second opinion and the first step. Here #196 depends on #193, which is still open, so its lane is Later. `d3:4b` says it waits, `strands-decider:2b` says it is ready, so the models disagree.
+The drawer shows the issue as Markdown, the issues it depends on, the readiness probabilities, why the rule picked the lane, the gate's reason for review, the second opinion and the first step. Here #196 depends on #193, which is still open, so its lane is Later. `d3:4b` and `nemotron-3.5-decision:8b` both say it waits, but one says the work is large and the other medium, so the drawer marks the difference.
 
 ![Issue drawer with a blocker, readiness probabilities, a second opinion and the first step](docs/screenshots/drawer.png)
 
-The plan after accepting the confident suggestions and auto-planning the rest by priority labels. Auto-plan kept #196 and #198 in the inbox, because their blockers #193 and #176 are still open, and the notice at the top says so. Auto-plan put #197 in Now for its high priority, but **Plan vs Verdict** suggests Next, because the model says #197 needs a design first: it asks for an ADR revision before implementation.
+The plan after accepting the confident suggestions and auto-planning the rest by priority labels. Auto-plan kept #196 and #198 in the inbox, because their blockers #193 and #176 are still open, and the notice at the top says so. Auto-plan put #197 and #176 in Now for their high priority, but **Plan vs Verdict** suggests Next for both, because the model says they need a design first: #197 asks for an ADR revision and #176 for a CodeMirror evaluation before implementation.
 
 ![Planned board with blocked issues in the inbox and the Plan vs Verdict list](docs/screenshots/plan.png)
 
@@ -69,14 +69,14 @@ Verdict Kit reads environment variables and local files, so it runs in a small N
 
 ```bash
 pnpm install
-cp .env.example .env    # Ollama with d3:4b and strands-decider:2b
+cp .env.example .env    # Ollama with d3:4b, strands-decider:2b and nemotron-3.5-decision:8b
 pnpm run api            # http://127.0.0.1:3333
 pnpm start              # http://localhost:4200
 ```
 
 The board works without the API. The app then asks GitHub directly without a token, and the Verdict Kit panel shows the decision model as offline.
 
-The API loads the template from `templates/` and the consensus profile from `config/routing/`. To use other folders, set `DECISION_TEMPLATE_DIR` or `DECISION_ROUTING_DIR`. The API stops at startup when the template or the profile is missing. `OLLAMA_ALLOWED_MODELS` must list both models, because the model menu, the second opinion and the first-step cascade use them. `DECISION_CACHE_TTL_MS` lets Verdict Kit reuse a triage result for up to 5 minutes, so a repeated triage answers at once.
+The API loads the template from `templates/` and the consensus profile from `config/routing/`. To use other folders, set `DECISION_TEMPLATE_DIR` or `DECISION_ROUTING_DIR`. The API stops at startup when the template or the profile is missing. `OLLAMA_ALLOWED_MODELS` must list the three models, because the model menu, the second opinion and the first-step cascade use them. `DECISION_CACHE_TTL_MS` lets Verdict Kit reuse a triage result for up to 5 minutes, so a repeated triage answers at once.
 
 ### GitHub token
 
@@ -89,7 +89,7 @@ Without a token, GitHub allows 10 searches per minute. Set `GITHUB_TOKEN` in `.e
 | `GET /api/github/issues`           | GitHub search, with `repo` and `page` (1 to 10)                                          |
 | `GET /api/verdict/status`          | `engine.providers()`                                                                     |
 | `POST /api/verdict/triage`         | `engine.validate()` and `engine.run()` with `issue-atlas.triage@2`, then `engine.gate()` |
-| `POST /api/verdict/second-opinion` | `engine.consensus()` with `issue-atlas.triage.consensus@2`                               |
+| `POST /api/verdict/second-opinion` | `engine.consensus()` with `issue-atlas.triage.consensus@3`                               |
 | `POST /api/verdict/first-step`     | `engine.cascade()` with `engineering.task-route.cascade@1`                               |
 
 `POST /api/verdict/triage` takes up to 20 issues and an optional `model`. Each issue can carry its relations, which the API turns into one line of the state. The API limits the state to about 2,900 characters, which keeps it well inside the 4,096-token window of `strands-decider:2b`. Verdict Kit checks the model against `OLLAMA_ALLOWED_MODELS`. The API returns choice probabilities only when the provider returns them.

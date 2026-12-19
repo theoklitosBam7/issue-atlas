@@ -11,7 +11,7 @@ const RESULTS_KEY_PREFIX = 'issue-atlas:verdict:';
 const MODEL_KEY = 'issue-atlas:model';
 const OPINION_STATUSES: readonly SecondOpinion['status'][] = ['agreed', 'disagreed', 'no_quorum'];
 // Same value as MIN_MARGIN in server/verdict-api.mts, the gate's margin.
-export const MIN_MARGIN = 0.3;
+export const MIN_MARGIN = 0.2;
 const GATE_ACTIONS: readonly GateAction[] = ['allow', 'review', 'block'];
 
 export type VerdictStatus = 'checking' | 'ready' | 'offline';

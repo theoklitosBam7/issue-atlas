@@ -24,8 +24,10 @@ const MAX_REFERENCES = 20;
 // and the cascade abstains when both stay below a margin of 0.3.
 const TASK_ROUTE_CASCADE = { id: 'engineering.task-route.cascade', version: 1 };
 // A readiness answer needs review when the gap between its two most likely answers is
-// below this margin, the same measure that Verdict Kit cascades use.
-const MIN_MARGIN = 0.3;
+// below this margin, the same measure that Verdict Kit cascades use. Set from the dev
+// split in docs/evaluation.md: with d3:4b it reviews only the hardest record, and it
+// catches the near-ties of nimble:9b and nemotron-3.5-decision:8b.
+const MIN_MARGIN = 0.2;
 // Rules for engine.gate(), which runs locally and calls no model. An answer without a
 // complete probability distribution needs review too. Large work always does.
 const ACCEPT_POLICY = {
@@ -64,9 +66,9 @@ class BadRequest extends Error {}
 // The triage questions live in a versioned template, templates/issue-atlas.triage.v2.json.
 // To change them, add a new version of the file and raise TRIAGE_TEMPLATE.version.
 const TRIAGE_TEMPLATE = { id: 'issue-atlas.triage', version: 2 };
-// d3:4b and strands-decider:2b answer the same triage questions at the same time.
-// See config/routing/issue-atlas.triage.consensus.v2.json.
-const TRIAGE_CONSENSUS = { id: 'issue-atlas.triage.consensus', version: 2 };
+// d3:4b and nemotron-3.5-decision:8b answer the same triage questions at the same time.
+// See config/routing/issue-atlas.triage.consensus.v3.json and docs/evaluation.md.
+const TRIAGE_CONSENSUS = { id: 'issue-atlas.triage.consensus', version: 3 };
 const TRIAGE_CONCURRENCY = 2;
 const PROJECT_TEMPLATE_DIR = fileURLToPath(new URL('../templates/', import.meta.url));
 const PROJECT_ROUTING_DIR = fileURLToPath(new URL('../config/routing/', import.meta.url));
@@ -92,7 +94,7 @@ if (!hasProfile(engine.templates().templates, TRIAGE_TEMPLATE)) {
 }
 if (!hasProfile(engine.profiles().consensuses, TRIAGE_CONSENSUS)) {
   console.error(
-    `[verdict-api] Consensus profile ${TRIAGE_CONSENSUS.id}@${TRIAGE_CONSENSUS.version} is missing. Copy config/routing/issue-atlas.triage.consensus.v1.json into DECISION_ROUTING_DIR, or unset it.`,
+    `[verdict-api] Consensus profile ${TRIAGE_CONSENSUS.id}@${TRIAGE_CONSENSUS.version} is missing. Copy config/routing/issue-atlas.triage.consensus.v3.json into DECISION_ROUTING_DIR, or unset it.`,
   );
   process.exit(1);
 }

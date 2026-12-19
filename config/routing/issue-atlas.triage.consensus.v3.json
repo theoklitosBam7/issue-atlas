@@ -1,0 +1,15 @@
+{
+  "id": "issue-atlas.triage.consensus",
+  "version": 3,
+  "template": { "id": "issue-atlas.triage", "version": 2 },
+  "members": [
+    { "provider": "ollama", "model": "d3:4b" },
+    { "provider": "ollama", "model": "nemotron-3.5-decision:8b" }
+  ],
+  "quorum": 2,
+  "max_calls": 2,
+  "agreement": "unanimous",
+  "noul_threshold": 0.5,
+  "score_tolerance": 0,
+  "allow_non_local": false
+}
