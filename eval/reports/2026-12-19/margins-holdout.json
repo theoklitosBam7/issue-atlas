@@ -1,0 +1,581 @@
+[
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.holdout.01",
+    "tags": [
+      "markdown-studio-111",
+      "ambiguous",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.6044465886061046,
+      "needs_design": 0.3902172507714961,
+      "waits": 0.0053361606223993946
+    },
+    "margin": 0.21422933783460846
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.holdout.02",
+    "tags": [
+      "css-modules-types-generator-5",
+      "ambiguous",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7980021377623682,
+      "needs_design": 0.1978519435610744,
+      "waits": 0.004145918676557485
+    },
+    "margin": 0.6001501942012938
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.holdout.03",
+    "tags": [
+      "markdown-studio-174",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8502850463754418,
+      "needs_design": 0.13980278939945365,
+      "waits": 0.009912164225104627
+    },
+    "margin": 0.7104822569759881
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.holdout.04",
+    "tags": [
+      "markdown-studio-175",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7588131136272147,
+      "needs_design": 0.23205965508691634,
+      "waits": 0.00912723128586901
+    },
+    "margin": 0.5267534585402984
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.holdout.05",
+    "tags": [
+      "markdown-studio-190",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8112770626328236,
+      "needs_design": 0.0945482879060739,
+      "waits": 0.09417464946110239
+    },
+    "margin": 0.7167287747267497
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.holdout.06",
+    "tags": [
+      "markdown-studio-192",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9479944509688001,
+      "needs_design": 0.039550730352688426,
+      "waits": 0.01245481867851164
+    },
+    "margin": 0.9084437206161117
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.holdout.07",
+    "tags": [
+      "markdown-studio-195",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8128792845737013,
+      "needs_design": 0.12005759780953217,
+      "waits": 0.06706311761676666
+    },
+    "margin": 0.6928216867641691
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.holdout.08",
+    "tags": [
+      "markdown-studio-122",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.971114468273135,
+      "needs_design": 0.023104880887734484,
+      "waits": 0.005780650839130512
+    },
+    "margin": 0.9480095873854005
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.holdout.09",
+    "tags": [
+      "markdown-studio-127",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.01784189408279231,
+      "needs_design": 0.005567096144531619,
+      "waits": 0.976591009772676
+    },
+    "margin": 0.9587491156898836
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.holdout.10",
+    "tags": [
+      "markdown-studio-129",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.004844852614223197,
+      "needs_design": 0.003665260374275824,
+      "waits": 0.991489887011501
+    },
+    "margin": 0.9866450343972778
+  },
+  {
+    "model": "d3:4b",
+    "run": 1,
+    "id": "issue-atlas-triage.holdout.11",
+    "tags": [
+      "tb-pi-package-10",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.010312017771322835,
+      "needs_design": 0.003044356944567526,
+      "waits": 0.9866436252841096
+    },
+    "margin": 0.9763316075127868
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.holdout.01",
+    "tags": [
+      "markdown-studio-111",
+      "ambiguous",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.6044465886061046,
+      "needs_design": 0.3902172507714961,
+      "waits": 0.0053361606223993946
+    },
+    "margin": 0.21422933783460846
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.holdout.02",
+    "tags": [
+      "css-modules-types-generator-5",
+      "ambiguous",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7980021377623682,
+      "needs_design": 0.1978519435610744,
+      "waits": 0.004145918676557485
+    },
+    "margin": 0.6001501942012938
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.holdout.03",
+    "tags": [
+      "markdown-studio-174",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8502850463754418,
+      "needs_design": 0.13980278939945365,
+      "waits": 0.009912164225104627
+    },
+    "margin": 0.7104822569759881
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.holdout.04",
+    "tags": [
+      "markdown-studio-175",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7588131136272147,
+      "needs_design": 0.23205965508691634,
+      "waits": 0.00912723128586901
+    },
+    "margin": 0.5267534585402984
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.holdout.05",
+    "tags": [
+      "markdown-studio-190",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8112770626328236,
+      "needs_design": 0.0945482879060739,
+      "waits": 0.09417464946110239
+    },
+    "margin": 0.7167287747267497
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.holdout.06",
+    "tags": [
+      "markdown-studio-192",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9479944509688001,
+      "needs_design": 0.039550730352688426,
+      "waits": 0.01245481867851164
+    },
+    "margin": 0.9084437206161117
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.holdout.07",
+    "tags": [
+      "markdown-studio-195",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8128792845737013,
+      "needs_design": 0.12005759780953217,
+      "waits": 0.06706311761676666
+    },
+    "margin": 0.6928216867641691
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.holdout.08",
+    "tags": [
+      "markdown-studio-122",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.971114468273135,
+      "needs_design": 0.023104880887734484,
+      "waits": 0.005780650839130512
+    },
+    "margin": 0.9480095873854005
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.holdout.09",
+    "tags": [
+      "markdown-studio-127",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.01784189408279231,
+      "needs_design": 0.005567096144531619,
+      "waits": 0.976591009772676
+    },
+    "margin": 0.9587491156898836
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.holdout.10",
+    "tags": [
+      "markdown-studio-129",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.004844852614223197,
+      "needs_design": 0.003665260374275824,
+      "waits": 0.991489887011501
+    },
+    "margin": 0.9866450343972778
+  },
+  {
+    "model": "d3:4b",
+    "run": 2,
+    "id": "issue-atlas-triage.holdout.11",
+    "tags": [
+      "tb-pi-package-10",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.010312017771322835,
+      "needs_design": 0.003044356944567526,
+      "waits": 0.9866436252841096
+    },
+    "margin": 0.9763316075127868
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.holdout.01",
+    "tags": [
+      "markdown-studio-111",
+      "ambiguous",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.6044465886061046,
+      "needs_design": 0.3902172507714961,
+      "waits": 0.0053361606223993946
+    },
+    "margin": 0.21422933783460846
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.holdout.02",
+    "tags": [
+      "css-modules-types-generator-5",
+      "ambiguous",
+      "reviewed"
+    ],
+    "expected": "needs_design",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7980021377623682,
+      "needs_design": 0.1978519435610744,
+      "waits": 0.004145918676557485
+    },
+    "margin": 0.6001501942012938
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.holdout.03",
+    "tags": [
+      "markdown-studio-174",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8502850463754418,
+      "needs_design": 0.13980278939945365,
+      "waits": 0.009912164225104627
+    },
+    "margin": 0.7104822569759881
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.holdout.04",
+    "tags": [
+      "markdown-studio-175",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.7588131136272147,
+      "needs_design": 0.23205965508691634,
+      "waits": 0.00912723128586901
+    },
+    "margin": 0.5267534585402984
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.holdout.05",
+    "tags": [
+      "markdown-studio-190",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8112770626328236,
+      "needs_design": 0.0945482879060739,
+      "waits": 0.09417464946110239
+    },
+    "margin": 0.7167287747267497
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.holdout.06",
+    "tags": [
+      "markdown-studio-192",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.9479944509688001,
+      "needs_design": 0.039550730352688426,
+      "waits": 0.01245481867851164
+    },
+    "margin": 0.9084437206161117
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.holdout.07",
+    "tags": [
+      "markdown-studio-195",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.8128792845737013,
+      "needs_design": 0.12005759780953217,
+      "waits": 0.06706311761676666
+    },
+    "margin": 0.6928216867641691
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.holdout.08",
+    "tags": [
+      "markdown-studio-122",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "ready",
+    "predicted": "ready",
+    "probabilities": {
+      "ready": 0.971114468273135,
+      "needs_design": 0.023104880887734484,
+      "waits": 0.005780650839130512
+    },
+    "margin": 0.9480095873854005
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.holdout.09",
+    "tags": [
+      "markdown-studio-127",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.01784189408279231,
+      "needs_design": 0.005567096144531619,
+      "waits": 0.976591009772676
+    },
+    "margin": 0.9587491156898836
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.holdout.10",
+    "tags": [
+      "markdown-studio-129",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.004844852614223197,
+      "needs_design": 0.003665260374275824,
+      "waits": 0.991489887011501
+    },
+    "margin": 0.9866450343972778
+  },
+  {
+    "model": "d3:4b",
+    "run": 3,
+    "id": "issue-atlas-triage.holdout.11",
+    "tags": [
+      "tb-pi-package-10",
+      "reconstructed",
+      "reviewed"
+    ],
+    "expected": "waits",
+    "predicted": "waits",
+    "probabilities": {
+      "ready": 0.010312017771322835,
+      "needs_design": 0.003044356944567526,
+      "waits": 0.9866436252841096
+    },
+    "margin": 0.9763316075127868
+  }
+]

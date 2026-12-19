@@ -1,0 +1,380 @@
+{
+  "reportVersion": 2,
+  "dataset": {
+    "version": "issue-atlas-triage.holdout@1",
+    "sha256": "7a0a8d16ba7dd535d3e52c0b0a7f35c2e831dc8a910c23931c7c6a0374eafdb4",
+    "records": 11
+  },
+  "heldoutApproval": "theoklitosBam7, 2026-12-19, one final comparison of consensus@2 with gate 0.3 against consensus@3 with gate 0.2 (issue #5)",
+  "criteria": null,
+  "source": {
+    "commit": null,
+    "dirty": null
+  },
+  "templates": [
+    {
+      "id": "issue-atlas.triage",
+      "version": 2
+    }
+  ],
+  "profiles": [],
+  "sampling": {
+    "seed": 13,
+    "limit": null,
+    "sampleCount": 11
+  },
+  "provider": null,
+  "model": {
+    "id": null,
+    "revision": null
+  },
+  "policyProviders": null,
+  "fullPolicyContext": false,
+  "cascade": null,
+  "consensus": {
+    "id": "issue-atlas.triage.consensus",
+    "version": 3,
+    "modelCalls": 22,
+    "outcomes": {
+      "disagreed": 5,
+      "agreed": 6
+    }
+  },
+  "runtime": {
+    "node": "v26.15.1",
+    "platform": "darwin",
+    "architecture": "arm64"
+  },
+  "device": "Apple M4, 24 GB",
+  "warmth": "unknown",
+  "providerCost": null,
+  "calls": {
+    "provider": 22,
+    "retries": 0
+  },
+  "timing": {
+    "elapsedMs": 114162.48075,
+    "itemsPerSecond": 0.09635389777564903,
+    "queueMs": null
+  },
+  "metrics": {
+    "counts": {
+      "samples": 11,
+      "evaluated": 6,
+      "failed": 0,
+      "abstained": 5
+    },
+    "accuracy": {
+      "value": 0.8333333333333334,
+      "numerator": 5,
+      "denominator": 6
+    },
+    "effectiveAccuracy": {
+      "value": 0.45454545454545453,
+      "numerator": 5,
+      "denominator": 11
+    },
+    "coverage": {
+      "value": 0.5454545454545454,
+      "numerator": 6,
+      "denominator": 11
+    },
+    "abstentionRate": {
+      "value": 0.45454545454545453,
+      "numerator": 5,
+      "denominator": 11
+    },
+    "reviewRate": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "effectiveFalseAllow": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "prRiskMae": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0
+    },
+    "macroF1": 0.6190476190476191,
+    "classes": [
+      {
+        "label": "choice:needs_design",
+        "expected": 1,
+        "predicted": 0,
+        "correct": 0,
+        "f1": 0
+      },
+      {
+        "label": "choice:ready",
+        "expected": 3,
+        "predicted": 4,
+        "correct": 3,
+        "f1": 0.8571428571428571
+      },
+      {
+        "label": "choice:waits",
+        "expected": 2,
+        "predicted": 2,
+        "correct": 2,
+        "f1": 1
+      }
+    ],
+    "confusionMatrix": [
+      {
+        "expected": "choice:needs_design",
+        "predicted": "choice:ready",
+        "count": 1
+      },
+      {
+        "expected": "choice:ready",
+        "predicted": "choice:ready",
+        "count": 3
+      },
+      {
+        "expected": "choice:waits",
+        "predicted": "choice:waits",
+        "count": 2
+      }
+    ],
+    "falseAllow": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0,
+      "labeled": 0
+    },
+    "falseBlock": {
+      "value": null,
+      "numerator": 0,
+      "denominator": 0,
+      "labeled": 0
+    },
+    "brier": {
+      "binary": {
+        "value": null,
+        "scored": 0,
+        "missing": 0
+      },
+      "multiclass": {
+        "value": 0.15075913358585444,
+        "scored": 6,
+        "missing": 0
+      }
+    },
+    "calibration": {
+      "scored": 6,
+      "missing": 0,
+      "expectedError": 0.285795010046315,
+      "bins": [
+        {
+          "lower": 0,
+          "upper": 0.1,
+          "count": 0,
+          "meanConfidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 0,
+          "meanConfidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.2,
+          "upper": 0.3,
+          "count": 0,
+          "meanConfidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.3,
+          "upper": 0.4,
+          "count": 1,
+          "meanConfidence": 0.363338796565005,
+          "accuracy": 0
+        },
+        {
+          "lower": 0.4,
+          "upper": 0.5,
+          "count": 2,
+          "meanConfidence": 0.4509163151127527,
+          "accuracy": 1
+        },
+        {
+          "lower": 0.5,
+          "upper": 0.6,
+          "count": 0,
+          "meanConfidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.6,
+          "upper": 0.7,
+          "count": 0,
+          "meanConfidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.7,
+          "upper": 0.8,
+          "count": 0,
+          "meanConfidence": null,
+          "accuracy": null
+        },
+        {
+          "lower": 0.8,
+          "upper": 0.9,
+          "count": 1,
+          "meanConfidence": 0.8677368999399229,
+          "accuracy": 1
+        },
+        {
+          "lower": 0.9,
+          "upper": 1,
+          "count": 2,
+          "meanConfidence": 0.9394996030608433,
+          "accuracy": 1
+        }
+      ]
+    },
+    "latencyMs": {
+      "p50": 9648.088958999993,
+      "p95": 11250.294167,
+      "count": 6
+    }
+  },
+  "repeats": null,
+  "items": [
+    {
+      "id": "issue-atlas-triage.holdout.02",
+      "kind": "choice",
+      "expected": "needs_design",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "abstained",
+      "code": "consensus_disagreed"
+    },
+    {
+      "id": "issue-atlas-triage.holdout.09",
+      "kind": "choice",
+      "expected": "waits",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "abstained",
+      "code": "consensus_disagreed"
+    },
+    {
+      "id": "issue-atlas-triage.holdout.06",
+      "kind": "choice",
+      "expected": "ready",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "abstained",
+      "code": "consensus_disagreed"
+    },
+    {
+      "id": "issue-atlas-triage.holdout.08",
+      "kind": "choice",
+      "expected": "ready",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "ready",
+      "latencyMs": 9139.433582999998
+    },
+    {
+      "id": "issue-atlas-triage.holdout.03",
+      "kind": "choice",
+      "expected": "ready",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "abstained",
+      "code": "consensus_disagreed"
+    },
+    {
+      "id": "issue-atlas-triage.holdout.05",
+      "kind": "choice",
+      "expected": "ready",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "ready",
+      "latencyMs": 9780.847708000001
+    },
+    {
+      "id": "issue-atlas-triage.holdout.04",
+      "kind": "choice",
+      "expected": "ready",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "ready",
+      "latencyMs": 9648.088958999993
+    },
+    {
+      "id": "issue-atlas-triage.holdout.01",
+      "kind": "choice",
+      "expected": "needs_design",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "ready",
+      "latencyMs": 9184.16895800001
+    },
+    {
+      "id": "issue-atlas-triage.holdout.10",
+      "kind": "choice",
+      "expected": "waits",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "waits",
+      "latencyMs": 11118.605500000005
+    },
+    {
+      "id": "issue-atlas-triage.holdout.11",
+      "kind": "choice",
+      "expected": "waits",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "ok",
+      "predicted": "waits",
+      "latencyMs": 11250.294167
+    },
+    {
+      "id": "issue-atlas-triage.holdout.07",
+      "kind": "choice",
+      "expected": "ready",
+      "template": {
+        "id": "issue-atlas.triage",
+        "version": 2
+      },
+      "status": "abstained",
+      "code": "consensus_disagreed"
+    }
+  ]
+}
