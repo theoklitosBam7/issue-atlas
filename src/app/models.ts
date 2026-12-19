@@ -181,17 +181,17 @@ export function toIssue(raw: unknown): Issue | null {
   };
 }
 
-type SectionKind = 'dependency' | 'related';
+export type SectionKind = 'dependency' | 'related';
 
 // Whole words, so "Independent work" and "Unrelated changes" do not count.
 const DEPENDENCY_HEADING = /\b(depend\w*|prerequisites?|blocked by|blockers?)\b/i;
 const RELATED_HEADING = /\brelated\b/i;
-const FENCE_LINE = /^\s*(```|~~~)/;
-const HEADING_LINE = /^(#{1,6})\s+(.+?)\s*#*$/;
+export const FENCE_LINE = /^\s*(```|~~~)/;
+export const HEADING_LINE = /^(#{1,6})\s+(.+?)\s*#*$/;
 const OMITTED = '\n\n…\n\n';
 
 /** Tells whether a heading names dependencies, related work, or neither. */
-function headingKind(heading: string): SectionKind | null {
+export function headingKind(heading: string): SectionKind | null {
   if (DEPENDENCY_HEADING.test(heading)) {
     return 'dependency';
   }
